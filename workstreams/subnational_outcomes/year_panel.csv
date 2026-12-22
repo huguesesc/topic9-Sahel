@@ -1,0 +1,121 @@
+iso,system,crop,year,expected_units,reported_series,units_valid,qc_flagged_valid,valid_area_ha,valid_production_t,complete_yield_t_ha,baseline_median_t_ha,rain_trigger,low_yield,status
+BF,All (PS),Millet,2011,12,12,12,0,437929.9,272108.4,0.621351,0.823906,0,1,yield_only
+BF,All (PS),Millet,2012,12,12,12,0,513701.0,415407.5,0.808656,0.724016,0,0,neither
+BF,All (PS),Millet,2013,12,12,12,0,500221.0,406632.0,0.812905,0.724016,0,0,neither
+BF,All (PS),Millet,2014,12,12,12,0,472597.0,370892.0,0.784796,0.808656,0,0,neither
+BF,All (PS),Millet,2015,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2016,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2017,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2018,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2019,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2020,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2021,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2022,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2023,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2024,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Millet,2025,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2011,12,12,12,0,413850.0,361755.0,0.874121,,0,,missing_baseline
+BF,All (PS),Sorghum,2012,12,12,12,0,504683.0,572611.0,1.134595,,0,,missing_baseline
+BF,All (PS),Sorghum,2013,12,12,12,0,559399.0,565013.0,1.010036,,0,,missing_baseline
+BF,All (PS),Sorghum,2014,12,12,12,0,448489.0,454050.0,1.012399,1.010036,0,0,neither
+BF,All (PS),Sorghum,2015,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2016,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2017,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2018,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2019,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2020,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2021,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2022,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2023,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2024,12,0,0,0,,,,,0,,missing_current
+BF,All (PS),Sorghum,2025,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Millet,2011,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Millet,2012,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Millet,2013,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Millet,2014,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Millet,2015,12,12,12,0,486135.182368,370386.38967,0.7619,,0,,missing_baseline
+BF,Rainfed (PS),Millet,2016,12,12,12,0,495481.28898,339225.328936,0.684638,,0,,missing_baseline
+BF,Rainfed (PS),Millet,2017,12,12,12,0,482405.450394,320253.530258,0.663868,,0,,missing_baseline
+BF,Rainfed (PS),Millet,2018,12,12,12,0,550690.803024,452616.679329,0.821907,,0,,missing_baseline
+BF,Rainfed (PS),Millet,2019,12,12,12,0,471972.566882,377503.780712,0.799843,,0,,missing_baseline
+BF,Rainfed (PS),Millet,2020,12,12,12,0,373182.932939,332394.527159,0.890701,0.7619,0,0,neither
+BF,Rainfed (PS),Millet,2021,12,12,12,0,344299.18629,233986.888028,0.679603,0.799843,0,1,yield_only
+BF,Rainfed (PS),Millet,2022,12,12,12,0,299978.055651,263070.857527,0.876967,0.799843,0,0,neither
+BF,Rainfed (PS),Millet,2023,12,12,8,0,176647.0,149801.0,,,0,,missing_current
+BF,Rainfed (PS),Millet,2024,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Millet,2025,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2011,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2012,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2013,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2014,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2015,12,12,12,0,435129.916936,386427.302608,0.888073,,0,,missing_baseline
+BF,Rainfed (PS),Sorghum,2016,12,12,12,0,529705.010547,421295.793047,0.79534,,0,,missing_baseline
+BF,Rainfed (PS),Sorghum,2017,12,12,12,0,526439.909062,374225.974746,0.710862,,0,,missing_baseline
+BF,Rainfed (PS),Sorghum,2018,12,12,12,0,609631.561737,573146.859072,0.940153,,0,,missing_baseline
+BF,Rainfed (PS),Sorghum,2019,12,12,12,0,600019.915661,533871.247029,0.889756,,0,,missing_baseline
+BF,Rainfed (PS),Sorghum,2020,12,12,12,0,553992.629273,592306.734553,1.06916,0.888073,0,0,neither
+BF,Rainfed (PS),Sorghum,2021,12,12,12,0,560502.901814,409953.016576,0.731402,0.889756,0,1,yield_only
+BF,Rainfed (PS),Sorghum,2022,12,12,12,0,581019.324674,574232.164373,0.988319,0.889756,0,0,neither
+BF,Rainfed (PS),Sorghum,2023,12,12,8,0,334067.0,297217.0,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2024,12,0,0,0,,,,,0,,missing_current
+BF,Rainfed (PS),Sorghum,2025,12,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2011,2,2,2,0,126052.0,28533.075,0.22636,0.408826,0,1,yield_only
+TD,none,Millet,2012,2,2,2,0,229744.0,83505.480516,0.363472,0.246151,0,0,neither
+TD,none,Millet,2013,2,2,2,0,143095.0,53661.797229,0.375008,0.246151,0,0,neither
+TD,none,Millet,2014,2,2,2,0,195455.0,95650.216,0.489372,0.363472,0,0,neither
+TD,none,Millet,2015,2,2,2,0,176353.0,47751.204,0.270771,0.375008,0,1,yield_only
+TD,none,Millet,2016,2,2,2,0,175412.42,73348.575089,0.418149,0.363472,0,0,neither
+TD,none,Millet,2017,2,2,2,0,166197.822,61209.700772,0.368294,0.375008,0,0,neither
+TD,none,Millet,2018,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2019,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2020,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2021,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2022,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2023,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2024,2,0,0,0,,,,,0,,missing_current
+TD,none,Millet,2025,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2011,2,2,2,0,45255.0,16371.101,0.361752,,0,,missing_baseline
+TD,none,Sorghum,2012,2,2,2,0,72723.0,8920.006,0.122657,,0,,missing_baseline
+TD,none,Sorghum,2013,2,2,2,0,39432.0,16511.46,0.418733,0.361752,0,0,neither
+TD,none,Sorghum,2014,2,2,2,0,63897.0,55360.331,0.8664,0.361752,0,0,neither
+TD,none,Sorghum,2015,2,2,2,0,54513.0,22572.798,0.414081,0.418733,0,0,neither
+TD,none,Sorghum,2016,2,2,2,0,55182.0,30963.824517,0.561122,0.414081,0,0,neither
+TD,none,Sorghum,2017,2,2,2,0,51170.7395,28732.791595,0.561508,0.418733,0,0,neither
+TD,none,Sorghum,2018,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2019,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2020,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2021,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2022,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2023,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2024,2,0,0,0,,,,,0,,missing_current
+TD,none,Sorghum,2025,2,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Millet,2011,61,53,53,0,6695951.803828,2602440.656981,,,0,,missing_current
+NE,Rainfed (PS),Millet,2012,61,50,50,0,6831563.0,3718618.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2013,61,50,50,0,6721243.0,2823493.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2014,61,50,50,0,7057926.0,3191408.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2015,61,51,51,0,6099646.0,3235013.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2016,61,51,51,0,6922161.51,3739269.36,,,0,,missing_current
+NE,Rainfed (PS),Millet,2017,61,51,51,0,6688264.0,3626374.0,,,1,,missing_current
+NE,Rainfed (PS),Millet,2018,61,1,1,0,208452.0,120902.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2019,61,1,1,0,207574.0,127036.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2020,61,1,1,0,202710.0,84125.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2021,61,1,1,0,197609.0,73511.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2022,61,1,1,0,211461.0,113555.0,,,0,,missing_current
+NE,Rainfed (PS),Millet,2023,61,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Millet,2024,61,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Millet,2025,61,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2011,61,52,52,0,2794947.707923,746805.667407,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2012,61,50,50,0,3030514.0,1342014.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2013,61,51,51,0,3367021.0,1268484.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2014,61,50,50,0,3470685.0,1386195.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2015,61,51,51,0,3296136.0,1862315.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2016,61,51,51,0,3498687.0,1759834.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2017,61,51,51,0,3706129.0,1890874.0,,,1,,missing_current
+NE,Rainfed (PS),Sorghum,2018,61,1,1,0,167276.0,76278.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2019,61,1,1,0,166572.0,94280.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2020,61,1,1,0,304575.988473,89232.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2021,61,1,1,0,220325.393132,64549.0,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2022,61,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2023,61,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2024,61,0,0,0,,,,,0,,missing_current
+NE,Rainfed (PS),Sorghum,2025,61,0,0,0,,,,,0,,missing_current
