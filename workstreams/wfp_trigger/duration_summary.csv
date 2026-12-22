@@ -1,0 +1,5 @@
+iso3,R,start,end,n_years,both,JAS_only,MayOct_only,neither,JAS_event_years,MayOct_event_years
+BFA,4,2011,2021,11,0,0,0,11,,
+BFA,25,2011,2021,11,0,0,0,11,,
+NER,3,2011,2021,11,0,1,0,10,2017,
+NER,25,2011,2021,11,0,0,0,11,,

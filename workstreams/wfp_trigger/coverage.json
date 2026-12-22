@@ -1,0 +1,17 @@
+{
+  "coverage_end": 2021,
+  "coverage_start": 1981,
+  "evaluation_end": 2021,
+  "evaluation_start": 2011,
+  "full_primary_available": false,
+  "jas_controls": 82,
+  "max_abs_jas_error_mm_per_month": 0.0005748922723540772,
+  "missing": [
+    "2022-07",
+    "2024-07",
+    "2024-08"
+  ],
+  "paired_output": "full_if_complete_else_contiguous_secondary",
+  "source_months_obtained": 261,
+  "source_months_requested": 264
+}

@@ -20,6 +20,8 @@ class Benchmark(unittest.TestCase):
         h[2011]['BFA']=-1000
         self.assertAlmostEqual(threshold(h,2011,'BFA',25),1981.24)
         with self.assertRaises(KeyError):threshold({},2011,'BFA',25)
+        constant={year:{c:10. for c in ('BFA','NER')} for year in range(1981,2025)}
+        self.assertTrue(all(row[-1]==0 for row in comparisons({'JAS':constant})))
         with JAS.open() as f:h=read_rain(f)
         rows=comparisons({'JAS':h});self.assertEqual(len(rows),56)
         self.assertTrue(all(b-a==29 and b==y-1 for c,y,s,r,a,b,*_ in rows))

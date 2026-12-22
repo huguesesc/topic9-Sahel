@@ -6,14 +6,14 @@ HERE=Path(__file__).resolve().parent
 JAS=HERE.parents[1]/"data"/"partB_chirps_jas_aoi.csv"
 JAS_SHA="83d68722524ca0dc14fbfe7f822bf88ce35810b1524736c3b194a36c93db3f57"
 SPECS={'BFA':4,'NER':3}
-def read_rain(f):
+def read_rain(f,last=2024):
     out={}
     for row in csv.DictReader(f):
         y=int(row.get('year', row.get('')))
         if y in out: raise ValueError('duplicate year')
         out[y]={c:float(row[c]) for c in SPECS}
         if not all(math.isfinite(x) and x>=0 for x in out[y].values()): raise ValueError('invalid rain')
-    if not set(range(1981,2025)).issubset(out): raise ValueError('missing years')
+    if not set(range(1981,last+1)).issubset(out): raise ValueError('missing years')
     return out
 
 def threshold(history,year,c,r):
@@ -38,6 +38,7 @@ def comparisons(seasons):
     for c,project_r in SPECS.items():
         for y in range(2011,2025):
             for name,series in seasons.items():
+                if y not in series:continue
                 for r in (project_r,25):
                     v=series[y][c]; t=threshold(series,y,c,r)
                     out.append([c,y,name,r,y-30,y-1,f'{v:.6f}',f'{t:.6f}',int(v<t)])
@@ -50,7 +51,9 @@ def outputs():
     if hashlib.sha256(JAS.read_bytes()).hexdigest()!=JAS_SHA:raise ValueError('unexpected JAS input')
     with JAS.open() as f:seasons={'JAS':read_rain(f)}
     if (HERE/'mayoct_aoi.csv').exists():
-        with (HERE/'mayoct_aoi.csv').open() as f:seasons['May-Oct']=read_rain(f)
+        import json
+        end=json.loads((HERE/'coverage.json').read_text())['coverage_end']
+        with (HERE/'mayoct_aoi.csv').open() as f:seasons['May-Oct']=read_rain(f,last=end)
     tests=[]
     with (HERE/'parameters.csv').open() as f:
         for row in csv.DictReader(f):
