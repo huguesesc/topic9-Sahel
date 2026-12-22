@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/.zattrs",
+      "size": "3819"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/.zgroup",
+      "size": "24"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/.zmetadata",
+      "size": "10492"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lat/.zarray",
+      "size": "315"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lat/.zattrs",
+      "size": "185"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lat/0",
+      "size": "726"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lat_bnds/.zarray",
+      "size": "337"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lat_bnds/.zattrs",
+      "size": "66"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lat_bnds/0.0",
+      "size": "1422"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lon/.zarray",
+      "size": "317"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lon/.zattrs",
+      "size": "186"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lon/0",
+      "size": "491"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lon_bnds/.zarray",
+      "size": "339"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lon_bnds/.zattrs",
+      "size": "66"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/lon_bnds/0.0",
+      "size": "753"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/pr/.zarray",
+      "size": "385"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/pr/.zattrs",
+      "size": "559"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/pr/0.0.0",
+      "size": "31577998"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/pr/1.0.0",
+      "size": "31570741"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/time/.zarray",
+      "size": "318"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/time/.zattrs",
+      "size": "243"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/time/0",
+      "size": "1755"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/time_bnds/.zarray",
+      "size": "341"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/time_bnds/.zattrs",
+      "size": "144"
+    },
+    {
+      "name": "CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r7i1p1f1/Amon/pr/gn/v20190710/time_bnds/0.0",
+      "size": "2654"
+    }
+  ]
+}

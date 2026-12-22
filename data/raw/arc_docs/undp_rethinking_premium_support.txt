@@ -1,0 +1,1650 @@
+RETHINKING PREMIUM
+SUPPORT
+ENHANCING THE IMPACT
+AND SUSTAINABILITY OF
+CLIMATE RISK INSURANCE
+
+INSIGHT PAPER            Authors: Veronika Bertram and Zoë Scott
+                         Date: September 2024
+About the Centre for Disaster Protection
+The Centre for Disaster Protection works to prevent disasters devastating
+lives, by helping people, countries, and organisations change how they plan
+and pay for disasters.
+
+
+About the authors
+Veronika Bertram is Lead Risk Finance Advisor at the Centre for Disaster
+Protection. Holding a PhD in Economics and with a background in banking,
+she passionately contributes to shaping international financial systems and
+risk finance solutions that foster climate resilience.
+Zoë Scott is an independent consultant, specialising in disaster risk finance,
+shock-responsive programming and early action. She has over 20 years’
+experience and has worked on disaster risk in many low- and middle-
+income countries supporting governments, risk pools, donor agencies,
+development banks and international organisations to better manage risks
+and act earlier.
+
+
+Citation
+Bertram, V. and Scott, Z. (2024). Rethinking premium support: enhancing the
+impact and sustainability of climate risk insurance. Centre for Disaster
+Protection, London.
+
+
+
+
+The Centre is funded with UK aid through the UK government.
+
+DAI provides the operational and administrative platform for the Centre’s
+delivery and is a key implementing partner. DAI Global UK is registered in
+England: 01858644. 3rd Floor Block C, Westside, London Road, Apsley,
+Hemel Hempstead, HP3 9TD United Kingdom.
+
+
+
+
+              RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE   2
+TABLE OF CONTENTS
+
+Acronyms                                                                                 4
+1.   Introduction                                                                        5
+2.   Why are donors providing premium support for climate 		
+     insurance?                                             8
+3.   Is premium support leading to increased uptake and
+     coverage?                                                                         10
+4.   What makes premium support design so complex?                                     12
+     Multiple layers of decisions                                                      12
+     Multiple actors, misaligned incentives and conflicting objectives 13
+     Risks and trade-offs in the allocation and design of premium
+     support                                                                           15
+5.   What are the problems with current approaches to premium
+     support?                                                                          18
+     Decision-making remains dominated by global actors                                18
+     Lack of transparency and information                                              19
+     Lack of focus on quality and impact                                               21
+     Uncoordinated, unaligned approaches                                               21
+     Short-term approaches                                                             22
+6.   What needs to change to improve premium support?                                  24
+     Shifting power in decision-making to countries                                    24
+     Improving transparency and accountability                                         25
+     Integrating consideration of both quality and development
+      impact                                                                           26
+     Levelling the playing field of risk financing                                     26
+     Thinking of premium support as a long-term solution                               27
+7.   Conclusion                                                                        29
+Annex		                                                                                31
+Acknowledgements                                                                       32
+References                                                                             33
+
+
+
+
+           RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE   3
+ACRONYMS
+ADF		 African Development Fund
+ADRiFi		      African Disaster Risk Financing Programme
+AfDB		        African Development Bank
+ARC		 African Risk Capacity
+CCRIF		       Caribbean Catastrophe Risk Insurance Facility
+CDB		 Caribbean Development Bank
+DFID		        Department for International Development
+DRF		 Disaster Risk Finance
+EU		European Union
+FCDO		        Foreign, Commonwealth & Development Office
+G7		Group of Seven
+G20		 Group of Twenty
+GRiF		 Global Risk Insurance Facility
+GSFF		        Global Shield Financing Facility
+GSSP		        Global Shield Solutions Platform
+IDA		 International Development Association
+IGP		 InsuResilience Global Partnership
+LDF		 Fund for responding to loss and damage
+M&E		 Monitoring and Evaluation
+ODA		 Official Development Assistance
+PCRIC		       Pacific Catastrophe Risk Insurance Company
+SEADRIF		     Southeast Asia Disaster Risk Insurance Facility
+UNFCCC		      United Nations Framework Convention on Climate Change
+UNICEF		      United Nations International Children’s Emergency Fund
+USD		 United States Dollar
+V20		 Vulnerable Twenty Group
+WFP		 World Food Programme
+
+
+
+
+            RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE   4
+          1
+
+INTRODUCTION
+Insurance is widely recognised as a crucial tool for                          Approaches to premium subsidies have developed
+improving societies’ financial resilience to climate                          organically over time. Initially, donors started to support
+and natural hazards.1 As a pre-arranged financial                             countries by channelling funding through development
+mechanism, it enables countries to better plan and                            banks.3 In recent years, donors have increasingly offered
+prepare for disasters, and can significantly increase                         premium subsidies to humanitarian organisations as
+the predictability, speed and effectiveness of responses                      well.4 The global covid-19 pandemic triggered a surge of
+to shocks.2 Donor countries have been keen to expand                          international premium support to sovereign insurance
+the use of insurance as part of a mosaic of solutions in                      products, mostly from regional risk pools, to create
+response to vulnerable countries’ requests for support                        protection in times of multiple crises and shrinking
+in managing growing climate risks, increasingly offering                      fiscal space.5 The major channels available for donors to
+premium subsidies to create financial protection.                             subsidise premiums are provided by the World Bank, the
+                                                                              African Development Bank (AfDB), the three financing
+                                                                              facilities6 of the Global Shield against Climate Risks
+
+
+
+
+1   United Nations Framework Convention on Climate Change (UNFCCC). (2023), Synthesis report on existing funding arrangements and innovative
+    sources relevant to addressing loss and damage associated with the adverse effects of climate change. Available at: https://unfccc.int/sites/default/
+    files/resource/TC2_SynthesisReport23May23.pdf
+2   Depending on the nature of risk, other pre-arranged financial instruments may be more suitable.
+3   For instance, Haiti (see https://www.ccrif.org/news/ccrif-make-us40-million-payout-haiti-following-devastating-august-14-earthquake) received
+    premium support up to 100% of the insurance premium through the Canadian government and the Caribbean Development Bank (CDB); in the
+    Pacific, Japan subsidised 100% of premiums in the first year, with a decreasing scale the years after. Several countries used the World Bank’s
+    International Development Association (IDA) credits to co-finance the premium, e.g. Nicaragua secured IDA credit to fund 100% of its premiums for
+    its first four years. See Alton et al. (2017), Technical Discussion Paper on Concessional Insurance (English). World Bank Group. Available at: http://
+    documents.worldbank.org/curated/en/269661546940030294/Technical-Discussion-Paper-on-Concessional-Insurance
+4   For instance, Germany started with funding humanitarian policies of the ARC risk pool in 2018. See BMZ. (2022), ‘Insurance policies against drought
+    effects – ARC and ARC Replica’. Available at: https://www.bmz.de/en/issues/climate-change-and-development/climate-risk-insurance/arc-and-
+    arc-replica-59528
+5   For instance, in 2020, Germany provided pandemic-triggered funding for premium subsidies of the African risk pool (see https://www.kfw-
+    entwicklungsbank.de/International-financing/KfW-Development-Bank/About-us/News/News-Details_620288.html?fbclid=IwAR0Pg4Ws2H0h_
+    0dWXLYTycvp8ce438Ro6coVxfePPb1XGu5y3UimlWPZ3d0); and CDB, Canada (see https://www.artemis.bm/news/cdb-canada-to-fund-ccrif-
+    premiums-for-nine-caribbean-countries/) and the EU for the Caribbean risk pool (see https://www.ccrif.org/en/news/ccrif-caribbean-members-
+    renew-disaster-risk-insurance-policies-strengthened-european-union).
+6   This includes the World Bank’s Global Shield Financing Facility (GSFF), the Global Shield Solutions Platform (GSSP), hosted by the Frankfurt School),
+    and the CVF & V20 Joint Multi-donor Trust Fund (an initiative launched by the G7 and the Vulnerable Twenty Group of Ministers of Finance (V20).
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                        5
+(Global Shield)7 and the regional risk pools. Currently,                        This insight paper aims to support policymakers and
+the majority of international premium support is                                practitioners as they seek to scale up financial protection
+provided for products from three of the regional risk                           against climate-related shocks through sovereign
+pools8: the Caribbean Catastrophe Risk Insurance                                insurance solutions. It explores the complexities
+Facility (CCRIF), the African Risk Capacity (ARC),                              (Section 4) of international premium support and
+and the Pacific Catastrophe Risk Insurance Company                              identifies core problems (Section 5) with current
+(PCRIC), which together protect around forty countries.                         approaches to the allocation and design of premium
+                                                                                subsidies. It proposes some basic but vital shifts
+Affordability of insurance is a key constraint, though                          (Section 6) needed in the way premium support is
+not the only barrier to uptake.9 Amid limited fiscal                            designed, allocated and provided to create a more
+space, competing development priorities, and increasing                         inclusive, transparent and sustainable approach – one
+climate risks, various actors are calling for more – and                        that is fit for purpose and creates meaningful impact.
+better – premium support to reduce insurance costs
+for vulnerable countries.10 Recent initiatives, such as                         The main target groups for this insight paper are
+the Global Shield, jointly launched by the Vulnerable                           international donors and organisations offering and
+20 Group (V20) of finance ministers of 58 climate-                              designing premium support. The content and ideas
+vulnerable economies and the Group of Seven (G7)                                are also relevant to countries and humanitarian
+at COP 27, and the Fund for Responding to Loss and                              organisations that are considering using insurance and
+Damage (LDF),11 offer potential avenues for countries to                        premium support to protect vulnerable communities
+access international premium support in the future. The                         from climate shocks. Although this guidance focuses on
+V20 recently called for significantly increasing the Global                     subsidising sovereign-level products, sections are also
+Shield funding from USD300 million by the end of 202312                         relevant to premium support at the micro or meso level.14
+to USD1 billion by the end of 2024.13 In light of these
+developments, it is time to rethink premium support to                          The authors’ analysis builds on the SMART Principles
+ensure coherence, value for money and development                               on premium and capital support,15 developed by the
+impact.                                                                         InsuResilience Global Partnership16 (IGP) in 2021
+                                                                                with input from vulnerable countries (represented
+
+
+7    The Global Shield aims to provide and facilitate more and better pre-arranged financial protection against climate- and disaster-related risks for
+     vulnerable people and countries. This includes but is not limited to supporting insurance solutions. See Global Shield. (2022), German G7 Presidency
+     and V20 Concept. Available at: https://www.globalshield.org/wp-content/uploads/2022/10/2022-Global-Shield-against-Climate-Risks_Concept-_
+     FINAL.pdf
+8    The Southeast Asian risk pool, the Southeast Asian Disaster Risk Insurance Facility (SEADRIF), does not have a dedicated premium support facility.
+9    The cost of insurance coverage is typically cited as the primary barrier to uptake, but is not the only barrier. For example, Scott et al. (2022) list
+     other factors influencing uptake, including understanding and technical capacity; availability of alternatives; perceptions of reliability; relevance of
+     products; government processes and bureaucracy; political disincentives; and regional dynamics. See Scott et al. (2022), The Political Economy of
+     Premium Subsidies: Searching for Better Impact and Design. Overseas Development Institute. Available at: https://odi.org/en/publications/the-
+     political-economy-of-premium-subsidies-searching-for-better-impact-and-design/
+10   V20. (2021), Premium Support – Background Paper. Available at: https://climate-insurance.org/wp-content/uploads/2020/04/Premium-Support-
+     Background-Brief_8th-June.pdf
+11   The UNFCCC’s decision-text for the operationalisation of the loss and damage fund includes “insurance mechanisms, risk-sharing mechanisms, and
+     pre-arranged finance” among the potential financial instruments it may deploy. However, the Board of the Fund still have to “develop and approve
+     operational modalities, access modalities, financial instruments and funding structures”. See UNFCCC. (2024), Report of the Conference of the
+     Parties on its twenty-eighth session, held in the United Arab Emirates from 30 November to 13 December 2023. Addendum. Part two: Action taken by
+     the Conference of the Parties at its twenty-eighth session. Available at: https://unfccc.int/documents/637067
+12   Global Shield. (n.d.), ‘Things you need to know about the Global Shield’. Available at: https://www.globalshield.org/resources/faq/
+13   V20. (2024), V20 Ministerial Dialogue XII Communiqué: Unlocking Growth and Prosperity through Innovations in Climate Finance and Debt. Available
+     at: https://www.v-20.org/wp-content/uploads/2024/04/V20-Ministerial-Dialogue-Communique-XII-Adopted-on-16-April-2024.pdf
+14   Premium support to sovereign-level solutions differs from premium support to micro- and meso-level actors concerning the relationship to the
+     insurer. For instance, sovereign insurance is mostly offered via regional risk pools owned by its member states, with profits accumulated into the
+     member capital, in contrast to micro and meso insurance offered by private insurance companies. Further, with regard to financing premiums,
+     sovereigns have – in contrast to households and businesses – different channels to finance premiums, such as national taxation and international
+     crisis financing via the international financial system.
+15   Toepper & Stadtmueller. (2022), Smart Premium and Capital Support: Enhancing Climate and Disaster Risk Finance Effectiveness Through Greater
+     Affordability and Sustainability. InsuResilience Global Partnership. Available at: https://www.insuresilience.org/publication/smart-premium-and-
+     capital-support-enhancing-climate-and-disaster-risk-finance-effectiveness-through-greater-af-fordability-and-sustainability/
+16   The InsuResilience Global Partnership, a collaboration between V20 and G20+ countries and international development and humanitarian
+     institutions working on climate risk finance, has evolved into the Global Shield against Climate Risks since 2022.
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                         6
+through the V20), donors, local civil society groups          representatives (See Acknowledgments) from leading
+and implementing partners, including premium                  international organisations and institutions providing
+subsidy fund holders. These principles aim to inspire         and/or receiving international premium support. It
+a principled and coordinated approach to premium              includes material and findings from a workshop co-
+support, enhancing climate insurance through increased        facilitated with the Global Shield and key stakeholders
+affordability and sustainability. Building on three years     during Bonn Climate Week in June 2023. The authors’
+of international experience following the adoption of         research has further benefited from discussions held with
+these principles, this insight paper takes stock of current   donors and implementers of premium support during the
+premium support practices and identifies critical areas of    African Development Bank (AfDB) African Disaster Risk
+enhancement.                                                  Financing Programme’s (ADRiFi) Oversight Committee
+                                                              meeting in Banjul in February 2024, as well as a plenary
+In addition to the authors’ analysis, this insight paper      session on premium support held with the regional risk
+includes material based on interviews between February        pools at the Global Shield Solution Platform’s (GSSP)
+2023 and May 2023, undertaken with more than 40               Climate Risk Finance Forum in Frankfurt in April 2024.
+
+
+
+
+              RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE         7
+          2
+
+WHY ARE DONORS PROVIDING PREMIUM
+SUPPORT FOR CLIMATE INSURANCE?
+Insurance enables vulnerable countries to pre-arrange                          Low-income countries and small island states in Africa
+finance and build financial protection before a disaster                       and the Pacific, for example, have rarely purchased
+occurs, for residual risks that cannot be reduced or                           insurance exclusively using their own resources, with
+efficiently retained and managed on government balance                         many countries making very small contributions. While
+sheets. By paying an amount upfront in premium                                 many middle-income countries pay for insurance,
+payments, governments increase the likelihood of                               coverage has been limited and falls far short of their
+receiving timely funding to help cover disaster losses and                     protection needs.
+damages and bridge the gap until additional resources
+are mobilised.                                                                 In the last decade, donors and implementers have tried
+                                                                               different approaches to supporting insurance solutions,
+Since the mid to late 2000s, with rising needs due to                          particularly investing capital into regional risk pools
+the increased severity and frequency of climate-related                        and providing technical assistance. However, they
+shocks, development partners have invested large sums                          have found that these approaches are insufficient to
+to support the development of insurance products                               significantly reduce insurance prices or stimulate country
+and establish risk pools to help vulnerable countries                          uptake and thereby increase the amount of protection
+insure themselves against climate-related disasters,                           being provided. Compared with capital and technical
+in particular against tropical cyclones, droughts, and                         support, premium support directly reduces the price of
+floods.17 Despite these investments, demand for such                           insurance, and has the potential to provide a more direct
+products has been limited, particularly in Africa and                          route to development impact. Just a few years ago, most
+the Pacific, lagging behind donors’ initial expectations.18                    donors were reluctant to consider premium subsidies.
+
+17 For instance, the UK and Germany provided capital for the risk pools, e.g. around USD100 million into ARC (see ARC (2022), Integrated Annual Report
+   2022. p.110. Available at: https://www.arc.int/sites/default/files/2024-02/ARC-IAR-2022.pdf), or general support to the World Bank’s Global Risk
+   Insurance Facility (GRiF)/Global Shield Financing Facility (GSFF), e.g. USD145 million in 2018. (See World Bank Group. (2018), ‘World Bank Group,
+   Germany, and UK Launch USD145 Million Financing Facility to Support Earlier Action on Climate and Disaster Shocks’. Available at: https://www.
+   worldbank.org/en/news/press-release/2018/10/12/world-bank-group-germany-and-uk-launch-145-million-financing-facility-to-support-earlier-
+   action-on-climate-and-disaster-shocks
+18 For instance, in the UK Department for International Development (DFID)’s ARC business case, it was initially assumed that ‘with some donor
+   capital to kick-start the risk pool, countries will be able to afford premiums from their own revenues – perhaps in the long term, reducing reliance on
+   humanitarian aid.’ See DFID. (2014), ARC business case intervention summary. Available at: https://iati.fcdo.gov.uk/iati_documents/4440578.odt. In
+   contrast, only three countries were insured after six years without premium subsidies (see ARC (2019), Annual report. p.9. Available at: https://www.
+   arc.int/sites/default/files/2021-10/ARCLtd_2019_Audited_Financial_StatementsEN.pdf)
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                       8
+However, in recent years, several actors have switched                        premiums –premium support can enable insurance
+their approach, and now increasingly view international                       protection that would otherwise not be in place. In
+premium support as a major strategy to increase uptake                        fragile settings or highly constrained contexts, or in
+and coverage, to help countries better manage climate                         circumstances where donors cannot provide premium
+risk.19 Underlying this approach is an assumption that                        support directly to governments, for instance, with
+cost is a key barrier that donors are able to address, and                    governments under sanctions, subsidies to humanitarian
+therefore by providing subsidies to reduce the cost of                        organisations enable donors to create coverage that
+premiums, donors can help increase country uptake and                         would otherwise not be possible. In middle-income
+protection.                                                                   countries, such as in the Caribbean, premium subsidies
+                                                                              are seen as a tool to help countries who have already
+With the same reasoning, premium subsidies can be                             purchased insurance to expand their coverage; gradually
+used by donors and implementers to incentivise a                              enabling them to integrate increases in premium
+government to increase their insurance coverage. With                         financing into their budgets, which in turn will serve to
+premium support, governments can trial an insurance                           increase their overall protection.21
+policy to better understand its value and bridge the time
+to integrate insurance premiums into their budgetary                          The research suggests that, in addition to directly
+cycle. Subsidies can help a country that is already a                         increasing coverage, donors aim to achieve several
+policyholder extend its use of insurance and therefore                        additional outcomes through premium subsidies. For
+extend its protection. In both cases, subsidies can help                      example, to support insurance as a general approach
+build political buy-in and integrate disaster risks into a                    to finance disaster risks; to help with the uptake and
+government’s systems and processes.                                           development of new insurance products and markets;
+                                                                              or to enable product innovations or longer return
+Interviews with stakeholders suggested that expectations                      periods that otherwise would not be politically viable
+regarding how to achieve increased coverage differ                            for governments to fund. Another outcome could
+depending on the country’s region and income level. In                        be to stabilise risk pools through increasing their
+the context of increasing protection for lower-income                         diversification and revenue, which improves their
+countries, such as African countries and small island                         economies of scale. For donors with capital invested,
+states in the Pacific, premium subsidies are viewed as a                      subsidies can help protect their initial investment by
+tool to increase the number of countries in a risk pool,                      bolstering the financial health of the risk pools. In
+to retain customers, and bring back customers who have                        the climate context, some donors consider premium
+not renewed their policies.20 In countries with severe                        subsidies as a way to demonstrate shared responsibility
+constraints on their ability to purchase insurance – such                     for climate-related losses and damages, and therefore
+as a low fiscal space, low tax ratios, high debt burdens,                     as an important part of loss and damage funding
+and significant opportunity costs when paying insurance                       arrangements.
+
+
+
+
+19 For instance, several long-time supporters of the African risk pool started funding premium subsidies, such as Germany via support to ARC’s
+   Premium Support Facility in 2020 (see https://www.kfw-entwicklungsbank.de/International-financing/KfW-Development-Bank/About-us/News/
+   News-Details_620288.html), 2021 (see https://www.arc.int/news/german-government-announces-eu18m-premium-support-subsidize-climate-
+   insurance-african-risk), and 2023 (see https://www.transparenzportal.bund.de/de/detailsuche/DE-1-202136927), as well as the UK (see https://
+   devtracker.fcdo.gov.uk/programme/GB-GOV-1-300751/projects), Switzerland (see https://www.eda.admin.ch/deza/en/home/themes-sdc/
+   state-economic-reforms/corruption.html/content/dezaprojects/SDC/en/2021/7F10890/phase1) and the US (see https://www.usaid.gov/climate/
+   adaptation/prepare-initiative) via AfDB’s ADRiFi multi-donor trust fund since 2021. See also blog on the discussions during Bonn Climate Week in
+   2023: Bertram, V. & Chowdhary, J. (2023), ‘From ‘no-go’ to ‘must have’: where next for premium support?’ Centre for Disaster Protection. Available at:
+   https://www.disasterprotection.org/blogs/from-no-go-to-must-have-where-next-for-premium-support.
+20 For instance, the African risk pool considers premium support a solution to tackle the lack of affordability problem of countries which increases
+   countries’ participation, retains customers, or brings back customers who dropped out. See ARC. (2023), Integrated Annual Report 2021. p. 22
+   Available at: https://www.arc.int/sites/default/files/2023-10/ARC-IAR-2021.pdf
+21 The Caribbean risk pool CCRIF, for instance, considers premium support with the objective to increase coverage. See CCRIF. (2023), Annual Report
+   2022/23. p. 2 Available at: https://www.ccrif.org/sites/default/files/publications/annualreports/CCRIFSPC-Annual-Report-2022-2023_lowres.pdf
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                       9
+          3
+
+IS PREMIUM SUPPORT LEADING TO INCREASED
+UPTAKE AND COVERAGE?
+After some years of international premium support,                              dependent on subsidies. In contrast, premium discounts
+insurance coverage has increased. Yet vulnerable                                offered in the Caribbean by CCRIF seem to have led
+countries appear to have rarely increased their financial                       to both increased country contributions and increased
+contributions towards premium payments. In the Pacific                          coverage levels.25
+and in Africa, information on subsidy levels is not
+publicly available,22 but from donor spending data it is                        With vulnerable countries facing multiple crises –
+possible to observe how increasing donor contributions                          including the global covid-19 pandemic, increasing debt,
+have led to increased coverage levels. Coverage numbers                         energy and food price rises, and climate change – many
+for Africa and the Pacific indicate that most increases in                      countries’ fiscal space has become highly constrained.
+coverage were paid for by international support and not                         As a result, the willingness to purchase insurance, even
+through additional country contributions. Vulnerable                            if subsidised, remains below donors’ expectations, and
+countries’ share of total premium payments for ARC has                          there have even been cases of countries declining offers
+remained steady (between 26% and 29%) since donors                              of 100% subsidies.26
+started subsidising in 2020.23 Similarly, the Pacific risk
+pool received EUR10 million in 2024 from the German                             It is in this context that donors have increasingly offered
+government with the intention to significantly subsidise                        premium subsidies to humanitarian organisations, rather
+insurance coverage in the Pacific.24 Throughout Africa                          than exclusively to vulnerable country governments.27
+and the Pacific, insurance protection remains highly                            This is part of a wider effort to foster a shift from ex-
+
+
+22 For instance, in risk pools’ annual reports or the premium support programme documents.
+23 ARC. (2023), Integrated Annual Report 2021. p. 36. Available at: https://www.arc.int/sites/default/files/2023-10/ARC-IAR-2021.pdf and ARC.
+   (2024), Integrated Annual Report 2022. p. 9. Available at: https://www.arc.int/sites/default/files/2024-02/ARC-IAR-2022.pdf
+24 Frankfurt School of Finance and Management. (2024, 17 April), ‘Global Shield supports the climate-vulnerable population of the Pacific island states’
+   https://www.frankfurt-school.de/en/home/newsroom/news/2024/April/Global-Shield-.html. Information on the significant increase in subsidy share
+   was shared during the panel on premium support at the Climate Risk Finance Forum in April 2024.
+25 See figure 5.5. in Plichta, M. and Poole, L. (2024), The state of pre-arranged financing for disasters 2024. Centre for Disaster Protection [forthcoming].
+26 Scott et al. (2022), The Political Economy of Premium Subsidies: Searching for Better Impact and Design. Overseas Development Institute. Available
+   at: https://odi.org/en/publications/the-political-economy-of-premium-subsidies-searching-for-better-impact-and-design/
+27 For instance, the US decided to start providing premium subsidies in 2022, providing a much higher share of USD9.3 million for the humanitarian
+   programme ARC Replica than the total amount of USD2.5 million for countries via ADRiFi. See AFBD, (2021), ‘African Development Bank’s Africa
+   Disaster Risk Financing Program receives USD2.5 million pledge from United States’, AFBD. https://www.afdb.org/en/news-and-events/press-
+   releases/african-development-banks-africa-disaster-risk-financing-program-receives-25-million-pledge-united-states-46718
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                        10
+post to ex-ante approaches in humanitarian finance.                          40% of ARC’s total premium income by 2022.29 In 2023,
+Subsidies to humanitarian organisations enable donors                        additional donor funding of USD35 million from the
+to create protection and provide response capabilities                       World Bank’s GSFF to the UN World Food Programme
+in fragile settings or highly constrained contexts, or in                    (WFP) and UN International Children’s Emergency Fund
+circumstances where donors cannot provide premium                            (UNICEF)30 included premium subsidies, with an aim
+support directly to governments. Further, there is some                      to expand insurance protection in the Caribbean and
+evidence demonstrating that humanitarian actors have                         the Pacific.31 For humanitarian organisations, premium
+distributed insurance payouts to affected populations                        support presents an opportunity for them to access
+considerably faster than governments.28                                      new types of donor funding, in the context of shrinking
+                                                                             budgets from their traditional funding sources. It is
+Subsidies to humanitarian organisations now represent                        unclear whether increased subsidies to humanitarian
+a significant share of overall premium support. From                         organisations have substituted subsidies to countries.
+2018, donors started funding the purchase of insurance
+by humanitarian organisations in Africa, which reached
+
+
+
+
+28 Oxford Policy Management. Independent Evaluation of the African Risk Capacity [forthcoming].
+29 ARC’s 2022 annual report reports USD9.1 million premium income from the humanitarian organisations WFP and Start Network/Save the Children
+   (with a total premium income of USD23.1 million). See ARC. (2024), Integrated Annual Report 2022. p. 55. Available at: https://www.arc.int/sites/
+   default/files/2024-02/ARC-IAR-2022.pdf
+30 Foreign, Commonwealth and Development Office (FCDO). (2023), Annual Review (D0003634) 300751. https://devtracker.fcdo.gov.uk/programme/
+   GB-GOV-1-300751/documents
+31 WFP has used premium subsidies since 2022 in the Caribbean (See Artemis. (2021, 31 December), ‘CCRIF & WFP link parametric insurance
+   with social protection in Dominica’. Available at: https://www.artemis.bm/news/ccrif-wfp-link-parametric-insurance-with-social-protection-in-
+   dominica/), and has committed USD1 million of premium subsidies for coverage in the Pacific (see World Food Programme. (2024, 25 March),
+   ‘Pacific Catastrophe Risk Insurance Company and WFP Partner to Reinforce Disaster Risk Financing in the Pacific Region.’ Available at: https://www.
+   wfp.org/news/pacific-catastrophe-risk-insurance-company-and-wfp-partner-reinforce-disaster-risk-financing).
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                  11
+          4
+
+WHAT MAKES PREMIUM SUPPORT DESIGN SO
+COMPLEX?
+
+                                                                                 •
+Multiple layers of decisions
+                                                                                       Duration: How long should the subsidy last?
+When providing premium support, multiple decisions                                     Should it decrease over time, and if so, at what
+need to be taken. The initial decision should always focus                             rate?
+
+
+                                                                                 •
+on the primary purpose and objective of the subsidy as
+this then has implications for all following decisions.                                Conditions: What conditions should be linked
+Decisions include:                                                                     to the subsidy to achieve the intended objective
+
+     •    Purpose: What is the main purpose or
+          objective of the subsidy?
+                                                                                       and ensure development impact?
+
+                                                                            Design decisions tend to be agreed upon at a programme
+
+     •    Eligibility: Who is eligible to receive a subsidy?
+                                                                            level by donors in conjunction with chosen intermediary
+
+
+
+     •
+                                                                            implementing institutions33. Eligibility is typically pre-
+                                                                            defined and influenced by a donor’s considerations;
+          Allocation: How should the available funds                        for example, Official Development Assistance (ODA)
+          be allocated between eligible countries and/or                    requirements, or exclusions for countries under
+          humanitarian organisations?
+
+
+     •
+                                                                            sanctions or political constraints. Subsidy terms will
+                                                                            be shaped by a programme’s eligibility criteria and
+          Amount/share: What subsidy size is
+                                                                            allocation rules, as well as the availability of donor
+          adequate? What should be the country’s share,
+                                                                            funding for a country or region.
+          and can it be drawn from development banks’
+          country envelopes?32                                              In recent years, attention has largely focused on the
+                                                                            issue of subsidy size – determined by eligibility and
+                                                                            regional or global allocation – compared with other
+
+
+
+
+32 For example, the World Bank’s IDA or AfDB’s African Development Fund (ADF).
+33 Implementing institutions providing premium support include development banks – particularly the World Bank and the AfDB, the latter with a
+   dedicated premium support programme (ADRiFi) – the Global Shield financing facilities, and the regional risk pools.
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                 12
+important considerations in premium support design.34                         regional risk pools in the Caribbean and Africa began
+To date, there has been no real public discussion on                          with very little or no access to premium subsidies, while
+ensuring that the size of subsidies (whether regionally                       countries in the Pacific received high levels of support
+or globally allocated) adequately addresses the needs                         from the beginning. This has had implications, for
+of the recipient country or serves to create meaningful                       example, on a country’s expectations of premium support
+protection.35 Considerations of the subsidy share to be                       levels.
+provided by the recipient government, its duration,
+and whether it can be drawn from development banks’                           Donors have used multiple channels to reach recipients,
+country envelopes, have sparked little meaningful                             impacting how decisions have been made. Most often,
+discussion at the international level – despite serving to                    subsidies are channelled through an intermediary
+critically influence, shape and incentivise future uptake                     implementing organisation, such as a development
+by governments. Which conditions should be placed on                          bank or regional risk pool. These intermediaries manage
+a subsidy is an open question. Conditions may include                         funds that provide grants for premium subsidies; they
+requirements that delivery systems are in place, or to                        typically propose the rules around premium subsidies,
+track impact, for example. These discussions typically                        which donors then approve. Donors can also provide
+happen between donors and implementers as part of                             premium subsidies directly to a country or humanitarian
+a negotiated process behind closed doors. It is unclear                       organisation. In this case, the donor typically takes the
+to what extent they are based on mutually aligned                             decisions on funding allocation, directly negotiating with
+objectives to incentivise future uptake and how they                          the recipient.
+best promote the recipient country’s development
+impact.                                                                       Differences in risk pool participation requirements have
+                                                                              shaped donor expectations regarding the conditions
+                                                                              they attach to premium subsidies. For instance,
+Multiple actors, misaligned                                                   when subsidising ARC insurance via ADRiFi, donors
+incentives and conflicting                                                    made contingency planning from subsidised policies
+objectives                                                                    a pre-condition following the pre-conditions set
+                                                                              for participating in the risk pool. In contrast, in the
+Another source of complexity in premium support                               Caribbean and the Pacific, regional risk pools do not
+design is the range of actors involved and their different                    require such steps as part of the insurance policy, and
+institutional environments, incentives and objectives.                        donors have typically not insisted they be included in the
+                                                                              subsidy arrangement.
+Multiple stakeholders have engaged at different points
+in time in the creation of insurance products and the                         The multiple actors’ objectives and incentives can be
+set up and evolution of the regional risk pools, each                         misaligned at times, potentially leading to premium
+with different approaches to premium subsidies. This                          support criteria and conditions that undermine each
+has proved a major contributing factor in determining                         other. Therefore, it is critical to be aware of potentially
+the different trajectories in how subsidies have been                         differing incentives:
+provided across different regions. For example, the
+
+
+
+
+34 A major proportion of premium support has been provided to regional risk pools, where eligibility and allocation were the first questions to address.
+   The IGP published a paper on global allocation decisions, but there has been no guidance on other dimensions, such as subsidy share, duration,
+   and conditions. Panwar, V. et al. (2022), Methodological guidance to determine the ‘size’ of premium and capital support (PCS) at macro level. IGP
+   research report, Overseas Development Institute. Available at: https://odi.org/en/publications/methodological-guidance-to-determine-the-size-of-
+   premium-and-capital-support-pcs-at-macro-level/
+35 A criterion-based allocation decided on the global/regional level does not necessarily result in an amount that supports the goal of the subsidy.
+   Participants in interviews shared, for instance, that when allocations were made among countries that were insured in the past, the allocation rule
+   might lead to cases where the allocated amount replaces country contributions paid in the past. They also shared that an allocation might result in
+   a small subsidy amount, which would – if the country does not top it up significantly – result in low coverage and insurance payout levels that would
+   not demonstrate the value of insurance in case of a payout.
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                     13
+ Donors                       Donors may wish to protect as many countries as possible, leading to the lowest
+                              possible subsidy per country. Alternatively, they may wish to leverage their support as
+                              much as possible, e.g. by subsidising a country’s increase in coverage. They may favour
+                              countries with closer bilateral relationships. These approaches may lead to high subsidy
+                              amounts for a few selected countries. In terms of duration, donors are incentivised to
+                              aim for shorter periods and to conduct discussions about when to exit. Donors may seek
+                              reassurance that the subsidy’s development objectives can be met, for example, through
+                              conditionality on reporting in the case of an insurance payout.
+
+ Implementers                 Implementers of premium support may have different incentives depending on their
+                              mandate:
+                              For development banks, incentives for premium support may be influenced by
+                              their internal incentive structures, which might promote lending products rather
+                              than insurance.36 If they have grant funding that can be used for their own technical
+                              assistance37 and for premium support, they might be incentivised to maximise the
+                              amount spent on their own services rather than allocations for premium support.
+                              Both scenarios can result in lower amounts available to provide premium support and
+                              insurance protection. Development banks may be strongly incentivised to determine
+                              country selection, allocation decisions, and terms and conditions, to fit their own
+                              institutional framework.
+                              For risk pools, ultimately mandated to sell the insurance products, they may be
+                              incentivised to maximise their business through either leveraging the subsidy to the
+                              greatest extent possible or through seeking to diversify the pool. If the risk pool faces
+                              pressure to grow quickly, they may rush to use up all subsidies early on, rather than
+                              spread them over several years. Facing annual income targets, they might also be less
+                              incentivised to have conversations about who will pay in the future and about conditions
+                              that ensure the impact of development.
+
+ Recipients                   Countries – although limited in their ability to shape premium support design – are likely
+                              to want to secure the highest possible subsidy, for as long as possible, to enable the
+                              highest possible protection for themselves. They may not be willing or well-positioned to
+                              have conversations about who will pay in future. They may present themselves as keener
+                              to take over premium payments in future than they actually are, in order to secure the
+                              subsidy in the present. For the same reason, countries may be less willing to have frank
+                              conversations about their actual preferences on duration and delivery channels, or
+                              about their institutional and capacity-related limitations.
+                              Humanitarian actors might similarly seek to secure as much funding as possible for
+                              their institution or programme. They may want to maximise flexibility on how they spend
+                              their funding, for instance, when deciding how much programme funding will be spent
+                              on premium support versus their own operational costs to prepare for the policy and the
+                              disaster, potentially leading to lower protection through premium support. They may not
+                              be willing to enter conversations about how premium payments will be paid in future.
+
+
+
+
+36 For instance, development banks’ key performance indicators might set incentives to support contingency loans or only offer premium subsidies in
+   countries where loans are either not possible or already in place.
+37 For instance, costs for product development or risk finance education.
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                 14
+Risks and trade-offs in the                                   keep existing countries within the pool. In another
+                                                              instance, they may wish to provide humanitarian
+allocation and design of premium                              organisations with premium subsidies to utilise
+support                                                       effective delivery channels or create protection in fragile
+                                                              contexts; but simultaneously wish to support country
+It is important to acknowledge the risks and trade-offs       uptake, strengthen government systems, and facilitate
+to consider when making decisions around premium              conversations with government about risk ownership.
+support. Deciding to offer certain terms and conditions       These different objectives may not necessarily align
+may have unintended consequences that undermine               comfortably with each other.
+the long-term objectives in offering premium support.
+Similarly, differing objectives may work to counter           Table 1 sets out possible trade-offs when making
+rather than reinforce each other. For example, a donor        decisions around premium support, identified through
+or regional risk pool may wish to incentivise new country     discussions with stakeholders.
+uptake with premium subsidies, but also be keen to
+
+
+
+    Table 1: Premium support design choices and possible implications
+
+     DESIGN CHOICE                                       POSSIBLE IMPLICATIONS AND TRADE-OFFS
+     Eligibility and allocation
+     Countries already insured / in           Countries and loyal customers            This might reduce country
+     the risk pool (having previously         might feel treated fairly, which         willingness to pay for
+     funded premiums themselves)              might ensure their continued             premiums and might not
+     are considered eligible for              participation, if at risk.               maximise coverage and
+     subsidies                                                                         protection.
+     Only new countries or countries          This might incentivise new               It might lead to loyal
+     adding to their existing coverage        countries and maximise coverage          customers feeling
+     are eligible for subsidies               and protection.                          unfairly treated, and
+                                                                                       could potentially act as a
+                                                                                       disincentive for them to
+                                                                                       take out insurance, which
+                                                                                       could decrease coverage
+                                                                                       and protection.
+     Allocation is purely the result          Countries receive a consistent and       Countries might feel
+     of global/regional allocation            coherent criteria-based allocation       unfairly treated because
+     criteria, without considering the        share, leading them to feel fairly       they find the criteria too
+     country context                          treated.                                 complex or biased against
+                                                                                       them, believing it does not
+                                                                                       consider their context.
+                                                                                       The resulting allocated
+                                                                                       size might not incentivise
+                                                                                       a country or lead to
+                                                                                       meaningful or long-term
+                                                                                       coverage as it does not
+                                                                                       sufficiently consider the
+                                                                                       country’s specific context.
+
+
+
+
+              RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE          15
+DESIGN CHOICE                                      POSSIBLE IMPLICATIONS AND TRADE-OFFS
+Donor’s / country’s share of premium payment
+High donor share of total               This could be a high incentive for       This could be a low
+insurance premium                       the country to buy insurance and         incentive for the country
+                                        create protection at once.               to integrate premium
+                                                                                 payments into the
+                                                                                 government’s budgetary
+                                                                                 systems and to pay in the
+                                                                                 future.
+High country share of total             This could be a high incentive for       This could be a low
+insurance premium                       the country to integrate premium         incentive for the country
+                                        payments into the government’s           to buy insurance and
+                                        budgetary systems and to pay in          create protection at once.
+                                        the future.
+Duration
+Multi-year duration                     This increases the chance of a           Compared with using up
+                                        payout for the recipient country,        all the funds for subsidies
+                                        demonstrating the value of               in one year:
+                                        insurance and giving more time for
+                                                                                 For the recipient country:
+                                        advocacy, capacity building, and
+                                                                                 this might lead to lower
+                                        integrating premium payments
+                                                                                 annual support and
+                                        into the government’s budgetary
+                                                                                 protection.
+                                        systems.
+                                                                                 For the pool of countries:
+                                                                                 this might lead to fewer
+                                                                                 countries receiving
+                                                                                 support.
+                                                                                 For risk pools: this might
+                                                                                 lead to lower premium
+                                                                                 income in the current year.
+                                                                                 For donors: It might
+                                                                                 be difficult to commit
+                                                                                 because of constraints in
+                                                                                 donors’ budgetary rules
+                                                                                 and available funding.
+Short-term duration                     Donors might have ad hoc                 This might not help a
+                                        opportunities, such as using             country understand
+                                        unspent funding toward year end          the value of insurance
+                                        for premium support, which could         and integrate premium
+                                        create quick coverage.                   payments into government
+                                                                                 systems to pay beyond
+                                                                                 the subsidy period.
+
+
+
+
+        RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE         16
+       DESIGN CHOICE                                                   POSSIBLE IMPLICATIONS AND TRADE-OFFS
+       Conditions
+       Conditions on the product                          These might ensure that the                       This might lead to the
+       quality and the country systems’                   country’s systems are ready to                    exclusion of capacity-
+       readiness38                                        deliver impact.                                   constrained countries.
+                                                          It might help to prevent funding
+                                                          poor-quality products or
+                                                          inefficient delivery channels.
+       Conditions for monitoring,                         These might show the impact                       This might discourage
+       reporting and evaluations                          of insurance payouts and enable                   or exclude capacity-
+                                                          continuous improvement through                    constrained countries,
+                                                          learning loops.                                   or countries might not
+                                                                                                            be able to comply with
+                                                                                                            agreed conditions.
+       Insured institution to receive premium support
+       Premium support to national                        These might improve the country’s                 If a country has a low level of
+       governments                                        systems and understanding                         readiness and the insurance
+                                                          of climate risks and financial                    product is not linked to a
+                                                          risk management, and build                        reliable money-out system,
+                                                          ownership.                                        this might negatively
+                                                                                                            affect the efficiency and
+                                                                                                            effectiveness of the delivery
+                                                                                                            of insurance payouts.
+
+       Premium support to                                 This might improve the insurance                  This might discourage the
+       humanitarian actors instead of                     product’s quality and the                         country’s government
+       national governments                               insurance payout’s efficiency                     from taking out or paying
+                                                          and effectiveness. It might also                  for insurance.
+                                                          improve capacities within countries
+                                                          if humanitarians collaborate with
+                                                          the national government.
+                                                          It can enable insurance protection
+                                                          in difficult contexts, e.g. fragile
+                                                          settings, where protection is
+                                                          otherwise not feasible.
+
+
+
+There is little available research or transparency on how these trade-offs play out in practice and exactly how
+governments make decisions around purchasing climate insurance. The key point to emphasise is that actors should
+be mindful of these possible trade-offs and proceed with caution in designing premium support to be sure they do not
+inadvertently create disincentives that undermine their core objectives — and may serve to undermine development
+impact in vulnerable countries.
+
+38 Conditions used in premium support programmes were, for instance, criteria related to the government’s disaster risk management and policies. For
+   instance, the AfDB requests the development of DRF strategies as part of the premium subsidisation within its ADRiFi programme. See country-specific
+   ADRiFi appraisal documents, for instance, Mauritania: African Development Fund. (2020), Africa Disaster Risk Financing Programme in Mauritania:
+   Appraisal Report. Available at: https://www.afdb.org/en/documents/mauritania-africa-disaster-risks-financing-programme-adrifi-appraisal-report
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                    17
+          5
+
+WHAT ARE THE PROBLEMS WITH CURRENT
+APPROACHES TO PREMIUM SUPPORT?
+Our research identified a range of problems with the way                      is decided on a programme- or project-level, with
+premium support is allocated, designed, and administered.                     discussions around premium support mainly approached
+It has been three years since the SMART Principles were                       from the donor or fund holder’s perspective, without
+introduced to provide foundational guidelines around                          sufficiently accommodating the country’s context and
+enhancing risk finance effectiveness through greater                          voices. This often leads to a one-size-fits-all approach that
+affordability and sustainability (see overview of the                         does not take into account specific barriers, development
+principles in Annex39; in that timeframe we have found that                   needs and priorities within the country.
+many donors and implementers find them hard to follow.
+Currently, none of the international premium subsidy                          Our research suggests that honest conversations about
+programmes meet all of these basic guardrails.40                              the recipient countries’ political contexts, barriers,
+                                                                              and possibilities are not happening between all critical
+                                                                              stakeholders, including donors, implementers, and
+Decision-making remains                                                       recipient countries. This involves discussions regarding
+dominated by global actors                                                    premium subsidy objectives, responsibilities and
+                                                                              commitments on subsidy terms, as well as conditions and
+Premium support allocation, eligibility criteria and                          future payment of premiums. This can serve to create a
+rules are mostly driven by donors and intermediary                            high risk of protection collapse after subsidisation, due to
+organisations at global and regional levels. Some of                          unrealistic assumptions.
+these terms may be pre-determined by their institutional
+framework and the type of funding available, such as a                        Countries who stand to receive premium subsidies
+donor’s ODA requirements, an intermediary development                         are not adequately represented in decision-making
+bank’s institutional allocation framework, or country/                        fora on premium support. The SMART Principles call
+regional funding envelopes. Typically, premium support                        for transparency towards recipient countries around
+                                                                              governance structures and decision-making, and for
+
+39 Toepper & Stadtmueller. (2022), Smart Premium and Capital Support: Enhancing Climate and Disaster Risk Finance Effectiveness Through Greater
+   Affordability and Sustainability. InsuResilience Global Partnership. Available at: https://www.insuresilience.org/publication/smart-premium-and-
+   capital-support-enhancing-climate-and-disaster-risk-finance-effectiveness-through-greater-af-fordability-and-sustainability/
+40 Some implementers have followed some of the criteria; for instance, PCRIC follows the SMART principles on eligibility and allocating premium
+   subsidies. See Global Shield. (2024, 12 June), ‘Pacific Island Countries to receive premium support from Global Shield’. Global Shield Available at:
+   https:/www.globalshield.org/news/pacific-island-countries-to-receive-premium-support-from-global-shield/
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                     18
+flexibility to allow for context-specific adjustments.41                     on eligibility, allocations, terms and conditions, and on
+Countries are too often unaware of this and have neither                     application and negotiation processes.
+a say in the rules and conditions around premium
+support, nor a route to challenge what they consider to be                   Through the agreement and endorsement of the SMART
+inappropriate for their country context or poor practice.                    Principles, the international community has agreed
+This may lead to a disconnect between the subsidy term’s                     on the importance of transparency towards recipients,
+offer and the country’s needs.                                               the public, and among providers. This includes the
+                                                                             governance of subsidies, project documentation, including
+It is important to note here that the success of a subsidy                   documentation on terms and conditions, money-out
+– in terms of designing a package that truly incentivises                    processes, and monitoring and evaluation (M&E).43
+continued country uptake, maximises coverage, and                            Critical information on whether premium subsidies lead to
+ensures development impact – cannot be achieved                              the intended outcome, whether they incentivise countries
+without in-depth consideration of a country’s political                      to insure or increase their contribution, including country
+and fiscal context, its risk profile, technical capacities,                  and donor share of the premium over time, would be
+and development path. There must be flexibility to                           necessary to understand whether subsidies work. This
+course-correct the design if a subsidy does not meet the                     transparency would also enable the drawing of critical
+country’s needs or undermines the subsidy’s goals.                           lessons to adapt and optimise the premium support and
+                                                                             the insurance product over time.
+In current processes around premium support, power
+asymmetries mean that governments are typically kept                         Information on the impact of premium subsidies is
+at arm’s-length in a largely passive role. This can lead                     equally difficult to source, such as what additional
+to support that is based on unrealistic assumptions                          coverage has been created through premium support; to
+and expectations, such as timelines within which                             what extent does it lead to increased levels of coverage
+governments will be willing and able to take on the                          and insurance payouts; and whether this coverage is
+premium costs themselves. If there is a significant                          sustained. This relates to a general lack of public and
+disconnect between the goals of the subsidy, the terms                       independent evaluation of donor-supported climate risk
+and conditions offered and the country’s needs, the                          insurance, which makes it difficult to understand and
+likelihood of future uptake and impact is at risk.                           demonstrate the outcomes and impacts of subsidised
+                                                                             insurance policies. The exception is the UK FCDO
+Lack of transparency and                                                     independent evaluation of the African risk pool, ARC.
+                                                                             This evaluation assesses the outcomes and impacts of
+information                                                                  insurance in several African countries, although it does
+                                                                             not explicitly evaluate premium support.44
+Using information in the public domain, it is not
+currently possible to find basic information about who
+                                                                             Beyond the lack of transparency regarding the subsidies
+is providing subsidies to whom, on what basis42, under
+                                                                             themselves and their impact, interviewees shared
+what terms and conditions, and with what objective.
+                                                                             concerns about the transparency of M&E information
+Typically, only piecemeal or aggregated information is
+                                                                             from insurance providers and recipient countries
+available on how premium support has been provided
+                                                                             about the subsidised insurance product and the
+for a region or particular project. There is a general lack
+                                                                             implementation of the insurance payouts. Such a lack of
+of transparency on how decisions are made, including
+
+41 Toepper & Stadtmueller. (2022), Smart Premium and Capital Support: Enhancing Climate and Disaster Risk Finance Effectiveness Through Greater
+   Affordability and Sustainability. InsuResilience Global Partnership, p. 9 and p. 18f. Available at: https://www.insuresilience.org/publication/smart-
+   premium-and-capital-support-enhancing-climate-and-disaster-risk-finance-effectiveness-through-greater-af-fordability-and-sustainability/
+42 A recent exception on information on allocation was the publication of the allocation methodology used by PCRIC to allocate USD10 million of
+   funding among its member states. See Global Shield. (2024, 12 June), ‘Pacific Island Countries to receive premium support from Global Shield’. Global
+   Shield. Available at: https://www.globalshield.org/news/pacific-island-countries-to-receive-premium-support-from-global-shield/
+43 Toepper & Stadtmueller. (2022), Smart Premium and Capital Support: Enhancing Climate and Disaster Risk Finance Effectiveness Through Greater
+   Affordability and Sustainability. InsuResilience Global Partnership, p. 9 and p. 18f. Available at: https://www.insuresilience.org/publication/smart-
+   premium-and-capital-support-enhancing-climate-and-disaster-risk-finance-effectiveness-through-greater-af-fordability-and-sustainability/
+44 The independent impact evaluation of ARC includes an overview of donor commitments to the African risk pool in its assessments of the
+   development impact of ARC insurance, but not at the outcomes and impact levels of the subsidy itself. (See Oxford Policy Management. (n.d.)
+   Independent evaluation of the African Risk Capacity. Available at: https://www.opml.co.uk/projects/independent-evaluation-african-risk-capacity).
+   Another evaluation from the OPM team will be published in 2024, focusing on impact.
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                   19
+transparency breeds confusion and creates risks for the        course-correct when necessary. This poses several risks
+continued success of premium support.                          that threaten the efficiency, effectiveness and impact of the
+                                                               subsidy and the subsidised product. Table 2 shows a range
+The current lack of information and clarity on objectives,     of possible risks raised by research participants that could
+terms and conditions, and critical trade-offs (see also        undermine a subsidy’s efficiency and effectiveness, and
+Table 1) makes it difficult for stakeholders to take           suggests how transparency from donors, implementers,
+decisions that consider all the complexities of premium        recipients and the insurance industry could help mitigate
+support, coordinate and align terms and conditions, and        these risks.
+
+
+
+   Table 2: Transparency measures to mitigate risks with premium support
+
+     RISKS                                                    …CAN BE MITIGATED BY TRANSPARENCY
+     Related to the subsidy
+     Unclear criteria and decision-making could lead to       From donors/implementers to countries on decision-
+     countries feeling treated unfairly compared to others,   making processes and criteria for eligibility and
+     which might decrease the country’s desire to insure.     allocation.
+     Countries are uncertain about what future support        From donors/implementers to countries on criteria and
+     they can expect, which may decrease the country’s        conditions for future premium support, to create clarity
+     desire to insure at once.                                and reliability.
+     Unclear concessional levels of premium support           From donors to implementers, among different
+     prevent comparative analysis of risk finance             implementers of risk finance instruments, and to
+     instruments and lead to suboptimal choice by             countries on terms and conditions, to allow coordination
+     countries.                                               and alignment of donors/implementers on concessional
+                                                              terms and create clarity for country’s decisions.
+     The globally/regionally allocated subsidies and          From implementers to donors on coverage level
+     the national contribution lead to a very low             resulting from allocated subsidy and on minimum
+     level of coverage, so insurance value will not be        subsidy levels that would create meaningful coverage,
+     demonstrated in case of a payout.                        to allow for course correction of subsidy before final
+                                                              offer to countries.
+     The globally/regionally allocated subsidy to a           From implementers to donors on previous national
+     country is higher than previous national premium         contributions, to allow for course correction of subsidy
+     payments and undermines national ownership.              before final offer to countries.
+     The availability of multiple subsidies with              Among donors/implementers on subsidy terms and
+     conflicting goals leads to competition and lower         conditions, to allow for coordination and alignment
+     standards and criteria, creating adverse incentives      before final offer to countries.
+     and unsustainable terms.
+     Subsidy offset by market pricing due to private          From the (re-)insurance industry to implementers/
+     sector rent-seeking.                                     donors on pricing composition, to allow for a
+                                                              comparative assessment.
+     The subsidy does not achieve the intended                From implementers to donors to allow for course
+     outcome, such as incentivising countries to              correction of subsidy over time.
+     increase their contribution.
+     Low demand for subsidised insurance product              From countries to donors regarding the need and
+     without the subsidy.                                     demand for insurance beyond subsidisation.
+     Related to subsidised insurance
+     Subsidised insurance products do not pay out.            From implementers to donors/countries/public on
+                                                              insurance product quality, including triggers and basis
+                                                              risk.
+     Insurance payouts from subsidised policies do not        From countries/implementers to donors/public on
+     reach or address the needs of the most vulnerable        money-out processes and the use of payouts.
+     people – misuse or misdirection of payouts.
+
+
+
+
+               RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE            20
+Lack of focus on quality and                                                   Uncoordinated, unaligned
+impact                                                                         approaches
+The SMART Principles recommend that subsidies fund                             Most premium support is uncoordinated and unaligned
+risk-transfer products that offer good value for money                         – a consequence of it being drawn from multiple funding
+and are coupled with effective, development-oriented                           sources, with potentially conflicting development
+delivery systems to achieve development impact.45 When                         objectives. Without a strategically coordinated approach,
+preparing funding for premium support, donors typically                        donors’ can unintentionally create competition and
+focus on the subsidy itself, and do not verify whether the                     lower standards for criteria of what will get funded. This
+quality of the subsidised product is sufficient to lead to                     potentially undermines long-term goals of sustainable
+its intended development impact. Their decision to fund                        premium financing. For climate-vulnerable countries,
+is built on the assumption of the adequacy and quality                         this may lead to support that is unclear, unpredictable
+of the insurance product (‘money-in’) and the efficiency                       and unreliable.
+and effectiveness of the delivery channels (‘money-
+out’). Both these elements are critical to ensuring the                        One reason for this is that premium subsidy approaches
+insurance policy pays out when it should and that it will                      have developed organically over time. At first, donors
+provide timely support to disaster-affected people. By                         used several funding channels through development
+not verifying the quality of the subsidised product and                        banks. With a surge of premium support due to the
+its delivery channel, donors risk scaling products or                          covid-19 pandemic, they increasingly used project- and
+channels which do not lead to a timely response and the                        programme-level approaches, through multi-donor
+intended development impact.                                                   trust funds, separate funds linked to the risk pools, or
+                                                                               as a direct payment for coverage on behalf of a recipient
+When acting as intermediary organisations, development                         country. This project and programmatic approach
+banks generally aim to address insurance product                               typically gave more freedom to shape a programme’s
+quality during the preparation of premium support or                           design according to the donor’s objectives and country
+via accompanying technical support. However, this does                         needs, while contributing to fragmentation and
+not appear to be consistently undertaken following a                           misalignment of premium support.
+rigorous process. Regional risk pools as intermediary
+organisations may have vested interests in their role                          Against this background, different methodologies have
+as insurance sellers, which subsequently prevents                              been tested for allocating and designing subsidies,
+them from conducting impartial quality assessments                             sometimes within the same region. Approaches have
+when requesting donor support or offering premium                              ranged from paying a small share right up to paying
+subsidisation to countries.                                                    100% of the premium costs; from one-off subsidies for
+                                                                               a single year to trialling sliding scales with reducing
+This issue is, in part, linked to the problem mentioned                        subsidies as part of multi-year agreements; and from
+previously: that information on product quality,                               only using subsidies for existing clients to only offering
+outcomes and development impact is typically not                               subsidies to new clients to create coverage.
+tracked or publicly available. With the exception
+of ARC46, all other risk pools release payouts to                              On a macro level, premium support is not always well-
+governments as general budget support, with limited                            aligned to donors’ other crisis financing instruments
+self-reporting on how payouts impact affected                                  and approaches. Most crisis finance is ad hoc, ex-post
+communities. For most premium subsidies, this means                            support, rather than pre-arranged. A case in point can
+there is no direct line of sight over how payouts have                         be seen between 2017 and 2021, when donors spent
+reached vulnerable communities.                                                only 2.2% of their total crisis financing on pre-arranged
+
+
+
+45 Toepper & Stadtmueller. (2022), Smart Premium and Capital Support: Enhancing Climate and Disaster Risk Finance Effectiveness Through Greater
+   Affordability and Sustainability. InsuResilience Global Partnership, p. 9, and p. 13f. Available at: https://www.insuresilience.org/publication/smart-
+   premium-and-capital-support-enhancing-climate-and-disaster-risk-finance-effectiveness-through-greater-af-fordability-and-sustainability/
+46 Oxford Policy Management. (n.d.) Independent evaluation of the African Risk Capacity. Available at: https://www.opml.co.uk/projects/independent-
+   evaluation-african-risk-capacity
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                    21
+financing, including premium support.47 This figure                             protection into long-term support for climate- and crisis-
+shows that rather than sitting within a coherent strategy                       vulnerable countries.
+and context, subsidies remain an incredibly small part of
+donors’ overall approach to crisis financing. Even within                       Three years is a short timeframe within which to
+pre-arranged finance, in the most part donors do not                            transform governments from ‘unwilling purchasers’
+strategically align the different instruments they employ                       to ‘regular customers’, especially if they are expected
+or support. As an example, premium subsidies are                                to contribute heavily during this period. Governments
+provided independently from concessional contingency                            may go for many years without seeing the benefits of a
+loans or catastrophe bonds.                                                     payout. For example, if a product pays out once every 10
+                                                                                years, there is a more than 70% chance of receiving zero
+The SMART Principles advocate for a level playing field                         payouts over a three-year period. A scheme must run for
+amongst pre-arranged financing instruments and a                                more than 20 years to have a 90% chance of at least one
+value-for-money comparison of premium support with                              payout.
+alternatives to help countries choose the best approach
+for their needs and development goals.48 In practice,                           A short-term approach is even less likely to succeed in
+however, countries’ choices can be easily swayed by                             countries facing severe fiscal distress, such as highly
+funding availability for specific instruments and differing                     indebted nations, or low-income and fragile states. After
+levels of concessionality, serving to distort decision-                         three years of premium subsidisation, AfDB’s mid-term
+making and potentially undermining optimal resource                             review found that ‘‘a five-year time period for supporting
+allocation.                                                                     countries with premium payments is not enough time’
+                                                                                and recommends lengthening the time period it provides
+It seems that donors and implementing organisations                             financial support in each country, requesting ‘more
+are often unsure of the best approach to take when it                           systematic, long-term donor support’’.49
+comes to providing premium subsidies in this complex
+environment, especially when faced with multiple actors                         The SMART Principles further recommend varying
+and institutions, and different country contexts. This lack                     durations based on country-specific circumstances.
+of coordination leaves recipient governments unclear                            These include long-term subsidies for countries in fiscal
+about what exactly is being offered, and importantly,                           distress, and medium-term subsidies determined by a
+under what conditions – rendering them less able to                             plan for future premium payments from potential self-
+make well-informed decisions.                                                   purchasing countries. This suggested differentiation
+                                                                                depending on the country context, however, has not
+                                                                                typically been followed. Instead, durations are usually
+Short-term approaches                                                           determined by donor commitments or standardised
+                                                                                terms by the regional risk pools through a region-wide
+The SMART Principles suggest premium support should
+                                                                                approach.
+be provided for a minimum of three years – although
+one-off subsidies for a single year have happened,                              Regardless of a country’s development path, donors
+particularly when donors are motivated to respond to                            have emphasised the importance of exit strategies for
+a particular need or are required to use up their budget                        premium support, wanting to be sure there really is
+underspends at year end. During the global covid-19                             some nascent demand and they will not be expected to
+pandemic, for example, there was a sharp increase                               subsidise insurance indefinitely. This emphasis on exit is
+in ad hoc, short-term donor funding, where donors                               much more pronounced compared to other sectors, such
+experimented with premium support to create quick                               as social protection, where donors are more cognisant of
+protection in times of multiple crisis. However, this was                       a country’s development trajectory and willing to accept
+done without a clear plan or intention to extend such                           much longer timescales for government to take forward
+
+
+47 Plichta, M. and Poole, L. (2023), The state of pre-arranged financing for disasters 2023, Centre for Disaster Protection. Available at: https://www.
+   disasterprotection.org/publications-centre/the-state-of-pre-arranged-financing-for-disasters-2023
+48 Toepper & Stadtmueller. (2022), Smart Premium and Capital Support: Enhancing Climate and Disaster Risk Finance Effectiveness Through Greater
+   Affordability and Sustainability, InsuResilience Global Partnership, p. 9, p. 15, p. 18. Available at: https://www.insuresilience.org/publication/smart-
+   premium-and-capital-support-enhancing-climate-and-disaster-risk-finance-effectiveness-through-greater-af-fordability-and-sustainability/,.
+49 African Development Bank. ADRiFi Mid-Term Review: Strategy Note for Implementing the ADRiFi Programme, Final Report, p. 4 [forthcoming].
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                       22
+responsibility for financing.50 This preoccupation with                       predominantly allocates short-term subsidies on an
+exit strategies may hamper open, robust conversations                         annual basis.
+with governments about their likely contributions in both
+the short- and medium-term.                                                   Donor budgetary rules also continue to hinder longer-
+                                                                              term approaches. For example, many donor budget
+In recent years, premium support has mostly been                              laws mandate that their funding be spent within the
+offered by risk pools as a standalone offer, without                          same fiscal year. This requirement makes it challenging
+linking it to more sustainable, longer-term sources, such                     for donors to offer multi-year offerings to countries,
+as development banks’ institutional country envelopes.                        especially when they use unspent funds towards the
+While this had initially reinforced a short-term approach,                    year’s end for premium subsidies. Providing multi-
+this trend now seems to be changing. For instance,                            year premium support often proves more challenging,
+since 2019, the AfDB’s ADRiFi programme has offered                           especially as it frequently requires exceptional approvals
+countries to use their concessional African Development                       within donor bureaucracies. However, it is possible: for
+Fund (ADF) allocations for three-year premium                                 example, FCDO provided a multi-year subsidy in Somalia
+financing for African risk pool policies. Despite this shift,                 in 2023.51
+the complementary ADRiFi multi-donor trust fund still
+
+
+
+
+50 See, for example, donors’ support to Kenya’s Hunger Safety Nets programme which only focused on government financing in its third phase after
+   a decade of funding, or Malawi’s Social Cash Transfer Programme where donors have provided 95% of funding annually since 2016/17: UNICEF.
+   (2023), Malawi 2023/24 Social Protection Budget Brief. Available at: https://www.unicef.org/malawi/media/10131/file/Social%20Protection%20
+   Budget%20Brief%202023-24.pdf
+51 The UK gave its first multi-year support to Somalia via ADRiFi (see African Development Bank. (2023, 12 December), ‘COP28: United Kingdom
+   commits £7.4 million additional funding to African Development Bank’s Africa Disaster Risk Financing Programme’. Available at: https://www.afdb.
+   org/en/news-and-events/press-releases/cop28-united-kingdom-commits-ps74-million-additional-funding-african-development-banks-africa-
+   disaster-risk-financing-programme-67026), and Germany provided multi-year funds to Pacific Island countries in 2024 (Frankfurt School of Finance
+   and Management. (2024, 17 April), ‘Climate vulnerable communities of Pacific Island Countries supported by the Global Shield’. Available at: https://
+   www.frankfurt-school.de/en/home/newsroom/news/2024/April/Global-Shield-.html).
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                    23
+          6
+
+WHAT NEEDS TO CHANGE TO IMPROVE
+PREMIUM SUPPORT?
+Shifting power in decision-making
+to countries
+Currently, the rules and conditions for premium support
+are typically set by intermediaries such as development
+banks and regional risk pools, and then approved by
+donors. Discussions around premium support are
+approached from the donor or fund-holder’s perspective;
+the countries under consideration are too often excluded
+from the process and unaware of the rules. This has led
+to a donor-driven focus on allocating global funding
+to eligible countries; neglecting, for instance, how the
+resulting premium support allocation size aligns with
+the recipient country’s realities and needs – insights
+essential for creating a sustainable path to premium
+financing and protection.
+
+As with any development effort, premium support
+should be based on mutual accountability with a
+shared objective, for which both the country and
+international development partners will be jointly
+accountable.52 Premium support needs to integrate a                         how premium payments could be financed in future,
+country’s perspectives into decision-making around                          including embedding them within budget processes or
+allocation rules and their design. Country voices must                      covering them from different financing sources, such
+be central to consider what works and what does not.                        as development finance from international financial
+As a first step, honest exchanges must take place about                     institutions. Research participants suggested this
+
+52 OECD. (2005), Mutual Accountability under Paris Declaration on Aid Effectiveness. Available at: https://www.oecd.org/dac/effectiveness/
+   parisdeclarationandaccraagendaforaction.htm
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                             24
+could be supported by the joint development of a plan
+between the recipient country and the donor and/or the
+implementing organisation, defining how a country will
+increase its financing share over time. As suggested by
+the SMART Principles, premium support programmes
+could offer different terms and conditions for different
+country categories.
+
+Recipient countries must be ensured a seat at the table
+when premium support eligibility criteria, allocation
+rules, and terms and conditions are made; to challenge
+and be sure that their views are considered. A first
+step for implementing organisations could be inviting
+recipient country representatives to committee meetings
+of subsidy funds. This approach aligns with the principles
+of country ownership highlighted in the wider loss and
+damage discourse at COP 28, in which the LDF noted
+that it “will involve developing country Parties that are
+particularly vulnerable to the adverse effects of climate                    information should be shared that is necessary to make
+change during all stages of the Fund’s programme and                         comparative assessments and to coordinate and align
+project cycle, insofar as their respective projects are                      support, including subsidy objectives, criteria, and
+concerned.”53                                                                critical trade-offs (see Table 1) and risks (see Table 2).
+                                                                             One possibility to enhance accountability and mitigate
+Prioritising country ownership ensures that premium                          conflicts of interest is using independent parties to
+support is not only designed with jointly agreed                             develop objective criteria-based allocations that are
+objectives, but is based on realistic assumptions and,                       publicly shared. PCRIC recently used an independent
+importantly, mitigates critical risks, such as protection                    third party to determine the allocation of regional
+collapse, after the subsidy is withdrawn.                                    premium subsidy funding to countries.54
+
+                                                                             Increased transparency on the outcomes and impact of
+Improving transparency and                                                   subsidised insurance products can help us understand
+accountability                                                               – and trust – that these products work and lead to
+                                                                             the intended development impact. Information on
+Too little is publicly known about how subsidies are                         outcomes and impact is also critical to enable continuous
+allocated and designed, and what their impact has been                       improvements in the way premium support is provided.
+or could be. This bears high risks for the efficiency                        This includes sharing information about who finances
+and effectiveness of premium support and subsidised                          what share of premiums over time, and how insurance
+insurance protection. We need a significant shift towards                    payouts from subsidised policies help disaster-affected
+higher transparency and accountability to create more                        people. Without clearly showing where and how
+clarity and reliability for countries. This would also                       premium support leads to the intended objectives and
+enable implementers and donors to take better-informed                       impact, there is a high risk that donors could reduce or
+decisions for higher development impact.                                     stop their support in the future.
+
+Premium support should be transparently reported to                          More transparent conversations will pave the way
+recipients, including the criteria and decision-making                       for accountability and will instigate open, inclusive
+processes on eligibility, allocation, and key terms                          dialogue between relevant stakeholders to jointly
+and conditions. Among all decision makers, relevant                          aim for development impact. Opening up a premium
+
+53 UNFCCC. (2023), Operationalization of the new funding arrangements for responding to loss and damage and the fund established in paragraph 3 of
+   decisions 2/CP.27 and 2/CMA.4. Report by the Transitional Committee. Available at: https://unfccc.int/documents/632319
+54 Global Shield. (2024, 12 June), ‘Pacific Island Countries to receive premium support from Global Shield’. Available at: https://www.globalshield.org/
+   news/pacific-island-countries-to-receive-premium-support-from-global-shield/
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                   25
+support ‘black box’ may lead to some uncomfortable                            To fulfil these responsibilities regarding quality of the
+questions, such as why some countries or humanitarian                         subsidised product, donors, development banks or
+institutions have received support and others have not.                       humanitarian institutions could ask for evidence that the
+However, transparency does not necessarily mean every                         product provides good value for money. This could be in
+detail has to be shared publicly: commercially sensitive                      the form of quality assurance or impartial assessments
+information, for example, could be protected. The act of                      before, or as an implementing condition for, providing
+transparency will ultimately help mitigate critical risks                     subsidies. This could be, for example, a value-for-money
+and actively guard against adverse incentives associated                      analysis of the insurance product, including its product
+with the subsidy, securing the likelihood that premium                        pricing. To ensure quality of the delivery channel linked
+support will achieve sustainable impact.                                      to the subsidised product, donors, development banks
+                                                                              or risk pools could facilitate assessments of proposed
+                                                                              delivery channels; or checks that the underlying theory
+Integrating consideration of both                                             of change links products to reasonable development
+quality and development impact                                                impacts. This may require more explicit consideration
+                                                                              of the extent to which a country’s public financial
+All actors need to recognise that providing or receiving an                   management policies, practices, and procedures enable it
+insurance subsidy entails a responsibility to ensure the                      to respond efficiently and effectively to disasters without
+quality of the product and its potential for development                      loss of integrity and accountability.55 Implementing
+impact. There is a risk that premium support scales up                        organisations could be required to regularly report on
+poor-quality insurance and delivery systems that fail                         their assessments of quality and impact, and ensure
+to create meaningful development outcomes. While                              they have appropriate expertise within their teams. If
+ultimate ownership lies with the recipient country,                           products and delivery systems need to be improved,
+donors, implementers and humanitarian institutions                            donors could provide complementary funding lines, for
+share significant responsibilities. This responsibility                       example, to help improve product quality, strengthen
+increases with higher subsidy levels and lower capacities                     national processes, or build supporting systems. In
+in the recipient country. In addition, when a risk pool                       conclusion, donors, humanitarian institutions and
+acts as the intermediary for premium support, a conflict                      implementers of premium support should establish clear
+of interest arises in assessing the quality of their own                      standards and support insurance solutions only when
+product. In such cases, donors, development banks, and                        confident they will deliver development impact.
+humanitarian institutions bear a greater responsibility
+for securing product quality.
+                                                                              Levelling the playing field of risk
+                                                                              financing
+                                                                              International crisis financing is heavily skewed toward
+                                                                              post-shock financing. As noted previously, between 2017
+                                                                              and 2021, donors spent a mere 2.2% of their total crisis
+                                                                              financing on pre-arranged financing, including premium
+                                                                              support.56 Although donors have invested significant
+                                                                              amounts in support of climate insurance and disaster
+                                                                              risk finance, this is still vastly outweighed by the amount
+                                                                              of international crisis finance that is arranged post-
+                                                                              shock.
+
+                                                                              This approach leaves countries in a situation where
+                                                                              it becomes almost nonsensical to invest scarce time
+
+
+55 For instance, donors and implementers could check the results of diagnostic tools such as the World Bank’s Disaster Resilient and Responsive Public
+   Financial Management assessment, where available.
+56 Plichta, M. and Poole, L. (2023), The state of pre-arranged financing for disasters 2023, Centre for Disaster Protection. Available at: https://www.
+   disasterprotection.org/publications-centre/the-state-of-pre-arranged-financing-for-disasters-2023
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                   26
+                                                                                 development bank reforms or collaborating with the
+                                                                                 LDF or the Green Climate Fund. More development
+                                                                                 banks could include premium subsidies as an option for
+                                                                                 countries to purchase with their country envelopes (e.g.
+                                                                                 IDA, ADF).58
+
+                                                                                 This shift should be accompanied by a deeper
+                                                                                 understanding of how the different pre-arranged
+                                                                                 financing instruments compare and can complement
+                                                                                 each other within a coherent strategy. A lack of
+                                                                                 transparency from providers of pre-arranged financing
+                                                                                 still hinders meaningful comparison of instruments that
+                                                                                 could enable countries to choose their optimal suite
+                                                                                 of risk finance tools. As insurance protection remains
+                                                                                 limited, lending products may appear more accessible;
+                                                                                 for instance, between 2020 and 2022, contingency
+                                                                                 lending accounted for 65% of pre-arranged finance,
+                                                                                 while insurance coverage accounted for only 33%.59
+                                                                                 From a recipient country’s perspective, the development
+                                                                                 of disaster risk diagnostics and strategies could help
+and resources in insurance, undermining their interest                           to build a deeper understanding of how different
+in insurance. Why should they go to all the effort of                            pre-arranged financial instruments compare and can
+agreeing and negotiating a premium subsidy and annual                            complement each other to meet country needs. Paying
+insurance policy, when much larger amounts of money                              more attention to comparing and aligning instruments,
+are likely to be available if a shock occurs? This calls for                     including concessionality levels such as subsidy terms
+a major shift in the share of crisis finance that is pre-                        and conditions, would enable donors and countries to
+arranged.                                                                        work jointly towards levelling the playing field of risk
+                                                                                 finance instruments and ultimately enable countries
+The example of Cyclone Freddy in Mozambique                                      to select instruments that best meet their needs and
+illustrates this strongly. Following the tropical cyclone,                       priorities.
+the government was able to access USD300 million in
+grant financing from the IDA’s Crisis Response Window,
+whereas, in contrast, a World Bank-subsidised insurance                          Thinking of premium support as a
+policy paid out less than USD1 million.57 Without a major                        long-term solution
+shift in the share of crisis finance that is pre-arranged,
+it is hard to incentivise greater risk ownership amongst                         Our research shows that previously, a major concern of
+governments and any type of premium support is likely                            donors and implementers has been who will take over
+to have limited long-term effects.                                               future payments, and how to quickly and responsibly exit
+                                                                                 premium support. This view now seems to be changing,
+This shift to increasing levels of pre-arranged finance                          with more premium support providers acknowledging
+needs to be pursued by both donor and recipient country                          the need for longer-term support to protect the poorest
+governments, for example, when negotiating multilateral
+
+
+57 World Bank Group. (2023, 19 May), ‘World Bank Mobilizes USD150 Million to Help Mozambique Recover From Cyclone Freddy’. Available at: https://
+   www.worldbank.org/en/news/press-release/2023/05/24/world-bank-mobilizes-150-million-to-help-afe-mozambique-recover-from-cyclone-
+   freddy; and: World Bank Group. (2024), Proposed program restructuring of Mozambique Disaster Risk Management and Resilience Program.
+   Available at: https://documents1.worldbank.org/curated/en/099021224011030368/pdf/P166437110597804c18797120aa36d29b91.pdf
+58 The AfDB is currently the only development bank that offers member countries to use their country allocation (ADF). This is limited to 50% of the ARC
+   insurance premium and up to three years. ADRiFi’s mid-term review in 2022 recommended removing both the cap in subsidy share and the three-
+   year limitation to enable permanent access to premium financing via their ADF. African Development Bank. ADRiFi Mid-Term Review: Strategy Note
+   for Implementing the ADRiFi Programme, Final Report, p. 4 [forthcoming].
+59 See Figure 3.4. in Plichta, M. and Poole, L. (2023), The state of pre-arranged financing for disasters 2023. Centre for Disaster Protection. Available at:
+   https://www.disasterprotection.org/publications-centre/the-state-of-pre-arranged-financing-for-disasters-2023
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                        27
+and most vulnerable people.60 This shift is welcome
+where high-quality products are being subsidised, and
+it should continue. As one donor expressed: “It is the
+new reality that premium subsidies should be expected
+as part of the longer-term solution, rather than being
+offered as an interim to get disaster risk finance up and
+running.”
+
+Many others who were consulted during the research
+– at the level of technical experts and civil servants
+– signalled acceptance that longer-term premium
+support to create direct protection is an international                       strive to help them overcome difficulties through the
+responsibility. This mindset shift towards a higher level                     provision of multi-year reliable funding, with durations
+of international responsibility seems driven both by the                      that reflect the pace of a country’s development path.
+pragmatic recognition of decreasing economic growth                           While countries should focus on improving their public
+with shrinking fiscal space in many disaster-prone                            financial management and improving and scaling
+countries, and possibly by the momentum behind the                            delivery systems (e.g. social protection).
+operationalisation of the LDF.
+                                                                              Implementers and risk pools should resist the temptation
+The more a country struggles with managing and                                to use a blanket ‘watering can’ approach of distributing
+financing their vulnerability to climate or disaster                          funding evenly among all countries year-by-year, which
+risks, the higher the responsibility of the development                       maximises coverage only in the short term. Instead,
+partner to support. In particular, low-income and                             they should carefully assess where and how a multi-year
+fragile countries face severe limitations in financing                        approach can lead to impactful outcomes in the long
+their disaster risks and therefore rely on the support of                     term, even if this means fewer countries receive support
+development partners. In these cases, donors should                           in the short term.
+
+
+
+
+60 See footnote 52 with examples of multi-year support from the UK and Germany. See also blog on the discussions during Bonn Climate Week in
+   2023: Bertram, V. & Chowdhary, J. (2023), ‘From ‘no-go’ to ‘must have’: where next for premium support?’ Centre for Disaster Protection. Available at:
+   https://www.disasterprotection.org/blogs/from-no-go-to-must-have-where-next-for-premium-support
+
+
+
+
+                  RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                     28
+          7
+CONCLUSION
+In summary, this insight paper explores the current state                      Shield funding62, and there will likely be more discussions
+of international premium support and questions why                             on premium support as a potential way to channel loss
+it has yet to result in an increase in countries’ financial                    and damage financing in future. It is still currently unclear
+contributions towards premium payments. The path to                            what role premium support will play in the new LDF.
+scaling up insurance protection is through continued                           The UNFCCC document on operationalisation of the
+country uptake and financing – as has always been the                          funding arrangements for responding to loss and damage
+primary aim for donors. However, the way premium                               lists “insurance mechanisms, risk-sharing mechanisms,
+support is currently allocated and designed does not                           [and] pre-arranged finance” among the potential
+effectively support that aim. This insight paper’s central                     financial instruments that the Fund may deploy.63 There
+argument is that the current approach to premium                               are, however, deeply ingrained negative connotations
+support is not yet fit for purpose, and that donors and                        surrounding insurance in the loss and damage discourse
+implementers need to make several key shifts to help                           that should be considered, in particular about the
+achieve their aims of increased country uptake, to scale                       appropriateness of funding future shock response from
+and sustain development impact. Taking these steps                             the LDF.64
+would help create a longer-term, more inclusive and
+impactful approach to subsidising insurance for climate                        To deliver on its ambition, international premium
+risks.                                                                         support needs to be rethought with much greater
+                                                                               reflection on the broader context of crisis financing, the
+Reforming premium support is all the more important                            opportunities for vulnerable country engagement, and
+given current developments with the Global Shield, which                       on the need for greater transparency and accountability
+positions itself as a provider of subsidies and as a key part                  to ensure quality and impact. Meeting the needs and
+of the mosaic of financing approaches designed to respond                      priorities of vulnerable countries should be front and
+to climate-induced loss and damage needs.61 The V20                            centre of all future approaches to premium support.
+has recently called for a significant increase of the Global
+
+
+61 V20. (2022, 25 October), Working towards a Global Shield against Climate Risks. Available at: https://www.v-20.org/global-shield-against-climate-
+   risks
+62 V20. (2024), V20 Ministerial Dialogue XII Communiqué: Unlocking Growth and Prosperity through Innovations in Climate Finance and Debt. Available
+   at: https://www.v-20.org/wp-content/uploads/2024/04/V20-Ministerial-Dialogue-Communique-XII-Adopted-on-16-April-2024.pdf
+63 UNFCCC. (2023), Operationalization of the funding arrangements for responding to loss and damage referred to in paragraph 2, including the fund
+   referred to in paragraph 3, of decisions 2/CP.27 and 2/CMA.4. Available at: https://unfccc.int/sites/default/files/resource/cp2023_L1_cma2023_L1.pdf
+64 Climate Change News. (2024, 3 May), ‘Seismic shifts are underway to find finance for loss and damage’. Available at: https://www.climatechangenews.
+   com/2024/05/03/seismic-shifts-are-underway-to-find-finance-for-loss-and-damage/ or: Politico. (2023, 2 July), ‘Why efforts to insure the world against
+   climate change are falling flat’. Available at: https://www.politico.eu/article/why-efforts-insure-world-against-climate-change-fall-flat/ or: Mustapha,
+   S. & Williams, E. (2023), Addressing loss and damage: Insights on the Fund and the Global Shield. Centre for Disaster Protection. Available at: https://
+   www.disasterprotection.org/publications-centre/addressing-loss-and-damage-insights-on-the-fund-and-the-global-shield
+
+
+
+
+                   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE                                     29
+30   RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE
+ANNEX
+Table 3: SMART Principles for Macro-Level Insurance
+                                                                      MACRO-LEVEL
+
+
+
+                                      S
+                             Sustainable Impact for
+                                                      Country Eligibility
+                                                      criteria
+                                                       Poverty
+                                                                                  Duration
+                                                                                  3+ years
+
+                              the most vulnerable      Vulnerability
+
+                                   To whom?
+                                   How long?
+
+
+
+
+                                     M
+                                                      “Value”: expected           “Money”: relative
+                                                      resilience impact           P vs. C performance
+                                                      Proxies: Number of          and crowding in per $
+                                                      beneficiaries;              (grant element)
+                                Value for Morney      protection gap
+                                                      reduction; product
+                                  How much?           suitability
+                                 At what level of
+                                Concessionatity?
+
+
+
+
+                                      A
+                                                      PCS to countries with        Premium financing
+                                                      strong political             share a function of
+                                                      commitment to DRM;           risk and total
+                                                      yet flexibility regarding    govermment
+                                  Accessibility
+                                                      contect and timing           budget
+                                   To whom?
+                                   How long?
+
+
+
+
+                                      R
+                                                      PCS to prevent     Risk transfer       Remaining
+                                                      rent-seeking &     only for residual   premium share
+                                                      undue private      risks as part of    payable by the
+                                                      market rents       IDRM                govermment to
+                               Resilience-Building
+                                                                                             reflect risk
+                                    Incentives
+                                                                                             levels
+                                What conditions?
+                                 How much?
+
+
+
+
+                                      T
+                                                       Transparency      Transparent         Transparent
+                                                       towards           M&E and             money-out
+                                                       recipients and    public              system
+                                                       among             project             documentation
+                                 Transparency &        providers of
+                                   Consislency         support
+                                What conditions?
+                                 How much?
+
+
+
+
+       Source: Toepper & Stadtmueller. 2022.
+
+
+
+
+             RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE   31
+ACKNOWLEDGEMENTS
+The authors would like to thank our interviewees for their valuable insights: V20 (Sara Jane Ahmed), the Global
+Shield Secretariat (Daniel Stadtmüller, Kay Tuschen),the World Bank’s Disaster Risk Financing and Insurance
+team/the GSFF, GSSP/InsuResilience Solutions Fund (Annette Detken, Olga Mursajew), the AfDB’s ADRiFi team
+(Donald Singue, Benard Onzima, Fatoumata Camara, Soarinivo Rakotondratsima, Sothini Nyirenda), ADB (Brigitte
+Balthasar), IADB (Corinne Cathala), ARC (Lesley Ndlovu, Lucy Nyirenda, Gilbert Kayitare, Lorraine Njue, Gloria
+Womitso, Juergen Meisch), PCRIC (Aholotu Palu, Akosita Drova, Charles Owen), InsuResilience Investment Fund
+(Marietta Federson), FCDO/UK (Nicky Jenns, Andrew Wilson), KfW/Germany (Malte Marek), BMZ/Germany
+(Luise Richter), EC/EU (Jose Carlos Edo Monfort), USAID/US (Kathryn Stalberg), GAC/Canada (Fiore Pace, Eve
+Sandra Beremwoudougou, Marjore Cheron), SDC/Switzerland (Friederike Weyer), the Insurance Development
+Forum (Ekhosuehi Iyahen), Munich Re (Michael Roth), Swiss Re (Ivo Menzinger), WTW (Viktoria Seifert), as well
+as government representatives from The Gambia (Mawdo Amadou Jallow) and Mauritania (Moustapha Cheikh
+Abdallahi).
+
+We want to thank all reviewers for their thoughtful comments, especially the extensive feedback from the FCDO/UK
+(Nicky Jenns, Andrew Wilson), the Global Shield Secretariat (Daniel Stadtmüller, Nicola Hanke), the World Bank’s
+Disaster Risk Financing and Insurance team, and colleagues from the Centre for Disaster Protection (Daniel Clarke,
+Lydia Poole, Shakira Mustapha and Eleanor Hevey).
+
+We are also grateful for the fruitful exchanges with the participants of the premium finance workshop organised
+jointly with the Global Shield on the margins of the Bonn Climate Week in June 2023, at the meeting of the AfDB’s
+ADRiFi Oversight Committee in Banjul in February 2024 and in the plenary session on Premium Finance at the
+Climate Risk Finance Forum in Frankfurt in April 2024.
+
+Special thanks also go to our colleague Jak Chowdhary for his great support in data collection, Cristina Stefan for her
+support during the interviews, Sophia Swithern for her support in the area of accountability and Dulce Pedroso for
+her continuous support throughout the research process.
+
+
+
+
+              RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE        32
+REFERENCES
+Alton, B., Beavogui, Y., Cantisani, S.,    Bertram, V., & Chowdhary, J. (2023).          Committee. https://global-
+   Clifford, E., & Nelson, L. (2017).        From ‘no-go’ to ‘must have’:                shield-solutions.org/wp-content/
+   Technical Discussion Paper on             where next for premium support?             uploads/2023/12/GSSP-Country-
+   Concessional Insurance (English).         Centre for Disaster Protection.             Steering.pdf
+   World Bank Group. http://                 https://www.disasterprotection.org/
+                                                                                      Global Shield. (n.d.). Things you need
+   documents.worldbank.org/curated/          blogs/from-no-go-to-must-have-
+                                                                                         to know about the Global Shield.
+   en/269661546940030294/                    where-next-for-premium-support
+                                                                                         https://www.globalshield.org/
+   Technical-Discussion-Paper-on-
+                                           BMZ. (2022). Insurance policies               resources/faq/
+   Concessional-Insurance
+                                             against drought effects – ARC
+                                                                                      Global Shield. (2024, June 12). Pacific
+AfDB. (2020). Africa Disaster Risk           and ARC Replica. German Federal
+                                                                                         Island Countries to receive premium
+   Financing Programme in Mauritania:        Ministry for Economic Cooperation
+                                                                                         support from Global Shield. https://
+   Appraisal Report. https://www.afdb.       and Development (BMZ). https://
+                                                                                         www.globalshield.org/news/
+   org/en/documents/mauritania-              www.bmz.de/en/issues/climate-
+                                                                                         pacific-island-countries-to-receive-
+   africa-disaster-risks-financing-          change-and-development/
+                                                                                         premium-support-from-global-
+   programme-adrifi-appraisal-report         climate-risk-insurance/arc-and-arc-
+                                                                                         shield/
+                                             replica-59528
+AfDB. (2021). African Development
+                                                                                      KfW Development Bank. (2020).
+   Bank’s Africa Disaster Risk Financing   CCRIF. (2023). Annual Report 2022/23.
+                                                                                        News Details on premium support
+   Program receives $2.5 million             CCRIF SPC. https://www.ccrif.org/
+                                                                                        subsidies. https://www.kfw-
+   pledge from United States. https://       sites/default/files/publications/
+                                                                                        entwicklungsbank.de/International-
+   www.afdb.org/en/news-and-                 annualreports/CCRIFSPC-Annual-
+                                                                                        financing/KfW-Development-
+   events/press-releases/african-            Report-2022-2023_lowres.pdf
+                                                                                        Bank/About-us/News/News-
+   development-banks-africa-disaster-
+                                           Climate Change News. (2024,                  Details_620288.html
+   risk-financing-program-receives-25-
+                                              May 3). Seismic shifts are underway
+   million-pledge-united-states-46718                                                 Mustapha, S., & Williams, E. (2023).
+                                              to find finance for loss and damage.
+                                                                                        Addressing loss and damage:
+AfDB. (2023, December 12). COP28:             https://www.climatechangenews.
+                                                                                        Insights on the Fund and the Global
+   United Kingdom commits £7.4                com/2024/05/03/seismic-shifts-
+                                                                                        Shield. Centre for Disaster Protection.
+   million additional funding to African      are-underway-to-find-finance-for-
+                                                                                        https://www.disasterprotection.org/
+   Development Bank’s Africa Disaster         loss-and-damage/
+                                                                                        publications-centre/addressing-
+   Risk Financing Programme.
+                                           DFID. (2014). ARC business case              loss-and-damage-insights-on-the-
+   https://www.afdb.org/en/news-
+                                             intervention summary. UK                   fund-and-the-global-shield
+   and-events/press-releases/cop28-
+                                             Department for International
+   united-kingdom-commits-ps74-                                                       OECD. (2005). Mutual Accountability
+                                             Development. https://iati.fcdo.gov.
+   million-additional-funding-african-                                                  under Paris Declaration on Aid Effec-
+                                             uk/iati_documents/4440578.odt
+   development-banks-africa-disaster-                                                   tiveness. https://www.oecd.org/dac/
+   risk-financing-programme-67026          FCDO. (2023). Annual Review                  effectiveness/parisdeclarationand-
+                                             (D0003634) 300751. https://                accraagendaforaction.htm
+ARC. (2019). Annual report. African
+                                             devtracker.fcdo.gov.uk/programme/
+  Risk Capacity. https://www.arc.                                                     Oxford Policy Management. (n.d.).
+                                             GB-GOV-1-300751/documents
+  int/sites/default/files/2021-10/                                                      Independent evaluation of the
+  ARCLtd_2019_Audited_Financial_           Frankfurt School of Finance and              African Risk Capacity. https://www.
+  StatementsEN.pdf                            Management. (2024, April 17).             opml.co.uk/projects/independent-
+                                              Global Shield supports the climate-       evaluation-african-risk-capacity
+ARC. (2022). Integrated Annual
+                                              vulnerable population of the Pacific
+  Report 2022. African Risk Capacity.                                                 Panwar, V., et al. (2022).
+                                              island states. https://www.frankfurt-
+  https://www.arc.int/sites/default/                                                    Methodological Guidance to
+                                              school.de/en/home/newsroom/
+  files/2024-02/ARC-IAR-2022.pdf                                                        Determine the ‘Size’ of Premium
+                                              news/2024/April/Global-Shield-.html
+                                                                                        and Capital Support (PCS) at
+ARC. (2023). Integrated Annual
+                                           Global Shield. (2022). German G7             Macro Level. IGP research report,
+  Report 2021. African Risk Capacity.
+                                              Presidency and V20 Concept.               Overseas Development Institute.
+  https://www.arc.int/sites/default/
+                                              https://www.globalshield.org/wp-          https://odi.org/en/publications/
+  files/2023-10/ARC-IAR-2021.pdf
+                                              content/uploads/2022/10/2022-             methodological-guidance-to-
+Artemis. (2021, December 31). CCRIF           Global-Shield-against-Climate-            determine-the-size-of-premium-
+   & WFP link parametric insurance            Risks_Concept-_FINAL.pdf                  and-capital-support-pcs-at-macro-
+   with social protection in Dominica.                                                  level/
+                                           Global Shield. (2023). Global Shield
+   https://www.artemis.bm/news/
+                                              Solutions Platform: Rules of
+   ccrif-wfp-link-parametric-insurance-
+                                              Procedure for the Country Steering
+   with-social-protection-in-dominica/
+
+
+
+
+               RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE              33
+Plichta, M., & Poole, L. (2023). The       UNFCCC. (2024). Report of the            World Bank Group. (2018, October 12).
+    State of Pre-Arranged Financing          Conference of the Parties on its         World Bank Group, Germany, and UK
+    for Disasters 2023. Centre for           twenty-eighth session, held in the       Launch $145 Million Financing Facility
+    Disaster Protection. https://www.        United Arab Emirates from 30             to Support Earlier Action on Climate
+    disasterprotection.org/publications-     November to 13 December 2023.            and Disaster Shocks. World Bank
+    centre/the-state-of-pre-arranged-        Addendum. Part two: Action taken         Group. https://www.worldbank.org/
+    financing-for-disasters-2023             by the Conference of the Parties at      en/news/press-release/2018/10/12/
+                                             its twenty-eighth session. United        world-bank-group-germany-and-uk-
+Scott, Z., Bailey, R., & Wiggins, S.
+                                             Nations Framework Convention on          launch-145-million-financing-facility-
+  (2022). The Political Economy of
+                                             Climate Change. https://unfccc.int/      to-support-earlier-action-on-climate-
+  Premium Subsidies: Searching for
+                                             documents/637067                         and-disaster-shocks
+  Better Impact and Design. Overseas
+  Development Institute. https://odi.      UNICEF. (2023). Malawi 2023/24           World Bank Group. (2023, May 19).
+  org/en/publications/the-political-         Social Protection Budget Brief.          World Bank Mobilizes $150 Million
+  economy-of-premium-subsidies-              https://www.unicef.org/malawi/           to Help Mozambique Recover From
+  searching-for-better-impact-and-           media/10131/file/Social%20               Cyclone Freddy. World Bank Group.
+  design/                                    Protection%20Budget%20Brief%20           https://www.worldbank.org/en/
+                                             2023-24.pdf                              news/press-release/2023/05/24/
+Toepper, M., & Stadtmueller, D. (2022).
+                                                                                      world-bank-mobilizes-150-million-
+   Smart Premium and Capital               V20. (2021). Premium Support –
+                                                                                      to-help-afe-mozambique-recover-
+   Support: Enhancing Climate and            Background Paper. Vulnerable
+                                                                                      from-cyclone-freddy
+   Disaster Risk Finance Effectiveness       Twenty (V20) Group of Ministers of
+   Through Greater Affordability             Finance. https://climate-insurance.    WFP. (2024, March 25). Pacific
+   and Sustainability. InsuResilience        org/wp-content/uploads/2020/04/          Catastrophe Risk Insurance
+   Global Partnership. https://www.          Premium-Support-Background-              Company and WFP Partner to
+   insuresilience.org/publication/           Brief_8th-June.pdf                       Reinforce Disaster Risk Financing
+   smart-premium-and-capital-                                                         in the Pacific Region. World Food
+                                           V20. (2022, October 25). Working
+   support-enhancing-climate-and-                                                     Programme. https://www.wfp.org/
+                                             towards a Global Shield against
+   disaster-risk-finance-effectiveness-                                               news/pacific-catastrophe-risk-
+                                             Climate Risks. https://www.v-20.
+   through-greater-af-fordability-and-                                                insurance-company-and-wfp-
+                                             org/global-shield-against-climate-
+   sustainability/                                                                    partner-reinforce-disaster-risk-
+                                             risks
+                                                                                      financing
+UNFCCC. (2023). Synthesis report
+                                           V20. (2024). V20 Ministerial Dialogue
+  on existing funding arrangements
+                                             XII Communiqué: Unlocking
+  and innovative sources relevant
+                                             Growth and Prosperity through
+  to addressing loss and damage
+                                             Innovations in Climate Finance
+  associated with the adverse
+                                             and Debt. Vulnerable Twenty (V20)
+  effects of climate change. United
+                                             Group of Ministers of Finance.
+  Nations Framework Convention on
+                                             https://www.v-20.org/wp-content/
+  Climate Change. https://unfccc.int/
+                                             uploads/2024/04/V20-Ministerial-
+  sites/default/files/resource/TC2_
+                                             Dialogue-Communique-XII-
+  SynthesisReport23May23.pdf
+                                             Adopted-on-16-April-2024.pdf
+
+
+
+
+               RETHINKING PREMIUM SUPPORT – ENHANCING THE IMPACT AND SUSTAINABILITY OF CLIMATE RISK INSURANCE           34
+Contact information                Cover photo: Martin Harvey, Getty Images
+Centre for Disaster Protection     Illustrations: Camille Aubry
+WeWork
+1 Poultry
+London EC2R 8EJ
+United Kingdom
+  info@disasterprotection.org
+  disasterprotection.org
+  Centre for Disaster Protection
+

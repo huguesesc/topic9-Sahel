@@ -1,0 +1,9 @@
+trigger,ssp,metric,median_change,n_models,n_up,n_down,wilcoxon_p
+absolute,ssp245,P_N_ge2,-0.1725,15,1,14,0.0021
+absolute,ssp245,VR,-0.6039,13,1,12,0.0034
+absolute,ssp585,P_N_ge2,-0.2314,15,1,14,0.0010
+absolute,ssp585,VR,-0.3213,12,2,10,0.0210
+percentile,ssp245,P_N_ge2,0.1020,15,11,4,0.0075
+percentile,ssp245,VR,-0.0372,15,7,8,0.5245
+percentile,ssp585,P_N_ge2,0.0529,15,9,6,0.3342
+percentile,ssp585,VR,-0.2305,15,6,9,0.1876

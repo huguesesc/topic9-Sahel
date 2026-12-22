@@ -1,0 +1,2 @@
+n_rows,n_matched_r2,max_abs_diff_f,max_abs_diff_p0,abs_trigger_threshold_source
+600,600,4.615384615394569e-06,4.705882352934454e-06,"model own 1981-2014 Weibull 1/R quantile (r2_analysis.py line 118: thr = weibull_q(x[b], 1/R), x = model series)"

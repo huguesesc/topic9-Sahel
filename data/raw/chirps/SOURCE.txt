@@ -1,0 +1,1 @@
+https://iridl.ldeo.columbia.edu/SOURCES/.UCSB/.CHIRPS/.v2p0/.monthly/.global/.precipitation/X/-13/24/RANGEEDGES/Y/8/24/RANGEEDGES/T/(Jul-Sep)/seasonalAverage/data.nc

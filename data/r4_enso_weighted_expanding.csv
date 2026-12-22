@@ -1,0 +1,7 @@
+country,R,trigger,ssp,gate_pass,unweighted_median_EPR,weighted_median_EPR,unweighted_mean_dF,weighted_mean_dF,unweighted_frac_EPR_gt1,weighted_frac_EPR_gt1
+TCD,4,expanding,ssp245,True,0.2726,0.2726,-0.1290,-0.1597,0.0667,0.0012
+TCD,4,expanding,ssp585,True,0.2726,0.2726,-0.1801,-0.1824,0.0000,0.0000
+BFA,4,expanding,ssp245,False,0.5453,0.4090,-0.1067,-0.1212,0.0000,0.0000
+BFA,4,expanding,ssp585,False,0.5453,0.4090,-0.0845,-0.1109,0.2000,0.1310
+NER,3,expanding,ssp245,True,0.5071,0.5071,-0.1686,-0.1797,0.0667,0.0435
+NER,3,expanding,ssp585,True,0.4057,0.2029,-0.1953,-0.2293,0.0667,0.0391

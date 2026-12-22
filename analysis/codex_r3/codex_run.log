@@ -1,0 +1,1966 @@
+Reading additional input from stdin...
+OpenAI Codex v0.169.0
+--------
+workdir: /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a264bb-3095-75b0-8b45-daff66951748
+--------
+user
+Read ./BRIEF.md and carry it out completely. Stay inside this directory.
+codex
+I’ll read `BRIEF.md`, carry out the work, and keep all file changes inside this directory.
+exec
+/bin/bash -lc "pwd && rg --files -g 'BRIEF.md' -g 'AGENTS.md' -g '"'!node_modules'"' -g '"'!venv'"'" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+BRIEF.md
+
+exec
+/bin/bash -lc 'cat BRIEF.md' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+# Blind replication brief — Topic 09 round 3 (Codex)
+
+You are doing an independent, BLIND re-implementation of a pre-registered analysis. Work ONLY inside this directory (the current working directory). Do NOT read, list or open anything outside it (in particular not ../../, ../../codex_r2/, any r2_*/r3_* scripts or CSVs, notes/, LOG.md, STATUS.md elsewhere on the machine). No network access is needed or allowed. Do not send messages, create accounts or contact anyone.
+
+## Spec
+./pre_analysis_plan.md: §§1–9 (round 2), Amendment 1 and **Amendment 2 (round 3)**. Implement **Amendment 2 (A2.2–A2.5)**. Where Amendment 2 refers to "round-2" quantities (per-model p0, f, EPR, model ENSO r, etc.), recompute them yourself from §§3–6 — you do not have any round-2 outputs. A2.1 (document review) is NOT part of your task. For A2.2, the "confirm in code" step means: implement the CMIP6 absolute trigger exactly as §3a "C" says and report the per-model table.
+The topic-03 helper logic cited (weibull_q, map_threshold, block_vm, aois) is in ./inputs/topic03_partB_return_periods.py; you may read and reuse it. Its paths assume another layout; adapt to ./inputs/.
+
+## Inputs (./inputs/)
+- chirps_jas_aoi_1981_2025.csv — CHIRPS JAS AOI means, index = year, columns TCD, BFA, NER (ignore MLI). **Units: mm/month** (JAS average of monthly totals).
+- phyda_ens_pdsi_jja_sahel.nc — PHYDA JJA PDSI, pdsi(member=100, time=1..2000, lat, lon). Some ocean cells NaN (weight-0 cells only).
+- cmip6/{MODEL}_{historical|ssp245|ssp585}.nc — the 15 round-2 models (PAP §2): pr (**mm/day**, monthly, Sahel box) and nino34_ts (monthly Niño-3.4 area mean of ts). historical 1950–2014; ssp 2015–2070.
+- cmip6_le/{MODEL}_{MEMBER}_{historical|ssp245|ssp585}.nc — large-ensemble members of A2.3, same format. Member list: r3_le_plan.csv (columns model, member, exp; ignore size columns).
+- ersst5.nino.mth.91-20.ascii — NOAA CPC monthly Niño indices (YR MON NINO1+2 ANOM NINO3 ANOM NINO4 ANOM NINO3.4 ANOM); use the NINO3.4 ANOM column.
+- codab/ — boundaries (Chad tcd_admin1 in hdx_tcd_admin_boundaries.geojson.zip; Burkina Faso bfa_adm1.shp in fieldmaps_bfa.shp.zip; Niger ner_admin0 in hdx_ner_admin_boundaries.geojson.zip, clipped south of 17°N). Pcodes in PAP §1.
+Python: /workspace/.venv-rm/bin/python. Seed 20261211. Bootstrap intervals need not match exactly; point estimates and counts must.
+
+## Outputs (./out/), exact schemas (CSV)
+1. rep3_per_model_spread.csv — model, ssp, period (2041-2070, 2015-2040), trigger, country, R (all 5 cells), k0, n0, kf, nf, p0, f, EPR, mean_bias_pct (model 1981–2014 JAS AOI mean vs CHIRPS 1981–2014 mean, in consistent units), mean_change_pct (period mean vs model 1981–2014 mean).
+2. rep3_le_member_level.csv — model, member, ssp, period, trigger, country, R, k0, n0, kf, nf, p0, f, EPR.
+3. rep3_le_decomposition.csv — one row per primary cell × trigger × ssp (2041-2070): country, R, trigger, ssp, sigma_MM, mm_mean_dF, then for L in {CanESM5, MIROC-ES2L}: L_n, L_mean_dF, L_sigma_int, L_SNR, L_frac_EPR_gt1, L_frac_EPR_lt1; sigma_int_pooled, internal_share_raw, MIROC_r2_rank_pct.
+4. rep3_enso_weights.csv — country, model, r_model, r_obs_1981_2014, weight, n_eff.
+5. rep3_enso_weighted.csv — country, R, trigger, ssp, unweighted_median_EPR, weighted_median_EPR, unweighted_mean_dF, weighted_mean_dF, weighted_frac_EPR_gt1.
+6. rep3_pool_summary.csv — record, trigger, subset, stat, n_years, P_N_ge1, P_N_ge2, P_N_eq3, EN, VarN, VR, P_N_ge2_indep, co_TCD-BFA, co_TCD-NER, co_BFA-NER, lift_TCD-BFA, lift_TCD-NER, lift_BFA-NER. Use record names I_CHIRPS_1981-2025; P_PHYDA_1001-2000; C_CMIP6_historical_1981-2014, C_CMIP6_ssp245_2041-2070, C_CMIP6_ssp585_2041-2070; stat ∈ {point, boot05, boot95} (I), {median, member05, member95} (P), {mm_median, mm05, mm95} (C, subset all), pooled_models (C, subset ElNino/notElNino). subset ∈ {all, ElNino, notElNino}.
+7. rep3_pool_cmip6_model_level.csv — model, trigger, scenario, period, and the metrics above.
+8. rep3_pool_cmip6_change_tests.csv — trigger, ssp, metric (P_N_ge2, VR), median_change, n_models, n_up, n_down, wilcoxon_p.
+9. REPORT.md — every ambiguity met and how resolved; anything not implemented. Code in ./replicate_r3.py.
+Label all numbers PRELIMINARY. Do not write abstract prose.
+
+exec
+/bin/bash -lc 'cat pre_analysis_plan.md' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+# Pre-analysis plan — Topic 09, round 2
+**Dated: 2026-12-11 11:25 CET (Europe/Paris). Written before any round-2 data download or result. Any later change goes in the "Amendments" section at the end, dated, and is reported as a deviation.**
+
+Approval: supervisor message of 11 Dec 2026, 11:20 Europe/Paris, relaying Hugues (round 2 GO; absolute AND percentile triggers; stylised layer; Sahel drought only; no CCRIF; topic 03 stays parked).
+
+All computed numbers are PRELIMINARY. The payout layer is **STYLISED: a fixed payout when a rainfall/PDSI trigger fires. It is NOT ARC's WRSI/NDVI modelled-response-cost model** and must be labelled so in every table and figure.
+
+## 1. Areas (AOIs) — same as topic 03 (copied code)
+- TCD: Chad admin1 TCD07, TCD06, TCD19, TCD01, TCD17 (COD-AB, HDX).
+- BFA: Burkina Faso admin1 BF46, BF54, BF49, BF56 (fieldmaps COD-AB).
+- NER: Niger admin0 clipped to south of 17°N.
+- (MLI is not in scope; dropped.)
+Grid-to-AOI weights follow topic 03: cells whose centre lies in the AOI get equal weight. If fewer than 2 cells qualify, use area-overlap weights. The same rule applies to PHYDA and CMIP6 grids.
+
+## 2. Records and windows
+| Record | Variable | Season | Window(s) |
+|---|---|---|---|
+| I: instrumental | CHIRPS v2.0 AOI mean (data/partB_chirps_jas_aoi.csv, from topic 03) | JAS | 1981–2025 (45 y) |
+| P: paleo | PHYDA JJA PDSI, **real 100 ensemble members** (HTTPS ensemble file phyda_ens_pdsi_JunAug_r.1-2000_d.21-Nov-2018.nc), AOI-weighted | JJA | 1001–2000 (main); 1981–2000 overlap for threshold mapping |
+| C: CMIP6 | monthly pr, AOI-weighted, JAS mean | JAS | historical 1981–2014 (baseline); SSP2-4.5 and SSP5-8.5 2041–2070 (main) and 2015–2040 (secondary); 1950 onward is downloaded only to feed trailing windows |
+
+**CMIP6 model set (rule fixed now):** from the Pangeo legacy catalog, models with Amon pr, Omon tos and Amon ts in historical, ssp245 and ssp585 for a common member. Member = r1i1p1f1 if available, else the lowest-numbered common member. **One model per institution** (to limit model dependence): within an institution, keep the model with the smallest required download. Then keep the 15 institutions with the smallest required download. Under this rule (sizes listed 11 Dec, before any download) the set is: MIROC-ES2L, CanESM5-CanOE, MCM-UA-1-0, GISS-E2-1-G, NESM3, MPI-ESM1-2-LR, IPSL-CM6A-LR, FGOALS-g3, IITM-ESM, INM-CM4-8, KACE-1-0-G, ACCESS-CM2, HadGEM3-GC31-LL, CNRM-ESM2-1, FIO-ESM-2-0.
+
+**SST for Niño-3.4:** the approved budget is 3–6 GB. pr + Omon tos for 15 models needs about 9.3 GB for the windows above (ocean grids are large), whereas pr + Amon **ts** needs about 5.6 GB. So Niño-3.4 is computed from **ts** (surface temperature, which equals SST over the open ocean; the Niño-3.4 box 5°S–5°N, 170°W–120°W is all ocean). **Check:** for MCM-UA-1-0 and GISS-E2-1-G (the smallest tos stores), historical Niño-3.4 is computed from both tos and ts; their monthly-anomaly correlation must be ≥ 0.95, otherwise the ENSO arm is flagged. This is a declared deviation from "SST".
+
+## 3. Trigger definitions (both pre-declared)
+Design return periods R (from topic 03): TCD R = 4 and 5; BFA R = 4 and 10; NER R = 3.
+**Primary cells: TCD R=4, BFA R=4, NER R=3.** Others are secondary.
+Quantiles use Weibull plotting positions (k = p(n+1), linear interpolation), as in topic 03.
+
+**(a) Absolute trigger (fixed physical threshold).** The threshold is fixed once, as the 1/R quantile of a calibration period, and never updated.
+- I: threshold = 1/R quantile of CHIRPS 1981–2025.
+- P: the instrumental threshold is mapped into PHYDA PDSI units by quantile mapping over the 1981–2000 overlap. Topic 03 map_threshold() is used per member; PHYDA is 100-year-block variance-corrected to the overlap SD (topic 03 block_vm()).
+- C: threshold = 1/R quantile of each model's own 1981–2014 JAS AOI pr. This is equivalent to quantile-mapping the instrumental threshold into the model climate. The trigger fires in a later year if pr is below that fixed model threshold.
+
+**(b) Percentile trigger (moving baseline).** In year t the trigger fires if x_t is below the 1/R Weibull quantile of the trailing 30 years (t−30 … t−1). This removes mean drift and keeps changes in variance and shape.
+- I: computable for 2011–2025 only (15 y): reported, flagged underpowered.
+- P: per member over 1001–2000 (raw, no variance correction needed). Any departure from 1/R reflects low-frequency variability and persistence.
+- C: over the baseline and future windows, from the continuous historical+SSP series.
+
+## 4. Quantities
+Contract: unit fixed payout L = 1 when the trigger fires. Premium p0 = pure premium **priced on the instrumental frequency**.
+- I: p0 = k/45 (absolute). Percentile: p0 = 1/R.
+- P: compared against the same p0 = k/45.
+- C: p0 = the model's own baseline frequency (absolute: count below threshold in 1981–2014 / 34; percentile: frequency in 1981–2014).
+
+| Quantity | Definition |
+|---|---|
+| f | event frequency in the evaluation window |
+| EPR | expected-payout ratio = f / p0 (= loss ratio at pure premium) |
+| Premium adequacy | p0 / f (≥ 1 = adequate) |
+| Required loading | λ* = f/p0 − 1 |
+| Sign of mispricing | "+" = underpriced (f > p0: expected payouts exceed the premium); "−" = overpriced (f < p0) |
+| Incidence (arithmetic scenarios) | Repricing increment Δ = f − p0 per unit cover. If not repriced, the pool bears Δ. If repriced, the sovereign pays s·Δ and donors (1 − s)·Δ, for s ∈ {0.26, 0.29} (vulnerable-country share of ARC premium, CDP/UNDP 2024) and s = 1 (no subsidy). |
+
+Basis risk is **not computed** (no outcome series is secured; the HOLD from round 1 stands).
+
+## 5. Uncertainty and dependence
+- **I:** Clopper–Pearson 90% interval on k/45. Year-block bootstrap (block length 5, B = 2000) for the frequency.
+- **P:** point = median over members of f (full overlap). Interval: B = 2000 draws, each drawing a member uniformly and a bootstrap of the 20 overlap pairs; 5–95%. Seed 20261211.
+- **C:**
+  - Per model, log ratio r_m = log(f_fut/p0_m), with a +0.5 continuity correction on counts.
+  - Multi-model: median EPR and the 5th–95th inter-model range; count of models with EPR > 1.
+  - **Test:** Wilcoxon signed-rank on r_m across the 15 models (two-sided), with models as independent units (one per institution).
+  - Within-model sampling noise: binomial on 30-year counts is reported as the minimum detectable change.
+- **Multiplicity:** the primary family is 3 cells × 2 SSPs (2041–2070) × 2 trigger types = 12 Wilcoxon tests, Holm-adjusted at α = 0.05. Everything else is descriptive.
+- **Power:** with 15 models and a 30-year window, a model-level change from p = 0.25 is detectable only if it is large (binomial SD about 0.08 per model). Tests are labelled underpowered where the multi-model interval spans 1.
+- Countries share the same years and ENSO state, so no test pools countries as independent. Any cross-country summary is descriptive or clustered by year.
+
+## 6. ENSO arm (gate first)
+1. **Observed link (gate):** JAS Niño-3.4 anomaly from NOAA ERSSTv5 (CPC monthly Niño-3.4 file, anonymous) against the CHIRPS JAS AOI series, 1981–2025, per country.
+   - Pearson r with a 90% CI and a two-sided p-value. Also Spearman.
+   - Stability: Fisher-z test of r in 1981–2002 vs 2003–2025, and a 21-year running r (descriptive).
+   - Trigger rate in El Niño years (JAS anomaly ≥ +0.5 °C) vs other years: Fisher exact test, absolute trigger at the primary R.
+   - **Gate:** the ENSO-conditional pricing step (3) is run only for countries where the observed r < 0 has p < 0.10 (one-sided direction expected: El Niño drier). Otherwise it is reported as "gate failed" and only step 2 is shown.
+2. **Model link:** per model, r(JAS Niño-3.4, JAS AOI pr) over 1981–2014 and 2041–2070 (SSP5-8.5 and SSP2-4.5). Report the multi-model median and how many models have r < 0. Compare with the observed r.
+   - Model Niño-3.4 = area mean of ts over 5°S–5°N, 170°W–120°W. Monthly anomalies relative to the period's monthly climatology after removing a per-period linear trend; JAS mean.
+3. **Conditional pricing (only if the gate passes):** P(trigger | El Niño) and P(trigger | not El Niño), absolute trigger, primary R. Baseline vs 2041–2070, pooled across models with model-clustered bootstrap (B = 2000). Reported as EPR conditional on ENSO state.
+
+## 7. Replication rule
+A **blind Codex re-implementation** (codex exec) receives this PAP and the data paths only, not my scripts or outputs. A result counts as a finding only if Codex's point estimates match mine:
+- frequencies within ±0.005 absolute;
+- EPR within ±2% (relative);
+- Wilcoxon p-values on the same side of 0.05 after Holm;
+- signs identical.
+Mismatches are investigated and reported, never silently fixed.
+
+## 8. Downloads (approved; sizes listed and logged before each)
+- PHYDA ensemble PDSI JJA: only the chunks covering lat ≈ 8–18°N, lon 354–25°E (about 180 chunks × 2.87 MB ≈ 0.5 GB transfer; the AOI cells are saved as float32).
+- CMIP6: pr (Sahel box 5–25°N, 20°W–30°E) and ts (Niño-3.4 box) for the 15 models × {historical 1950–2014, ssp245 2015–2070, ssp585 2015–2070}. Estimated transfer about 5.6 GB, because whole global chunks must be read; only box subsets are saved. Plus tos historical for 2 models for the ts check (about 0.1 GB).
+- NOAA CPC Niño-3.4 monthly text file (KB).
+
+## 9. Outputs
+- analysis/r2_*.py
+- data/r2_*.csv
+- notes/r2_results.md
+- figs/r2_*.png
+- analysis/codex_r2/ (blind replication and comparison)
+
+## Amendments
+(none yet)
+
+### Amendment 1 — 2026-12-11 11:41 CET (after primary run and blind replication; clarifications only, no change to primary cells)
+- A1.1 PHYDA percentile-trigger p0: the text in §4 was ambiguous (1/R vs k/45). Both readings are reported (primary analysis 1/R; Codex k/45). Frequencies are identical and signs unchanged.
+- A1.2 Zero-baseline CMIP6 models (k0 = 0): EPR is undefined. My median excludes them; Codex treats positive/0 as +inf. Both are reported. This affects only the secondary BFA R=10 percentile cells.
+- A1.3 Continuity correction for logr: (k+0.5)/n (mine) vs (k+0.5)/(n+1) (Codex). The effect on Wilcoxon p is ≤ 0.002, with no Holm-side change.
+- A1.4 Mechanical fixes before any result was used: a NaN-safe AOI weighted mean (PHYDA ocean NaN cells carry zero weight) and the year extraction for datetime64/cftime.
+
+### Amendment 2 — 2026-12-11 11:45 CET (round 3; written BEFORE any round-3 download or computation; approved by supervisor 2026-12-11 11:42)
+Everything here is in addition to §§1–9 and Amendment 1. All outputs PRELIMINARY; payout layer STYLISED (not ARC WRSI/NDVI). Seed 20261211, B = 2000 unless stated.
+
+**A2.0 Headline rule.** Until ARC's recalibration practice is documented (A2.1), the absolute and percentile triggers are reported **side by side as co-headlines; neither is primary**. The Holm family of §5 is unchanged (12 tests); round-3 analyses are descriptive/sensitivity unless stated.
+
+**A2.1 ARC recalibration evidence (desk review, no computation).** Search public ARC/partner documents (Africa RiskView technical notes/methodology, country Operational Plans, Risk Pool/Policy docs, the XCF brief, OPM evaluations, the UNDP premium-support report) for: frequency of recalibration of triggers/attachment points/ARV customisation; whether the baseline period is fixed or rolling. Output: notes/arc_recalibration_evidence.md with verbatim quotes, URL, page, and status "verified (fetched)" or "not verified". Nothing inferred is stated as fact. No contact with ARC.
+
+**A2.2 Delta check (absolute trigger, CMIP6).** Confirm in code that the CMIP6 absolute threshold is the Weibull 1/R quantile of the **model's own** 1981–2014 JAS AOI series (§3a "C"), not the CHIRPS threshold. If not, fix, rerun, log. Output per model × SSP × period × trigger × cell: k0, n0, p0, kf, nf, f, EPR (data/r3_per_model_spread.csv) and a figure (figs/r3_per_model_spread.png). Diagnostic (descriptive): each model's 1981–2014 JAS AOI mean pr vs CHIRPS 1981–2014 mean (mean bias, %), and the model's future-minus-baseline mean change (%), to show whether mean change (not bias) drives the absolute result.
+
+**A2.3 Large ensembles (internal variability).**
+- Models/members (fixed now, chosen by size and member count from the Pangeo legacy catalog; plan file data/feasibility/r3_le_plan.csv): **CanESM5** r1–r16 i1p1f1, historical + ssp245 + ssp585; **MIROC-ES2L** r1–r20 i1p1f2, historical + ssp245, and ssp585 for the 9 members available (r2–r10). Same variables, boxes, windows and processing as round 2 (pr Sahel box mm/day; Niño-3.4 from ts). Estimated transfer about 4.8 GB (MIROC-ES2L r2i1p1f2 reused from round 2).
+- Per member, the round-2 per-model quantities (absolute and percentile, all 5 cells, 2041–2070 and 2015–2040): p0, f, EPR, Δf = f − p0.
+- **Decomposition (primary cells, 2041–2070, each trigger and SSP):** forced change = ensemble mean of Δf per LE model; internal variability σ_int = SD (ddof=1) of Δf across members, per LE model, and pooled σ_int = sqrt(mean of the two within-LE variances); multi-model spread σ_MM = SD (ddof=1) of Δf across the 15 round-2 models. Report internal share = σ_int² / σ_MM² (pooled; capped at 1 in interpretation, raw value reported), signal-to-noise = |mean Δf| / σ_int per LE model, fraction of members with EPR > 1 and < 1, and the percentile rank of the round-2 single member of MIROC-ES2L (r2i1p1f2) within the MIROC-ES2L LE. CanESM5 is a different configuration from round-2 CanESM5-CanOE; it is not used for that rank.
+- Expected binomial-only SD of Δf (for comparison): sqrt(p(1−p)/34 + p(1−p)/30) at p = member-mean p0.
+
+**A2.4 ENSO-skill weighting (sensitivity only).**
+- Observed r_obs,c = Pearson r(JAS-mean CPC ERSSTv5 Niño-3.4 ANOM, CHIRPS JAS AOI) over **1981–2014** (no detrending, as §6.1). Model r_m,c = the round-2 historical 1981–2014 r (§6.2 processing, data/r2_enso_model_r.csv).
+- Weight: z = arctanh(r); w_m,c = exp(−(z_m,c − z_obs,c)² / (2·σ²)), σ² = 2/(34 − 3); normalised to sum 1 per country. Effective number of models n_eff = 1/Σw².
+- Weighted statistics per primary cell × SSP × trigger (2041–2070, 15 round-2 models): weighted mean of Δf; weighted median EPR (sort EPR ascending, NaN excluded with weights renormalised; the first value whose cumulative weight ≥ 0.5); weighted fraction with EPR > 1. Compared with unweighted. No test. BFA (gate failed) is computed but flagged.
+
+**A2.5 Pool-level co-triggering.** Events at the primary R per country (TCD R4, BFA R4, NER R3), N_t = number of countries triggering in year t (0–3). Stylised pool: unit payout per triggering country, pool payout = N_t.
+- Records: I = CHIRPS 1981–2025 absolute (§3a I); P = PHYDA per member 1001–2000 absolute (variance-corrected series vs mapped threshold, §3a P) and percentile (raw, §3b P); C = per model, absolute (model baseline threshold) and percentile, in 1981–2014 and 2041–2070 (both SSPs). Also the LE members (A2.3), descriptive.
+- Metrics: P(N≥1), P(N≥2), P(N=3); pairwise co-trigger rate P(A∧B); lift = P(A∧B)/(P(A)·P(B)) (NaN if a marginal is 0); E[N]; Var(N) (population, ddof=0); variance ratio VR = Var(N)/Σ_i Var(I_i) (= 1 under independence; >1 means co-triggering raises pool payout variance); and P(N≥2) under independence = from the product of the marginals.
+- Uncertainty: I — year-block bootstrap (block 5, B = 2000) 90% interval; P — median and 5–95% across members; C — multi-model median and 5–95% range, and change future − baseline per model with a Wilcoxon signed-rank test (descriptive, outside the Holm family).
+- ENSO conditioning: I — El Niño years JAS ANOM ≥ 0.5 (n = 9) vs others: P(N≥2) and VR in each subset; C — model El Niño years (§6.2 definition, per period), pooled across models (counts summed), baseline vs 2041–2070. PHYDA has no ENSO conditioning (no Niño-3.4 reconstruction downloaded).
+
+**A2.6 Replication.** A blind Codex run receives this PAP (with Amendments 1–2) and the data paths only. §7 criteria apply, plus: per-member/per-model counts identical; weights within ±0.001; co-trigger probabilities within ±0.005; VR within ±2%.
+
+**A2.7 Downloads.** LE as in A2.3 (about 4.8 GB transfer; sizes listed in LOG.md before the download). No other round-3 downloads are planned except public ARC documents (A2.1, text/PDF, MB).
+
+**A2.8 Outputs.** analysis/r3_*.py; data/r3_*.csv; figs/r3_*.png; notes/r3_results.md; notes/arc_recalibration_evidence.md; analysis/codex_r3/.
+
+exec
+/bin/bash -lc 'ls -la && rg --files inputs | head -70' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+total 44
+drwxr-xr-x 8 box box  4096 Dec 11 11:52 .
+drwxr-xr-x 3 box box  4096 Dec 11 11:51 ..
+dr-xr-xr-x 2 box box    40 Dec 11 11:52 .agents
+dr-xr-xr-x 2 box box    40 Dec 11 11:52 .aws
+dr-xr-xr-x 2 box box    40 Dec 11 11:52 .codex
+dr-xr-xr-x 2 box box    40 Dec 11 11:52 .git
+-rw-r--r-- 1 box box  4328 Dec 11 11:51 BRIEF.md
+drwxr-xr-x 5 box box  4096 Dec 11 11:51 inputs
+drwxr-xr-x 2 box box  4096 Dec 11 11:51 out
+-rw-r--r-- 1 box box 16717 Dec 11 11:51 pre_analysis_plan.md
+inputs/r3_le_plan.csv
+inputs/topic03_partB_return_periods.py
+inputs/chirps_jas_aoi_1981_2025.csv
+inputs/codab/hdx_ner_admin_boundaries.geojson.zip
+inputs/codab/hdx_tcd_admin_boundaries.geojson.zip
+inputs/codab/fieldmaps_bfa.shp.zip
+inputs/cmip6/GISS-E2-1-G_ssp585.nc
+inputs/cmip6/HadGEM3-GC31-LL_ssp245.nc
+inputs/cmip6/FIO-ESM-2-0_ssp245.nc
+inputs/cmip6/NESM3_historical.nc
+inputs/cmip6/MCM-UA-1-0_ssp245.nc
+inputs/cmip6/CanESM5-CanOE_ssp245.nc
+inputs/cmip6/IPSL-CM6A-LR_ssp585.nc
+inputs/cmip6/MPI-ESM1-2-LR_historical.nc
+inputs/cmip6/IPSL-CM6A-LR_ssp245.nc
+inputs/cmip6/NESM3_ssp245.nc
+inputs/cmip6/IPSL-CM6A-LR_historical.nc
+inputs/cmip6/ACCESS-CM2_ssp245.nc
+inputs/cmip6/IITM-ESM_ssp585.nc
+inputs/cmip6/INM-CM4-8_historical.nc
+inputs/cmip6/FGOALS-g3_ssp245.nc
+inputs/cmip6/FIO-ESM-2-0_historical.nc
+inputs/cmip6/ACCESS-CM2_ssp585.nc
+inputs/cmip6/CanESM5-CanOE_ssp585.nc
+inputs/cmip6/INM-CM4-8_ssp245.nc
+inputs/cmip6/MPI-ESM1-2-LR_ssp245.nc
+inputs/cmip6/CNRM-ESM2-1_ssp585.nc
+inputs/cmip6/HadGEM3-GC31-LL_ssp585.nc
+inputs/cmip6/MIROC-ES2L_ssp585.nc
+inputs/cmip6/MPI-ESM1-2-LR_ssp585.nc
+inputs/cmip6/GISS-E2-1-G_ssp245.nc
+inputs/cmip6/GISS-E2-1-G_historical.nc
+inputs/cmip6/KACE-1-0-G_ssp585.nc
+inputs/cmip6/ACCESS-CM2_historical.nc
+inputs/cmip6/MCM-UA-1-0_historical.nc
+inputs/cmip6/CNRM-ESM2-1_historical.nc
+inputs/cmip6/MIROC-ES2L_historical.nc
+inputs/cmip6/FGOALS-g3_historical.nc
+inputs/cmip6/CNRM-ESM2-1_ssp245.nc
+inputs/cmip6/KACE-1-0-G_historical.nc
+inputs/cmip6/MCM-UA-1-0_ssp585.nc
+inputs/cmip6/IITM-ESM_historical.nc
+inputs/cmip6/NESM3_ssp585.nc
+inputs/cmip6/CanESM5-CanOE_historical.nc
+inputs/cmip6/KACE-1-0-G_ssp245.nc
+inputs/cmip6/FGOALS-g3_ssp585.nc
+inputs/cmip6/IITM-ESM_ssp245.nc
+inputs/cmip6/MIROC-ES2L_ssp245.nc
+inputs/cmip6/INM-CM4-8_ssp585.nc
+inputs/cmip6/FIO-ESM-2-0_ssp585.nc
+inputs/cmip6/HadGEM3-GC31-LL_historical.nc
+inputs/phyda_ens_pdsi_jja_sahel.nc
+inputs/ersst5.nino.mth.91-20.ascii
+inputs/cmip6_le/MIROC-ES2L_r6i1p1f2_ssp585.nc
+inputs/cmip6_le/CanESM5_r15i1p1f1_ssp585.nc
+inputs/cmip6_le/MIROC-ES2L_r7i1p1f2_ssp245.nc
+inputs/cmip6_le/CanESM5_r10i1p1f1_historical.nc
+inputs/cmip6_le/MIROC-ES2L_r12i1p1f2_ssp245.nc
+inputs/cmip6_le/MIROC-ES2L_r18i1p1f2_ssp245.nc
+inputs/cmip6_le/CanESM5_r8i1p1f1_ssp245.nc
+inputs/cmip6_le/CanESM5_r2i1p1f1_ssp585.nc
+inputs/cmip6_le/MIROC-ES2L_r2i1p1f2_ssp245.nc
+inputs/cmip6_le/MIROC-ES2L_r6i1p1f2_ssp245.nc
+inputs/cmip6_le/MIROC-ES2L_r19i1p1f2_ssp245.nc
+inputs/cmip6_le/MIROC-ES2L_r11i1p1f2_historical.nc
+inputs/cmip6_le/CanESM5_r9i1p1f1_historical.nc
+inputs/cmip6_le/MIROC-ES2L_r14i1p1f2_ssp245.nc
+inputs/cmip6_le/MIROC-ES2L_r17i1p1f2_ssp245.nc
+inputs/cmip6_le/MIROC-ES2L_r5i1p1f2_ssp245.nc
+inputs/cmip6_le/CanESM5_r16i1p1f1_historical.nc
+
+exec
+/bin/bash -lc 'cat inputs/topic03_partB_return_periods.py' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+"""Part B: trigger-level drought return periods, CHIRPS (1981-2025) vs PHYDA JJA (raw and variance-corrected).
+Implements notes/partB_plan.md (dated 2026-11-23 21:36 CET) exactly. PRELIMINARY."""
+import warnings
+from pathlib import Path
+import geopandas as gpd, numpy as np, pandas as pd, xarray as xr
+from shapely.geometry import box
+warnings.filterwarnings("ignore")
+ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "data" / "raw"
+RNG = np.random.default_rng(20261123)
+NDRAW = 1000
+RS = [3, 4, 5, 10]
+DESIGN = {"TCD": [4, 5], "NER": [3], "BFA": [10, 4], "MLI": []}
+PRIMARY = ["TCD", "BFA", "NER"]
+
+def aois():
+    t = gpd.read_file(f"zip://{RAW}/codab/hdx_tcd_admin_boundaries.geojson.zip!tcd_admin1.geojson")
+    t = t[t.adm1_pcode.isin(["TCD07", "TCD06", "TCD19", "TCD01", "TCD17"])]
+    b = gpd.read_file(f"zip://{RAW}/codab/fieldmaps_bfa.shp.zip!bfa_adm1.shp")
+    b = b[b.ADM1_PCODE.isin(["BF46", "BF54", "BF49", "BF56"])]
+    n = gpd.read_file(f"zip://{RAW}/codab/hdx_ner_admin_boundaries.geojson.zip!ner_admin0.geojson")
+    m = gpd.read_file(f"zip://{RAW}/codab/fieldmaps_mli.shp.zip!mli_adm0.shp")
+    south = box(-30, 0, 40, 17)
+    g = {"TCD": t.to_crs(4326).union_all(), "BFA": b.to_crs(4326).union_all(),
+         "NER": n.to_crs(4326).union_all().intersection(south), "MLI": m.to_crs(4326).union_all().intersection(south)}
+    return g
+
+def chirps_series(geoms):
+    ds = xr.open_dataset(RAW / "chirps" / "chirps_jas_sahel.nc", decode_times=False)
+    yrs = (1960 + np.floor(ds["T"].values) // 12).astype(int)
+    da = ds.precipitation.assign_coords(T=yrs).sel(T=slice(1981, 2025)).transpose("T", "Y", "X")
+    X, Y = np.meshgrid(da.X.values, da.Y.values)
+    pts = gpd.GeoSeries(gpd.points_from_xy(X.ravel(), Y.ravel()), crs=4326)
+    out = {}
+    for c, g in geoms.items():
+        mask = pts.within(g).values.reshape(X.shape)
+        out[c] = pd.Series(da.values[:, mask].mean(axis=1), index=da["T"].values)
+    return pd.DataFrame(out)
+
+def phyda_series(geoms):
+    ds = xr.open_dataset(RAW / "phyda" / "phyda_jja_sahel_subset.nc")
+    lat, lon = ds.lat.values, ds.lon.values
+    dlat = np.abs(np.diff(lat)).mean(); dlon = np.abs(np.diff(lon)).mean()
+    res, info = {}, {}
+    for c, g in geoms.items():
+        w = np.zeros((lat.size, lon.size))
+        for i, la in enumerate(lat):
+            for j, lo in enumerate(lon):
+                cell = box(lo - dlon / 2, la - dlat / 2, lo + dlon / 2, la + dlat / 2)
+                w[i, j] = 1.0 if g.contains(cell.centroid) else 0.0
+        mode = "centre"
+        if w.sum() < 2:
+            mode = "area-overlap"
+            for i, la in enumerate(lat):
+                for j, lo in enumerate(lon):
+                    cell = box(lo - dlon / 2, la - dlat / 2, lo + dlon / 2, la + dlat / 2)
+                    w[i, j] = cell.intersection(g).area / cell.area
+        w = w / w.sum()
+        def agg(a):
+            return np.nansum(a * w, axis=(-2, -1))
+        res[c] = dict(mn=agg(ds.pdsi_mn.values), sg=agg(ds.pdsi_sg.values), p05=agg(ds.pdsi_pc.values[0]),
+                      p95=agg(ds.pdsi_pc.values[2]), spei_mn=agg(ds.spei_mn.values), spei_sg=agg(ds.spei_sg.values))
+        info[c] = dict(n_cells=int((w > 0).sum()), mode=mode)
+    return ds.time.values, res, info
+
+def weibull_q(x, p):
+    s = np.sort(x); n = s.size; k = p * (n + 1)
+    return float(np.interp(k, np.arange(1, n + 1), s))
+
+def map_threshold(thr, inst_ov, pal_ov):
+    n = inst_ov.size; pp = np.arange(1, n + 1) / (n + 1)
+    p = float(np.interp(thr, np.sort(inst_ov), pp))  # clamps to [1/(n+1), n/(n+1)]
+    return float(np.interp(p, pp, np.sort(pal_ov))), p
+
+def block_vm(x, years, sd_target, y0=1001, y1=2000, size=100):
+    out = x.copy()
+    for b in range(y0, y1 + 1, size):
+        m = (years >= b) & (years < b + size)
+        mu, sd = x[m].mean(), x[m].std(ddof=1)
+        out[m] = mu + (x[m] - mu) * sd_target / sd
+    return out
+
+def runs(below, minlen=2):
+    n = 0; L = 0
+    for v in list(below) + [False]:
+        if v: L += 1
+        else:
+            if L >= minlen: n += 1
+            L = 0
+    return n
+
+def analyse(years, pal, inst, inst_years, R, ov=(1981, 2000), win=(1001, 2000), correction="block"):
+    thr = weibull_q(inst, 1 / R)
+    mi = (inst_years >= ov[0]) & (inst_years <= ov[1]); mp = (years >= ov[0]) & (years <= ov[1])
+    iov, pov = inst[mi], pal[mp]
+    thr_p, p_ov = map_threshold(thr, iov, pov)
+    sd_ov = pov.std(ddof=1)
+    w = (years >= win[0]) & (years <= win[1])
+    raw = pal[w]
+    if correction == "block":
+        cor = block_vm(pal, years, sd_ov, *win)[w]
+    else:
+        mu = raw.mean(); cor = mu + (raw - mu) * sd_ov / raw.std(ddof=1)
+    return dict(thr_inst=thr, thr_pal=thr_p, p_ov=p_ov, sd_ov=sd_ov, sd_win=raw.std(ddof=1),
+                f_raw=float((raw < thr_p).mean()), f_cor=float((cor < thr_p).mean()),
+                runs_raw=runs(raw < thr_p) / (w.sum() / 100), runs_cor=runs(cor < thr_p) / (w.sum() / 100))
+
+def main():
+    geoms = aois()
+    ch = chirps_series(geoms); ch.to_csv(ROOT / "data" / "partB_chirps_jas_aoi.csv")
+    years, ph, info = phyda_series(geoms)
+    pd.DataFrame({f"{c}_{k}": v for c in ph for k, v in ph[c].items()}, index=years).to_csv(ROOT / "data" / "partB_phyda_aoi.csv")
+    iy = ch.index.values
+    rows, mrows = [], []
+    for c in geoms:
+        inst = ch[c].values
+        ov = (years >= 1981) & (years <= 2000)
+        r_ov = float(np.corrcoef(ph[c]["mn"][ov], ch[c].loc[1981:2000].values)[0, 1])
+        r_ov_spei = float(np.corrcoef(ph[c]["spei_mn"][ov], ch[c].loc[1981:2000].values)[0, 1])
+        for R in RS:
+            k_inst = int((inst <= weibull_q(inst, 1 / R)).sum())
+            from scipy.stats import beta
+            lo = beta.ppf(0.05, k_inst, 45 - k_inst + 1) if k_inst else 0.0; hi = beta.ppf(0.95, k_inst + 1, 45 - k_inst)
+            base = dict(country=c, R=R, design=R in DESIGN[c], r_overlap_pdsi=r_ov, r_overlap_spei=r_ov_spei,
+                        phyda_cells=info[c]["n_cells"], cell_mode=info[c]["mode"], inst_count_45y=k_inst,
+                        inst_RP_90lo=1 / hi, inst_RP_90hi=(1 / lo if lo > 0 else np.inf),
+                        inst_runs_per100=runs(inst <= weibull_q(inst, 1 / R)) / 45 * 100)
+            for var, key in [("pdsi", "mn"), ("spei", "spei_mn")]:
+                for corr in ["block", "global"]:
+                    for win in [(1001, 2000), (1, 2000)]:
+                        a = analyse(years, ph[c][key], inst, iy, R, win=win, correction=corr)
+                        # uncertainty: pseudo-ensemble + overlap bootstrap
+                        sgk = "sg" if var == "pdsi" else "spei_sg"
+                        fr, fc, rr, rc = [], [], [], []
+                        ovi = np.where((iy >= 1981) & (iy <= 2000))[0]
+                        for d in range(NDRAW if (corr == "block" and win == (1001, 2000)) else 0):
+                            x = ph[c][key] + ph[c][sgk] * RNG.standard_normal(years.size)
+                            bs = RNG.choice(20, 20, replace=True)
+                            inst_b = inst.copy()
+                            # bootstrap the overlap pairs: replace overlap values by resampled pairs
+                            pal_b = x.copy(); po = np.where(ov)[0]
+                            iov_b = inst[ovi][bs]; pov_b = x[po][bs]
+                            thr = weibull_q(inst, 1 / R)
+                            thr_p, _ = map_threshold(thr, iov_b, pov_b)
+                            sd_ov = pov_b.std(ddof=1)
+                            w = (years >= win[0]) & (years <= win[1])
+                            raw = x[w]; cor = block_vm(x, years, sd_ov, *win)[w]
+                            fr.append((raw < thr_p).mean()); fc.append((cor < thr_p).mean())
+                            rr.append(runs(raw < thr_p) / 10); rc.append(runs(cor < thr_p) / 10)
+                        row = dict(base, variable=var, correction=corr, window=f"{win[0]}-{win[1]}", **a,
+                                   RP_raw=1 / a["f_raw"] if a["f_raw"] else np.inf, RP_cor=1 / a["f_cor"] if a["f_cor"] else np.inf,
+                                   act10_design=10 / R, act10_raw=10 * a["f_raw"], act10_cor=10 * a["f_cor"])
+                        if fr:
+                            fr, fc = np.array(fr), np.array(fc)
+                            row.update(RP_raw_05=1 / np.quantile(fr, 0.95), RP_raw_95=1 / max(np.quantile(fr, 0.05), 1e-9),
+                                       RP_cor_05=1 / np.quantile(fc, 0.95), RP_cor_95=1 / max(np.quantile(fc, 0.05), 1e-9),
+                                       runs_cor_05=np.quantile(rc, 0.05), runs_cor_95=np.quantile(rc, 0.95),
+                                       runs_raw_05=np.quantile(rr, 0.05), runs_raw_95=np.quantile(rr, 0.95))
+                        rows.append(row)
+            # percentile-field bounds (p05/p95 series), primary spec
+            for k in ["p05", "p95"]:
+                a = analyse(years, ph[c][k], inst, iy, R)
+                mrows.append(dict(country=c, R=R, series=k, RP_raw=1 / a["f_raw"] if a["f_raw"] else np.inf,
+                                  RP_cor=1 / a["f_cor"] if a["f_cor"] else np.inf, runs_cor=a["runs_cor"]))
+    df = pd.DataFrame(rows); df.to_csv(ROOT / "data" / "partB_return_periods.csv", index=False, float_format="%.4f")
+    pd.DataFrame(mrows).to_csv(ROOT / "data" / "partB_pctfield_bounds.csv", index=False, float_format="%.4f")
+    p = df[(df.variable == "pdsi") & (df.correction == "block") & (df.window == "1001-2000")]
+    pd.set_option("display.width", 250)
+    print(pd.DataFrame(info).T)
+    print(p[["country", "R", "design", "r_overlap_pdsi", "inst_count_45y", "inst_RP_90lo", "inst_RP_90hi", "sd_ov", "sd_win", "p_ov",
+             "RP_raw", "RP_raw_05", "RP_raw_95", "RP_cor", "RP_cor_05", "RP_cor_95", "inst_runs_per100", "runs_raw", "runs_cor", "runs_cor_05", "runs_cor_95"]].round(2).to_string())
+
+if __name__ == "__main__":
+    main()
+
+exec
+/bin/bash -lc 'head -5 inputs/chirps_jas_aoi_1981_2025.csv && head -5 inputs/ersst5.nino.mth.91-20.ascii && head -5 inputs/r3_le_plan.csv' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+,TCD,BFA,NER,MLI
+1981,53.786465,135.62119,63.233852,125.604515
+1982,35.57336,104.733154,57.176285,116.459305
+1983,38.022488,118.0506,52.816685,106.40384
+1984,18.611528,98.13015,31.170094,95.18091
+ YR   MON  NINO1+2  ANOM   NINO3    ANOM   NINO4    ANOM   NINO3.4  ANOM
+1950   1   23.01   -1.55   23.56   -2.10   26.94   -1.38   24.55   -1.99
+1950   2   24.32   -1.78   24.89   -1.52   26.67   -1.53   25.06   -1.69
+1950   3   25.11   -1.38   26.36   -0.84   26.52   -1.80   25.87   -1.42
+1950   4   23.63   -1.90   26.44   -1.14   26.90   -1.73   26.28   -1.54
+model,member,exp
+CanESM5,r11i1p1f1,historical
+CanESM5,r13i1p1f1,historical
+CanESM5,r14i1p1f1,historical
+CanESM5,r10i1p1f1,historical
+
+exec
+/bin/bash -lc "/workspace/.venv-rm/bin/python - <<'PY'
+import xarray as xr, zipfile
+from pathlib import Path
+for p in [Path('inputs/cmip6/MIROC-ES2L_historical.nc'),Path('inputs/cmip6_le/CanESM5_r1i1p1f1_historical.nc'),Path('inputs/phyda_ens_pdsi_jja_sahel.nc')]:
+ with xr.open_dataset(p) as ds:
+  print(p, ds)
+  for v in ds.data_vars: print(v, ds[v].attrs)
+  print('lat',ds.lat.values,'lon',ds.lon.values)
+for p in Path('inputs/codab').glob('*'): 
+ with zipfile.ZipFile(p) as z: print(p,z.namelist()[:20])
+PY" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 1149ms:
+inputs/cmip6/MIROC-ES2L_historical.nc <xarray.Dataset> Size: 403kB
+Dimensions:    (time: 780, lat: 7, lon: 18)
+Coordinates:
+  * time       (time) datetime64[ns] 6kB 1950-01-16T12:00:00 ... 2014-12-16T1...
+  * lat        (lat) float64 56B 6.977 9.767 12.56 15.35 18.14 20.93 23.72
+  * lon        (lon) float64 144B -19.69 -16.88 -14.06 ... 22.5 25.31 28.12
+Data variables:
+    pr         (time, lat, lon) float32 393kB ...
+    nino34_ts  (time) float32 3kB ...
+Attributes:
+    model:       MIROC-ES2L
+    member:      r2i1p1f2
+    experiment:  historical
+    pr_store:    gs://cmip6/CMIP6/CMIP/MIROC/MIROC-ES2L/historical/r2i1p1f2/A...
+    ts_store:    gs://cmip6/CMIP6/CMIP/MIROC/MIROC-ES2L/historical/r2i1p1f2/A...
+pr {'cell_measures': 'area: areacella', 'cell_methods': 'area: time: mean', 'comment': 'includes both liquid and solid phases', 'history': "2019-06-30T06:30:35Z altered by CMOR: Converted units from 'kg/m**2/s' to 'kg m-2 s-1'. 2019-06-30T06:30:35Z altered by CMOR: replaced missing value flag (-999) with standard missing value (1e+20). 2019-06-30T06:30:35Z altered by CMOR: Inverted axis: lat.", 'long_name': 'Precipitation', 'original_name': 'PRCP', 'original_units': 'kg/m**2/s', 'standard_name': 'precipitation_flux', 'units': 'mm/day'}
+nino34_ts {'cell_measures': 'area: areacella', 'cell_methods': 'area: time: mean', 'comment': 'Temperature of the lower boundary of the atmosphere', 'history': '2019-06-30T06:27:55Z altered by CMOR: replaced missing value flag (-999) with standard missing value (1e+20). 2019-06-30T06:27:55Z altered by CMOR: Inverted axis: lat.', 'long_name': 'Surface Temperature', 'original_name': 'GRTS', 'standard_name': 'surface_temperature', 'units': 'K'}
+lat [ 6.97653355  9.76714556 12.55775612 15.34836476 18.13897099 20.92957425
+ 23.72017393] lon [-19.6875 -16.875  -14.0625 -11.25    -8.4375  -5.625   -2.8125   0.
+   2.8125   5.625    8.4375  11.25    14.0625  16.875   19.6875  22.5
+  25.3125  28.125 ]
+inputs/cmip6_le/CanESM5_r1i1p1f1_historical.nc <xarray.Dataset> Size: 403kB
+Dimensions:    (time: 780, lat: 7, lon: 18)
+Coordinates:
+  * time       (time) object 6kB 1950-01-16 12:00:00 ... 2014-12-16 12:00:00
+  * lat        (lat) float64 56B 6.977 9.767 12.56 15.35 18.14 20.93 23.72
+  * lon        (lon) float64 144B -19.69 -16.88 -14.06 ... 22.5 25.31 28.12
+Data variables:
+    pr         (time, lat, lon) float32 393kB ...
+    nino34_ts  (time) float32 3kB ...
+Attributes:
+    model:       CanESM5
+    member:      r1i1p1f1
+    experiment:  historical
+    pr_store:    gs://cmip6/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p1f1/Amon...
+    ts_store:    gs://cmip6/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p1f1/Amon...
+pr {'cell_measures': 'area: areacella', 'cell_methods': 'area: time: mean', 'comment': 'includes both liquid and solid phases', 'history': '2019-04-30T17:32:09Z altered by CMOR: Reordered dimensions, original order: lat lon time. 2019-04-30T17:32:09Z altered by CMOR: replaced missing value flag (1e+38) with standard missing value (1e+20).', 'long_name': 'Precipitation', 'original_name': 'PCP', 'standard_name': 'precipitation_flux', 'units': 'mm/day'}
+nino34_ts {'cell_measures': 'area: areacella', 'cell_methods': 'area: time: mean', 'comment': 'GT+273.16, CMIP_table_comment: Temperature of the lower boundary of the atmosphere', 'history': 'degctok 2019-04-30T17:32:19Z altered by CMOR: Reordered dimensions, original order: lat lon time. 2019-04-30T17:32:19Z altered by CMOR: replaced missing value flag (1e+38) with standard missing value (1e+20).', 'long_name': 'Surface Temperature', 'original_name': 'GT', 'standard_name': 'surface_temperature', 'units': 'K'}
+lat [ 6.97653355  9.76714556 12.55775612 15.34836476 18.13897099 20.92957425
+ 23.72017393] lon [-19.6875 -16.875  -14.0625 -11.25    -8.4375  -5.625   -2.8125   0.
+   2.8125   5.625    8.4375  11.25    14.0625  16.875   19.6875  22.5
+  25.3125  28.125 ]
+inputs/phyda_ens_pdsi_jja_sahel.nc <xarray.Dataset> Size: 136MB
+Dimensions:  (member: 100, time: 2000, lat: 10, lon: 17)
+Coordinates:
+  * member   (member) int64 800B 1 2 3 4 5 6 7 8 9 ... 93 94 95 96 97 98 99 100
+  * time     (time) int64 16kB 1 2 3 4 5 6 7 ... 1995 1996 1997 1998 1999 2000
+  * lat      (lat) float64 80B 4.737 6.632 8.526 10.42 ... 18.0 19.89 21.79
+  * lon      (lon) float64 136B -10.0 -7.5 -5.0 -2.5 0.0 ... 22.5 25.0 27.5 30.0
+Data variables:
+    pdsi     (member, time, lat, lon) float32 136MB ...
+Attributes:
+    source:             https://clifford.ldeo.columbia.edu/nsteiger/recon_out...
+    note:               PHYDA JJA PDSI 100-member ensemble, Sahel subset (Ste...
+    bytes_transferred:  514196400
+pdsi {}
+lat [ 4.73684211  6.63157895  8.52631579 10.42105263 12.31578947 14.21052632
+ 16.10526316 18.         19.89473684 21.78947368] lon [-10.   -7.5  -5.   -2.5   0.    2.5   5.    7.5  10.   12.5  15.   17.5
+  20.   22.5  25.   27.5  30. ]
+inputs/codab/fieldmaps_bfa.shp.zip ['bfa_adm3.shp', 'bfa_adm3.cpg', 'bfa_adm3.dbf', 'bfa_adm3.prj', 'bfa_adm3.shx', 'bfa_adm2.shp', 'bfa_adm2.cpg', 'bfa_adm2.dbf', 'bfa_adm2.prj', 'bfa_adm2.shx', 'bfa_adm1.shp', 'bfa_adm1.cpg', 'bfa_adm1.dbf', 'bfa_adm1.prj', 'bfa_adm1.shx', 'bfa_adm0.shp', 'bfa_adm0.cpg', 'bfa_adm0.dbf', 'bfa_adm0.prj', 'bfa_adm0.shx']
+inputs/codab/hdx_tcd_admin_boundaries.geojson.zip ['tcd_admincapitals.geojson', 'tcd_adminpoints.geojson', 'tcd_adminlines.geojson', 'tcd_admin2.geojson', 'tcd_admin0.geojson', 'tcd_admin1.geojson']
+inputs/codab/hdx_ner_admin_boundaries.geojson.zip ['ner_admin2.geojson', 'ner_admin1_em.geojson', 'ner_adminlines.geojson', 'ner_admincapitals.geojson', 'ner_admin3.geojson', 'ner_admin3_em.geojson', 'ner_admin1.geojson', 'ner_admin0.geojson', 'ner_admin0_em.geojson', 'ner_adminpoints.geojson', 'ner_adminlines_em.geojson', 'ner_admin2_em.geojson']
+
+codex
+The brief calls for both trigger types, 15-model results, large-ensemble decomposition, ENSO weighting, and pool co-trigger metrics. I’ve checked the input formats. I’ll implement the model-specific absolute thresholds and trailing-year percentile thresholds, and document choices the plan leaves open, including unit conversion and bootstrap conventions.
+exec
+/bin/bash -lc "cat > replicate_r3.py <<'PY'
+#"'!/usr/bin/env python3
+"""Independent blind replication. ALL numerical outputs PRELIMINARY.
+STYLISED fixed unit payout per triggered country; not ARC WRSI/NDVI.
+Run from this directory: /workspace/.venv-rm/bin/python replicate_r3.py
+No network, external data, or prior-round outputs are used.
+"""
+from pathlib import Path
+import importlib.util
+import json
+import warnings
+import numpy as np
+import pandas as pd
+import xarray as xr
+import geopandas as gpd
+from shapely.geometry import box, Point
+from scipy import stats, signal
+import matplotlib
+matplotlib.use('"'Agg')
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parent
+INPUT = ROOT / 'inputs'
+OUT = ROOT / 'out'
+SEED = 20261211
+B = 2000
+COUNTRIES = ['TCD', 'BFA', 'NER']
+CELLS = [('TCD',4),('TCD',5),('BFA',4),('BFA',10),('NER',3)]
+PRIMARY = [('TCD',4),('BFA',4),('NER',3)]
+PERIODS = [('2041-2070',2041,2070),('2015-2040',2015,2040)]
+SSPS = ['ssp245','ssp585']
+TRIGGERS = ['absolute','percentile']
+MODELS = ['MIROC-ES2L','CanESM5-CanOE','MCM-UA-1-0','GISS-E2-1-G','NESM3',
+          'MPI-ESM1-2-LR','IPSL-CM6A-LR','FGOALS-g3','IITM-ESM','INM-CM4-8',
+          'KACE-1-0-G','ACCESS-CM2','HadGEM3-GC31-LL','CNRM-ESM2-1','FIO-ESM-2-0']
+METRICS = ['n_years','P_N_ge1','P_N_ge2','P_N_eq3','EN','VarN','VR','P_N_ge2_indep',
+           'co_TCD-BFA','co_TCD-NER','co_BFA-NER','lift_TCD-BFA','lift_TCD-NER','lift_BFA-NER']
+SPREAD = ['model','ssp','period','trigger','country','R','k0','n0','kf','nf','p0','f','EPR',
+          'mean_bias_pct','mean_change_pct']
+SPEC = importlib.util.spec_from_file_location('topic03_local', INPUT/'topic03_partB_return_periods.py')
+HELP = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(HELP)
+weibull_q, map_threshold, block_vm = HELP.weibull_q, HELP.map_threshold, HELP.block_vm
+AUDIT, WEIGHT_INFO = [], []
+WEIGHT_CACHE = {}
+
+
+def save(rows, name, columns=None):
+    df = rows if isinstance(rows,pd.DataFrame) else pd.DataFrame(rows)
+    if columns is not None:
+        df = df.reindex(columns=columns)
+    df.to_csv(OUT/name,index=False,float_format='%.12g')
+    return df
+
+
+def geometries():
+    def read(archive, name):
+        return gpd.read_file(f'zip://{INPUT}/codab/{archive}"'!{name}'"').to_crs(4326)
+    t = read('hdx_tcd_admin_boundaries.geojson.zip','tcd_admin1.geojson')
+    t = t[t.adm1_pcode.isin(['TCD07','TCD06','TCD19','TCD01','TCD17'])]
+    b = read('fieldmaps_bfa.shp.zip','bfa_adm1.shp')
+    b = b[b.ADM1_PCODE.isin(['BF46','BF54','BF49','BF56'])]
+    n = read('hdx_ner_admin_boundaries.geojson.zip','ner_admin0.geojson')
+    assert len(t)==5 and len(b)==4
+    return {'TCD':t.union_all(),'BFA':b.union_all(),
+            'NER':n.union_all().intersection(box(-30,0,40,17))}
+
+
+def weights(lat, lon, geoms):
+    key = (tuple(lat),tuple(lon))
+    if key in WEIGHT_CACHE:
+        return WEIGHT_CACHE[key]
+    dlat,dlon = np.abs(np.diff(lat)).mean(),np.abs(np.diff(lon)).mean()
+    result=[]
+    for c in COUNTRIES:
+        g=geoms[c]
+        w=np.array([[float(g.contains(Point(lo,la))) for lo in lon] for la in lat])
+        mode='centre'
+        if w.sum()<2:
+            mode='area-overlap'
+            w=np.array([[g.intersection(box(lo-dlon/2,la-dlat/2,lo+dlon/2,la+dlat/2)).area/(dlon*dlat)
+                         for lo in lon] for la in lat])
+        assert w.sum()>0
+        WEIGHT_INFO.append(dict(grid_id=len(WEIGHT_CACHE),country=c,n_lat=len(lat),n_lon=len(lon),
+                                n_positive_cells=int((w>0).sum()),mode=mode))
+        result.append(w/w.sum())
+    result=np.array(result)
+    WEIGHT_CACHE[key]=result
+    return result
+
+
+def aggregate(a, w):
+    # Positive-weight cells must be finite; ocean NaNs carry exactly zero weight.
+    assert np.isfinite(a[...,w>0]).all()
+    return np.sum(a[...,w>0].astype(np.float64)*w[w>0],axis=-1)
+
+
+def read_cmip(path, geoms):
+    with xr.open_dataset(path) as ds:
+        assert ds.pr.attrs['units']=='mm/day'
+        y=ds.time.dt.year.values.astype(int)
+        m=ds.time.dt.month.values.astype(int)
+        w=weights(ds.lat.values,ds.lon.values,geoms)
+        pr=ds.pr.transpose('time','lat','lon').values
+        vals=np.column_stack([aggregate(pr,wc) for wc in w])
+        rain=pd.DataFrame(vals,index=pd.MultiIndex.from_arrays([y,m],names=['year','month']),columns=COUNTRIES)
+        assert not rain.index.duplicated().any()
+        assert (rain.groupby(level=0).size()==12).all()
+        jas=rain.loc[m>=7].loc[lambda d:d.index.get_level_values('month')<=9].groupby(level='year').mean()
+        nino=pd.DataFrame({'year':y,'month':m,'ts':ds.nino34_ts.values.astype(float)})
+    return jas,nino
+
+
+def nino_jas(monthly, start, end):
+    d=monthly[monthly.year.between(start,end)].copy()
+    assert len(d)==12*(end-start+1)
+    d['anom']=signal.detrend(d.ts.to_numpy(),type='linear')
+    d['anom']-=d.groupby('month').anom.transform('mean')
+    s=d[d.month.between(7,9)].groupby('year').anom.mean()
+    assert len(s)==end-start+1
+    return s
+
+
+def moving_events(series,R):
+    x=series.to_numpy()
+    result=np.full(len(x),np.nan)
+    for i in range(30,len(x)):
+        assert series.index[i]-series.index[i-30]==30
+        result[i]=x[i]<weibull_q(x[i-30:i],1/R)
+    return pd.Series(result,index=series.index)
+
+
+def events(series,c,R):
+    base=series.loc[1981:2014]
+    assert len(base)==34
+    threshold=weibull_q(base.to_numpy(),1/R)
+    return {'absolute':(series<threshold).astype(float), 'percentile':moving_events(series,R)},threshold
+
+
+def member_analysis(model,member,folder,exps,geoms,ch):
+    prefix=model if member is None else f'{model}_{member}'
+    hist,ni=read_cmip(folder/f'{prefix}_historical.nc',geoms)
+    assert list(hist.index)==list(range(1950,2015))
+    hist_nino=nino_jas(ni,1981,2014)
+    model_r={c:stats.pearsonr(hist_nino,hist.loc[1981:2014,c]).statistic for c in COUNTRIES}
+    rows,pool_rows,pool_data=[],[],{}
+    for ssp in SSPS:
+        if ssp not in exps: continue
+        fut,nif=read_cmip(folder/f'{prefix}_{ssp}.nc',geoms)
+        assert list(fut.index)==list(range(2015,2071))
+        full=pd.concat([hist,fut])
+        ev={tr:{} for tr in TRIGGERS}
+        for c,R in CELLS:
+            country_events,threshold=events(full[c],c,R)
+            if ssp==exps[0] or ssp=='ssp245':
+                AUDIT.append(dict(model=model,member=member or '',country=c,R=R,
+                                  baseline='1981-2014',threshold_mm_day=threshold,
+                                  baseline_mean_mm_day=hist.loc[1981:2014,c].mean()))
+            for tr,e in country_events.items():
+                b=e.loc[1981:2014]
+                assert b.notna().all()
+                if (c,R) in PRIMARY: ev[tr][c]=e
+                k0,n0=int(b.sum()),len(b)
+                for period,a,z in PERIODS:
+                    ff=e.loc[a:z]
+                    assert ff.notna().all()
+                    kf,nf=int(ff.sum()),len(ff)
+                    p0,f=k0/n0,kf/nf
+                    row=dict(model=model,ssp=ssp,period=period,trigger=tr,country=c,R=R,
+                             k0=k0,n0=n0,kf=kf,nf=nf,p0=p0,f=f,EPR=f/p0 if p0 else np.nan)
+                    if member is not None: row['member']=member
+                    else:
+                        # CHIRPS average monthly totals -> daily-equivalent at 92/3 d/month.
+                        obs_daily=ch.loc[1981:2014,c].mean()/(92/3)
+                        bm=hist.loc[1981:2014,c].mean()
+                        row.update(mean_bias_pct=100*(bm/obs_daily-1),
+                                   mean_change_pct=100*(full.loc[a:z,c].mean()/bm-1))
+                    rows.append(row)
+        for scenario,period,a,z,nino in [('historical','1981-2014',1981,2014,hist_nino),
+                                          (ssp,'2041-2070',2041,2070,nino_jas(nif,2041,2070))]:
+            for tr in TRIGGERS:
+                # Historical pool only once for a member/model, not once per SSP.
+                if scenario=='historical' and (tr,scenario) in pool_data: continue
+                e=np.column_stack([ev[tr][c].loc[a:z].values for c in COUNTRIES]).astype(bool)
+                state=nino.to_numpy()>=0.5
+                pool_data[tr,scenario]=(e,state)
+                r=dict(model=model,trigger=tr,scenario=scenario,period=period,**pool_metrics(e))
+                if member is not None:r['member']=member
+                pool_rows.append(r)
+    return rows,model_r,pool_rows,pool_data
+
+
+def pool_metrics(e):
+    n=len(e)
+    if not n:return dict.fromkeys(METRICS,np.nan)|{'n_years':0}
+    p=e.mean(axis=0)
+    N=e.sum(axis=1)
+    v=float(N.var(ddof=0));den=float(np.sum(p*(1-p)))
+    out=dict(n_years=n,P_N_ge1=np.mean(N>=1),P_N_ge2=np.mean(N>=2),P_N_eq3=np.mean(N==3),
+             EN=N.mean(),VarN=v,VR=v/den if den else np.nan,
+             P_N_ge2_indep=p[0]*p[1]+p[0]*p[2]+p[1]*p[2]-2*np.prod(p))
+    for i,j in [(0,1),(0,2),(1,2)]:
+        pair=f'{COUNTRIES[i]}-{COUNTRIES[j]}'
+        co=np.mean(e[:,i]&e[:,j]);out['co_'+pair]=co
+        out['lift_'+pair]=co/(p[i]*p[j]) if p[i]*p[j] else np.nan
+    return out
+
+
+def quantile_summary(df,q):
+    # n_years denotes sample length, never a percentile's interpolated sample size.
+    return {k:float(np.nanquantile(df[k],q)) if df[k].notna().any() else np.nan for k in METRICS}
+
+
+def safe_wilcoxon(x):
+    x=np.asarray(x);x=x[np.isfinite(x)]
+    return float(stats.wilcoxon(x,alternative='two-sided',method='auto').pvalue) if np.any(x) else 1.
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    rng=np.random.default_rng(SEED)
+    geoms=geometries()
+    ch=pd.read_csv(INPUT/'chirps_jas_aoi_1981_2025.csv',index_col=0)[COUNTRIES]
+    assert list(ch.index)==list(range(1981,2026)) and ch.notna().all().all()
+    cpc=pd.read_csv(INPUT/'ersst5.nino.mth.91-20.ascii',sep=r'\\s+',skiprows=1,header=None)
+    obs=cpc[cpc[1].between(7,9)].groupby(0)[9].mean()
+    assert obs.loc[1981:2025].notna().all()
+    obs_state=obs.loc[1981:2025].to_numpy()>=.5
+    assert obs_state.sum()==9
+    plan=pd.read_csv(INPUT/'r3_le_plan.csv')
+    assert not plan.duplicated(['model','member','exp']).any()
+    print('PRELIMINARY: processing 15 CMIP6 models',flush=True)
+    all_rows,rs,pool_rows,pool_cache=[],{},[],{}
+    for model in MODELS:
+        rows,r,pr,pc=member_analysis(model,None,INPUT/'cmip6',SSPS,geoms,ch)
+        all_rows+=rows;rs[model]=r;pool_rows+=pr;pool_cache[model]=pc
+    spread=save(all_rows,'rep3_per_model_spread.csv',SPREAD)
+    pool_model=save(pool_rows,'rep3_pool_cmip6_model_level.csv',['model','trigger','scenario','period']+METRICS)
+    print('PRELIMINARY: processing large ensembles',flush=True)
+    le_rows,le_pool=[],[]
+    for (model,member),p in plan.groupby(['model','member'],sort=True):
+        exps=p.exp.tolist(); assert 'historical' in exps
+        rows,_,pr,_=member_analysis(model,member,INPUT/'cmip6_le',exps,geoms,ch)
+        le_rows+=rows;le_pool+=pr
+    le=save(le_rows,'rep3_le_member_level.csv',['model','member']+SPREAD[1:-2])
+    save(le_pool,'rep3_pool_le_member_level.csv',['model','member','trigger','scenario','period']+METRICS)
+    decomp,binomial=[],[]
+    for c,R in PRIMARY:
+        for tr in TRIGGERS:
+            for ssp in SSPS:
+                m=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==\"2041-2070\"')
+                delta=m.f-m.p0
+                row=dict(country=c,R=R,trigger=tr,ssp=ssp,sigma_MM=delta.std(ddof=1),mm_mean_dF=delta.mean())
+                variances=[]
+                for L in ['CanESM5','MIROC-ES2L']:
+                    d=le.query('model==@L and country==@c and R==@R and trigger==@tr and ssp==@ssp and period==\"2041-2070\"')
+                    df=d.f-d.p0;sd=df.std(ddof=1);mean=df.mean()
+                    variances.append(sd**2)
+                    row.update({L+'_n':len(d),L+'_mean_dF':mean,L+'_sigma_int':sd,
+                                L+'_SNR':abs(mean)/sd if sd else np.nan,
+                                L+'_frac_EPR_gt1':(d.EPR>1).mean(),L+'_frac_EPR_lt1':(d.EPR<1).mean()})
+                    p=d.p0.mean()
+                    binomial.append(dict(country=c,R=R,trigger=tr,ssp=ssp,model=L,mean_p0=p,
+                                         binomial_only_SD_dF=np.sqrt(p*(1-p)/34+p*(1-p)/30)))
+                    if L=='MIROC-ES2L':
+                        value=delta[m.model=='MIROC-ES2L'].iloc[0]
+                        row['MIROC_r2_rank_pct']=stats.percentileofscore(df,value,kind='rank')
+                        reuse=d[d.member=='r2i1p1f2'].iloc[0]
+                        mm=m[m.model=='MIROC-ES2L'].iloc[0]
+                        assert reuse.k0==mm.k0 and reuse.kf==mm.kf
+                var=np.mean(variances)
+                row['sigma_int_pooled']=np.sqrt(var)
+                row['internal_share_raw']=var/row['sigma_MM']**2
+                decomp.append(row)
+    dc=['country','R','trigger','ssp','sigma_MM','mm_mean_dF']
+    for L in ['CanESM5','MIROC-ES2L']:
+        dc += [L+'_'+x for x in ['n','mean_dF','sigma_int','SNR','frac_EPR_gt1','frac_EPR_lt1']]
+    dc+=['sigma_int_pooled','internal_share_raw','MIROC_r2_rank_pct']
+    decomposition=save(decomp,'rep3_le_decomposition.csv',dc)
+    save(binomial,'rep3_le_binomial_comparison.csv')
+    wrows,weighted,gate_rows=[],[],[]
+    for c,R in PRIMARY:
+        r_obs=stats.pearsonr(obs.loc[1981:2014],ch.loc[1981:2014,c]).statistic
+        gate=stats.pearsonr(obs.loc[1981:2025],ch[c])
+        gate_rows.append(dict(country=c,r_1981_2025=gate.statistic,two_sided_p=gate.pvalue,
+                              gate_pass=bool(gate.statistic<0 and gate.pvalue<.10),BFA_flag='gate failed' if c=='BFA' else ''))
+        rm=np.array([rs[m][c] for m in MODELS])
+        z=np.arctanh(np.clip(rm,-1+1e-12,1-1e-12))
+        zo=np.arctanh(np.clip(r_obs,-1+1e-12,1-1e-12))
+        w=np.exp(-(z-zo)**2/(2*(2/31)));w/=w.sum();neff=1/np.sum(w*w)
+        wd=dict(zip(MODELS,w))
+        for model,r,weight in zip(MODELS,rm,w):
+            wrows.append(dict(country=c,model=model,r_model=r,r_obs_1981_2014=r_obs,weight=weight,n_eff=neff))
+        for tr in TRIGGERS:
+            for ssp in SSPS:
+                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==\"2041-2070\"').copy()
+                dw=d.model.map(wd).to_numpy();delta=(d.f-d.p0).to_numpy();e=d.EPR.to_numpy()
+                mask=~np.isnan(e);order=np.argsort(e[mask]);ew=e[mask][order];ww=dw[mask][order];ww/=ww.sum()
+                weighted.append(dict(country=c,R=R,trigger=tr,ssp=ssp,unweighted_median_EPR=d.EPR.median(),
+                                     weighted_median_EPR=ew[np.searchsorted(np.cumsum(ww),.5)],
+                                     unweighted_mean_dF=delta.mean(),weighted_mean_dF=np.sum(dw*delta),
+                                     weighted_frac_EPR_gt1=np.sum(dw[mask]*(e[mask]>1))/dw[mask].sum()))
+    save(wrows,'rep3_enso_weights.csv',['country','model','r_model','r_obs_1981_2014','weight','n_eff'])
+    save(weighted,'rep3_enso_weighted.csv',['country','R','trigger','ssp','unweighted_median_EPR','weighted_median_EPR',
+                                          'unweighted_mean_dF','weighted_mean_dF','weighted_frac_EPR_gt1'])
+    save(gate_rows,'rep3_enso_gate_diagnostic.csv')
+    print('PRELIMINARY: pool summaries and bootstrap',flush=True)
+    summary=[]
+    ie=np.column_stack([(ch[c]<weibull_q(ch[c].values,1/R)).values for c,R in PRIMARY])
+    for subset in ['all','ElNino','notElNino']:
+        mask=np.ones(45,dtype=bool) if subset=='all' else (obs_state if subset=='ElNino' else ~obs_state)
+        base=dict(record='I_CHIRPS_1981-2025',trigger='absolute',subset=subset)
+        point=pool_metrics(ie[mask]);summary.append(dict(base,stat='point',**point))
+        draws=[]
+        for b in range(B):
+            starts=rng.integers(0,45,size=9)
+            idx=((starts[:,None]+np.arange(5))%45).ravel()
+            draws.append(pool_metrics(ie[idx][mask[idx]]))
+        boot=pd.DataFrame(draws)
+        for stat,q in [('boot05',.05),('boot95',.95)]:
+            v=quantile_summary(boot,q);v['n_years']=point['n_years']
+            summary.append(dict(base,stat=stat,**v))
+    with xr.open_dataset(INPUT/'phyda_ens_pdsi_jja_sahel.nc') as ds:
+        py=ds.time.values.astype(int)
+        pw=weights(ds.lat.values,ds.lon.values,geoms)
+        a=ds.pdsi.transpose('member','time','lat','lon').values
+        pal=np.stack([aggregate(a,w) for w in pw],axis=-1)
+    assert pal.shape==(100,2000,3) and np.isfinite(pal).all()
+    pmetrics=[]
+    for member in range(100):
+        ev={tr:[] for tr in TRIGGERS}
+        for ci,(c,R) in enumerate(PRIMARY):
+            x=pal[member,:,ci]
+            overlap=(py>=1981)&(py<=2000)
+            threshold,_=map_threshold(weibull_q(ch[c].values,1/R),ch.loc[1981:2000,c].values,x[overlap])
+            corrected=block_vm(x,py,x[overlap].std(ddof=1),1001,2000,100)
+            ev['absolute'].append(corrected[py>=1001]<threshold)
+            moving=moving_events(pd.Series(x,index=py),R).loc[1001:2000].values
+            assert np.isfinite(moving).all()
+            ev['percentile'].append(moving.astype(bool))
+        for tr in TRIGGERS:
+            pmetrics.append(dict(member=member+1,trigger=tr,**pool_metrics(np.column_stack(ev[tr]))))
+    pm=save(pmetrics,'rep3_pool_phyda_member_level.csv')
+    for tr in TRIGGERS:
+        p=pm[pm.trigger==tr]
+        for stat,q in [('median',.5),('member05',.05),('member95',.95)]:
+            summary.append(dict(record='P_PHYDA_1001-2000',trigger=tr,subset='all',stat=stat,**quantile_summary(p,q)))
+    for scenario,period in [('historical','1981-2014'),('ssp245','2041-2070'),('ssp585','2041-2070')]:
+        for tr in TRIGGERS:
+            d=pool_model.query('scenario==@scenario and trigger==@tr')
+            for stat,q in [('mm_median',.5),('mm05',.05),('mm95',.95)]:
+                summary.append(dict(record=f'C_CMIP6_{scenario}_{period}',trigger=tr,subset='all',stat=stat,**quantile_summary(d,q)))
+            for subset in ['ElNino','notElNino']:
+                arrays=[]
+                for model in MODELS:
+                    e,state=pool_cache[model][tr,scenario]
+                    arrays.append(e[state if subset=='ElNino' else ~state])
+                summary.append(dict(record=f'C_CMIP6_{scenario}_{period}',trigger=tr,subset=subset,stat='pooled_models',
+                                    **pool_metrics(np.concatenate(arrays))))
+    pool_summary=save(summary,'rep3_pool_summary.csv',['record','trigger','subset','stat']+METRICS)
+    changes=[]
+    for tr in TRIGGERS:
+        for ssp in SSPS:
+            for metric in ['P_N_ge2','VR']:
+                base=pool_model.query('trigger==@tr and scenario==\"historical\"').set_index('model')[metric]
+                fut=pool_model.query('trigger==@tr and scenario==@ssp').set_index('model')[metric]
+                delta=(fut-base).dropna()
+                changes.append(dict(trigger=tr,ssp=ssp,metric=metric,median_change=delta.median(),n_models=len(delta),
+                                    n_up=int((delta>0).sum()),n_down=int((delta<0).sum()),wilcoxon_p=safe_wilcoxon(delta)))
+    tests=save(changes,'rep3_pool_cmip6_change_tests.csv',['trigger','ssp','metric','median_change','n_models','n_up','n_down','wilcoxon_p'])
+    save(AUDIT,'rep3_threshold_audit.csv')
+    save(WEIGHT_INFO,'rep3_aoi_weight_audit.csv')
+    make_plot(spread)
+    validate(spread,le,decomposition,pool_model,pool_summary,plan)
+    write_report(spread,le,decomposition,pool_summary,tests,pd.DataFrame(wrows),pd.DataFrame(gate_rows))
+    print('PRELIMINARY: completed; all validation checks passed.',flush=True)
+
+
+def make_plot(spread):
+    fig,axes=plt.subplots(3,2,figsize=(14,11),sharex=True)
+    colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
+    for i,(c,R) in enumerate(PRIMARY):
+        for j,tr in enumerate(TRIGGERS):
+            ax=axes[i,j]
+            for ssp in SSPS:
+                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==\"2041-2070\"')
+                ax.scatter(d.mean_change_pct,d.EPR,label=ssp,color=colors[ssp],s=28)
+            ax.axhline(1,color='gray',lw=.8);ax.axvline(0,color='gray',lw=.8)
+            ax.set_title(f'{c} R={R} | {tr}');ax.set_ylabel('Expected-payout ratio')
+            if i==2:ax.set_xlabel('Future rainfall mean change (%)')
+            if i==0 and j==0:ax.legend()
+    fig.suptitle('PRELIMINARY — model spread, 2041–2070\\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
+    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+
+
+def validate(spread,le,dec,pm,ps,plan):
+    assert len(spread)==15*2*2*2*5
+    assert len(le)==sum(1 for _ in plan[plan.exp"'!='"'historical'].itertuples())*2*2*5
+    assert len(dec)==12 and len(pm)==90 and len(ps)==45
+    assert not spread.duplicated(SPREAD[:6]).any()
+    assert not le.duplicated(['model','member']+SPREAD[1:6]).any()
+    for d in [spread,le]:
+        assert (d.n0==34).all()
+        assert (d.nf==d.period.map({'2041-2070':30,'2015-2040':26})).all()
+        assert np.allclose(d.p0,d.k0/d.n0) and np.allclose(d.f,d.kf/d.nf)
+        assert d.loc[d.p0==0,'EPR'].isna().all()
+        # Own-baseline Weibull quantile implies the same absolute baseline count for each R.
+        for R,k in [(3,11),(4,8),(5,6),(10,3)]:
+            assert (d.query('trigger==\"absolute\" and R==@R').k0==k).all()
+    assert set(le.model)=={'CanESM5','MIROC-ES2L'}
+    for (model,ssp),n in {('CanESM5','ssp245'):16,('CanESM5','ssp585'):16,
+                         ('MIROC-ES2L','ssp245'):20,('MIROC-ES2L','ssp585'):9}.items():
+        assert le.query('model==@model and ssp==@ssp').member.nunique()==n
+    for d in [pm,ps]:
+        assert (d.P_N_ge1>=d.P_N_ge2-1e-12).all() and (d.P_N_ge2>=d.P_N_eq3-1e-12).all()
+    # Analytic independent Bernoulli example tests pool formulas.
+    e=np.array([[bool(k&(1<<i)) for i in range(3)] for k in range(8)])
+    m=pool_metrics(e)
+    assert np.isclose(m['VR'],1) and np.isclose(m['P_N_ge2'],.5) and np.isclose(m['P_N_ge2_indep'],.5)
+    # Baseline counts must be independent of SSP.
+    for d,keys in [(spread,['model','trigger','country','R']),(le,['model','member','trigger','country','R'])]:
+        assert (d.groupby(keys).k0.nunique()==1).all()
+    (OUT/'VALIDATION.json').write_text(json.dumps({'status':'PRELIMINARY','all_checks_passed':True,
+        'spread_rows':len(spread),'le_rows':len(le),'decomposition_rows':len(dec),
+        'pool_model_rows':len(pm),'pool_summary_rows':len(ps),'seed':SEED,'bootstrap_draws':B},indent=2)+'\\n')
+
+
+def md_table(df):
+    return df.to_markdown(index=False,floatfmt='.6g')
+
+
+def write_report(spread,le,dec,ps,tests,ws,gates):
+    text='''# PRELIMINARY — blind round-3 replication
+
+- **ALL numerical values in this report, every CSV, the figure, and validation metadata are PRELIMINARY.** CSV schemas are preserved exactly; the label is supplied here and in the output manifest instead of inserting text into numeric cells.
+- **STYLISED payout layer:** fixed payout of one per triggering country; pool payout is the number triggering. Not ARC WRSI/NDVI or modelled response costs.
+- Scope completed: A2.2–A2.5. Both absolute and percentile triggers are co-headlines. A2.1 document review excluded as instructed. No network used, no prior-round results read, no files outside this directory inspected.
+- Run: "'`/workspace/.venv-rm/bin/python replicate_r3.py` from this directory. Inputs: only `inputs/` and the supplied plan/brief. Seed: 20261211; instrumental bootstrap: 2000 draws.
+
+## Implementation and ambiguity register — PRELIMINARY
+
+| Item | Resolution |
+|---|---|
+| Absolute CMIP6 threshold | Strictly below the Weibull 1/R quantile of each model/member'"'s own 1981–2014 JAS AOI rainfall. CHIRPS never sets CMIP6 thresholds. See "'`rep3_threshold_audit.csv`. |
+| Weibull / ties | Reused supplied helper: interpolation at p(n+1), clamped to end order statistics. All event comparisons use strict `<`, as PAP §3; helper'"'s separate example "'`<=` convention is not used. |
+| AOIs | Supplied pcodes; Niger clipped south of 17°N. Equal weight for strictly interior cell centres when at least two qualify; otherwise cell-area overlap fractions in geographic degrees, exactly as helper. Longitude already signed in all supplied files. |
+| Ocean NaNs / precision | Aggregate only positive-weight cells, all verified finite, with float64 arithmetic; no 0×NaN contamination. Grid rules and cell counts are in `rep3_aoi_weight_audit.csv`. |
+| Monthly precipitation | Unweighted mean of July, August, September monthly mm/day values, not a seasonal sum. All 12 months and contiguous complete years checked. |
+| CHIRPS units / mean bias | CHIRPS is mean monthly total (mm/month). Divide its JAS climatological mean by 92/3 days/month for daily-equivalent comparison with model JAS mean mm/day. This preserves the specified unweighted model JAS definition; no 30-day approximation or model-calendar-dependent conversion. Future mean change uses model means only. |
+| Model calendars | xarray `.dt.year` and `.dt.month` handle datetime64 and cftime; no calendar coercion or daily reweighting. |
+| Percentile events | Exact previous 30 calendar years, excluding current year. Historical 1950–1980 supports the 1981 baseline; historical and each SSP are concatenated for future windows. PHYDA uses raw full 1–2000 sequence, then selects 1001–2000. |
+| Premium / zero baseline | CMIP6/LE p0 is its own baseline event count/34 for both triggers. Zero-baseline EPR is NaN, following Amendment 1'"'s exclusion reading; no continuity correction on reported EPR. No zero baselines in primary cells. |
+| PHYDA absolute | Per member and country, map full CHIRPS 1981–2025 threshold using paired 1981–2000 overlap marginal quantiles. Block correction preserves each 100-year block mean and rescales its sample SD to raw overlap SD; threshold remains in raw overlap units. Reused helper functions. |
+| PHYDA uncertainty | Pool metrics are computed for each actual ensemble member, then medians and linear 5th/95th percentiles over 100 members, as A2.5; no pseudo-ensemble or overlap bootstrap. |
+| ENSO model processing | For each evaluation period separately, remove OLS linear trend from all monthly Niño-3.4 ts values, subtract each calendar month's period climatology, then average JAS. Historical skill correlates those JAS anomalies with undetrended JAS rainfall over 1981–2014. |
+| Observed ENSO | CPC column 10 (zero-based 9), NINO3.4 ANOM. JAS arithmetic mean, no detrending. Observed skill weighting uses 1981–2014; gate diagnostic uses 1981–2025 and §6.1's stated two-sided p<0.10 criterion. El Niño is ≥0.5°C. |
+| ENSO weighting | Fisher z kernel with variance 2/(34−3), normalised within country. Weighted median is the first sorted EPR at cumulative weight ≥0.5; NaNs excluded with weights renormalised. BFA weights are computed as requested and flagged gate failed; this is sensitivity, not gate-authorised conditional pricing. |
+| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. |
+| MIROC member rank | Rank Δf of round-2 single member r2i1p1f2 in the corresponding MIROC ensemble using scipy "'`percentileofscore(kind="rank")`: average 1-based rank, divided by member count, times 100. Ties use average rank. Reused-member baseline and future counts checked identical. CanESM5 and CanESM5-CanOE are separate configurations. |
+| Binomial comparison | Supplemental `rep3_le_binomial_comparison.csv`, sqrt(p(1−p)/34 + p(1−p)/30), p=LE member mean baseline frequency, without covariance adjustment. |
+| Pool variance / independence | Population variance (ddof=0); VR denominator is sum of marginal Bernoulli variances; zero denominator gives NaN. Independent P(N≥2) = p1p2+p1p3+p2p3−2p1p2p3. Lift undefined when either marginal is zero. |
+| Instrumental bootstrap | Circular moving blocks of five consecutive years, nine blocks to obtain 45 years, 2000 draws; resample all country events and ENSO states jointly. For ENSO subsets, filter the resampled joint series, preserving clustering. Bounds are marginal percentile bounds, not simultaneous confidence bands. |
+| n_years in intervals | Retain observed subset sample length on bootstrap-bound rows. PHYDA and model quantile rows retain their common evaluation length. Conditional CMIP6 n_years is number of pooled model-years. |
+| CMIP6 ENSO pooling | Concatenate within-model country event triples for selected El Niño/non-El Niño model-years, then compute metrics on the pooled triples; no pooling of countries as independent observations. Historical pooled record appears once, not once per SSP. |
+| Pool output schemas | Required model-level pool CSV contains unconditional model rows with scenario historical/ssp245/ssp585. Summary contains all requested I/P/C records and subsets; P has no ENSO subsets. LE descriptive pool rows and PHYDA member metrics are supplemental CSVs. LE not inserted into 15-model summaries. |
+| Change tests | Paired future minus historical pool metrics over the same 15 institutions. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
+| Round-2 scope | Recomputed baseline/future event frequencies, EPR and historical ENSO skill required by A2.2–A2.5. Standalone original round-2 inference, incidence, overlap uncertainty and 12-test Holm family are not new round-3 deliverables and are not repeated. |
+| Missing tos validation | Supplied records contain pr and Niño-3.4 ts, no tos. Original §2 ts/tos ≥0.95 validation cannot be repeated from these inputs; not inferred. |
+| Blind replication agreement | No other implementation'"'s outputs available/read; agreement under §7/A2.6 cannot be assessed here. Internal formula, counts, coverage and reused-member checks passed. |
+
+## Output inventory — ALL PRELIMINARY
+
+'''
+    for p in sorted(OUT.glob('*.csv')):
+        d=pd.read_csv(p)
+        text+=f'- "'`{p.name}`: {len(d)} rows.'"\\n'
+    text+='- "'`rep3_per_model_spread.png`: primary-cell EPR versus model rainfall mean change for both trigger types and SSPs.'"\\n- "'`VALIDATION.json`: numerical consistency and coverage checks.'"\\n'
+    text+='\\n## Numerical checks — ALL PRELIMINARY\\n\\n'
+    text+='- Absolute baseline counts per 34 years, identical across all models/members: R3 = 11; R4 = 8; R5 = 6; R10 = 3. This follows the model-specific Weibull threshold, not CHIRPS units.\\n'
+    text+=f'- Undefined EPR rows: 15-model table {spread.EPR.isna().sum()}; LE table {le.EPR.isna().sum()}. Excluded from EPR summaries; Δf retained.\\n'
+    text+='- Instrumental subset counts: 45 total, 9 El Niño, 36 other years. Moving percentile I pool omitted as A2.5 specifies absolute I only.\\n'
+    text+='\\nObserved ENSO gate diagnostic (PRELIMINARY):\\n\\n'+md_table(gates)+'\\n'
+    text+='\\nENSO skill effective number of models (PRELIMINARY):\\n\\n'+md_table(ws.groupby('country',sort=False).agg(r_obs_1981_2014=('r_obs_1981_2014','first'),n_eff=('n_eff','first')).reset_index())+'\\n'
+    text+='\\nLE decomposition, primary cells (PRELIMINARY; internal share is raw and may exceed one):\\n\\n'+md_table(dec[['country','R','trigger','ssp','sigma_MM','sigma_int_pooled','internal_share_raw','MIROC_r2_rank_pct']])+'\\n'
+    text+='\\nPool point/median results (PRELIMINARY):\\n\\n'+md_table(ps[ps.stat.isin(['point','median','mm_median'])][['record','trigger','subset','n_years','P_N_ge2','VR']])+'\\n'
+    text+='\\nDescriptive pool change tests (PRELIMINARY; outside Holm family):\\n\\n'+md_table(tests)+'\\n'
+    text+='\\n## Completion / limitations — PRELIMINARY\\n\\n- A2.2–A2.5 computations and eight required CSV schemas implemented, with supporting figure and supplemental audits.\\n- No requested A2.2–A2.5 computation left unimplemented. A2.1 excluded by brief; external agreement and original ts/tos check cannot be established from supplied inputs.\\n- ENSO weighting and pool tests are descriptive. No recalibration-practice claim, basis-risk estimate, or real ARC payout-model inference made.\\n'
+    (OUT/'REPORT.md').write_text(text)
+    (ROOT/'REPORT.md').write_text(text)
+    (OUT/'README.md').write_text('# PRELIMINARY\\n\\nALL numbers in every file in this directory are PRELIMINARY.\\n\\nSTYLISED fixed unit payout per triggered country, not ARC WRSI/NDVI.\\n\\nSee REPORT.md for definitions, ambiguity resolutions, validation and limitations. CSV schemas retain numeric values and their required column names.\\n')
+
+
+if __name__=='__main__':
+    main()
+PY
+/workspace/.venv-rm/bin/python replicate_r3.py" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 13326ms:
+/home/box/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-589v1gxl because there was an issue with the default path (/home/box/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+PRELIMINARY: processing 15 CMIP6 models
+PRELIMINARY: processing large ensembles
+PRELIMINARY: pool summaries and bootstrap
+PRELIMINARY: completed; all validation checks passed.
+
+codex
+The first run completed and passed the count and coverage checks. It produced 600 model rows and 1,220 ensemble-member rows, with all planned members present. The reused MIROC member also matches the independently processed 15-model record. I’m now checking the output schemas and report, including the zero-baseline convention and BFA ENSO gate flag.
+exec
+/bin/bash -lc 'cat out/VALIDATION.json && cat out/rep3_enso_gate_diagnostic.csv && cat out/rep3_pool_cmip6_change_tests.csv && head -4 out/rep3_le_decomposition.csv && head -12 out/rep3_aoi_weight_audit.csv && tail -50 out/REPORT.md' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+{
+  "status": "PRELIMINARY",
+  "all_checks_passed": true,
+  "spread_rows": 600,
+  "le_rows": 1220,
+  "decomposition_rows": 12,
+  "pool_model_rows": 90,
+  "pool_summary_rows": 45,
+  "seed": 20261211,
+  "bootstrap_draws": 2000
+}
+country,r_1981_2025,two_sided_p,gate_pass,BFA_flag
+TCD,-0.324028252959,0.0298977892675,True,
+BFA,-0.185866232487,0.221545683084,False,gate failed
+NER,-0.271546835254,0.0711678866705,True,
+trigger,ssp,metric,median_change,n_models,n_up,n_down,wilcoxon_p
+absolute,ssp245,P_N_ge2,-0.172549019608,15,1,14,0.00213994049042
+absolute,ssp245,VR,-0.603886397608,13,1,12,0.00341796875
+absolute,ssp585,P_N_ge2,-0.23137254902,15,1,14,0.000977797251008
+absolute,ssp585,VR,-0.321338729082,12,2,10,0.02099609375
+percentile,ssp245,P_N_ge2,0.101960784314,15,11,4,0.00753746672664
+percentile,ssp245,VR,-0.0372398145408,15,7,8,0.524475097656
+percentile,ssp585,P_N_ge2,0.0529411764706,15,9,6,0.33417938306
+percentile,ssp585,VR,-0.230548561264,15,6,9,0.187622070312
+country,R,trigger,ssp,sigma_MM,mm_mean_dF,CanESM5_n,CanESM5_mean_dF,CanESM5_sigma_int,CanESM5_SNR,CanESM5_frac_EPR_gt1,CanESM5_frac_EPR_lt1,MIROC-ES2L_n,MIROC-ES2L_mean_dF,MIROC-ES2L_sigma_int,MIROC-ES2L_SNR,MIROC-ES2L_frac_EPR_gt1,MIROC-ES2L_frac_EPR_lt1,sigma_int_pooled,internal_share_raw,MIROC_r2_rank_pct
+TCD,4,absolute,ssp245,0.132856289466,-0.175294117647,16,-0.229044117647,0.0134370962472,17.0456558049,0,1,20,-0.180294117647,0.040860624607,4.41241707343,0,1,0.0304150143747,0.0524097169633,12.5
+TCD,4,absolute,ssp585,0.0547239343862,-0.197516339869,16,-0.235294117647,0,,0,1,9,-0.209368191721,0.0277777777778,7.53725490196,0,1,0.019641855033,0.12882803298,27.7777777778
+TCD,4,percentile,ssp245,0.0962206687377,0.0717647058824,16,-0.00441176470588,0.0684629213565,0.0644402052742,0.4375,0.5625,20,0.0738235294118,0.0589722063298,1.25183597505,0.85,0.15,0.063894024447,0.440944312546,70
+grid_id,country,n_lat,n_lon,n_positive_cells,mode
+0,TCD,7,18,3,centre
+0,BFA,7,18,5,area-overlap
+0,NER,7,18,6,centre
+1,TCD,7,18,3,centre
+1,BFA,7,18,5,area-overlap
+1,NER,7,18,6,centre
+2,TCD,9,14,2,centre
+2,BFA,9,14,2,centre
+2,NER,9,14,6,centre
+3,TCD,11,20,4,centre
+3,BFA,11,20,2,centre
+
+| country   |   R | trigger    | ssp    |   sigma_MM |   sigma_int_pooled |   internal_share_raw |   MIROC_r2_rank_pct |
+|:----------|----:|:-----------|:-------|-----------:|-------------------:|---------------------:|--------------------:|
+| TCD       |   4 | absolute   | ssp245 |  0.132856  |          0.030415  |            0.0524097 |             12.5    |
+| TCD       |   4 | absolute   | ssp585 |  0.0547239 |          0.0196419 |            0.128828  |             27.7778 |
+| TCD       |   4 | percentile | ssp245 |  0.0962207 |          0.063894  |            0.440944  |             70      |
+| TCD       |   4 | percentile | ssp585 |  0.0801556 |          0.0805348 |            1.00948   |            100      |
+| BFA       |   4 | absolute   | ssp245 |  0.126491  |          0.0633879 |            0.251127  |              7.5    |
+| BFA       |   4 | absolute   | ssp585 |  0.194147  |          0.0515201 |            0.0704192 |             33.3333 |
+| BFA       |   4 | percentile | ssp245 |  0.0985585 |          0.0640399 |            0.422196  |             67.5    |
+| BFA       |   4 | percentile | ssp585 |  0.172604  |          0.0822522 |            0.227087  |            100      |
+| NER       |   3 | absolute   | ssp245 |  0.093322  |          0.0574685 |            0.379221  |              7.5    |
+| NER       |   3 | absolute   | ssp585 |  0.079549  |          0.0437445 |            0.302397  |             16.6667 |
+| NER       |   3 | percentile | ssp245 |  0.0995869 |          0.090714  |            0.829744  |            100      |
+| NER       |   3 | percentile | ssp585 |  0.111472  |          0.0572184 |            0.263473  |             88.8889 |
+
+Pool point/median results (PRELIMINARY):
+
+| record                       | trigger    | subset    |   n_years |   P_N_ge2 |      VR |
+|:-----------------------------|:-----------|:----------|----------:|----------:|--------:|
+| I_CHIRPS_1981-2025           | absolute   | all       |        45 | 0.222222  | 2.05008 |
+| I_CHIRPS_1981-2025           | absolute   | ElNino    |         9 | 0.444444  | 2.2069  |
+| I_CHIRPS_1981-2025           | absolute   | notElNino |        36 | 0.166667  | 1.95181 |
+| P_PHYDA_1001-2000            | absolute   | all       |      1000 | 0.3635    | 2.00653 |
+| P_PHYDA_1001-2000            | percentile | all       |      1000 | 0.299     | 2.26217 |
+| C_CMIP6_historical_1981-2014 | absolute   | all       |        34 | 0.235294  | 1.90882 |
+| C_CMIP6_historical_1981-2014 | percentile | all       |        34 | 0.147059  | 1.881   |
+| C_CMIP6_ssp245_2041-2070     | absolute   | all       |        30 | 0.0333333 | 1.31475 |
+| C_CMIP6_ssp245_2041-2070     | percentile | all       |        30 | 0.266667  | 1.71404 |
+| C_CMIP6_ssp585_2041-2070     | absolute   | all       |        30 | 0.0333333 | 1.46475 |
+| C_CMIP6_ssp585_2041-2070     | percentile | all       |        30 | 0.166667  | 1.7056  |
+
+Descriptive pool change tests (PRELIMINARY; outside Holm family):
+
+| trigger    | ssp    | metric   |   median_change |   n_models |   n_up |   n_down |   wilcoxon_p |
+|:-----------|:-------|:---------|----------------:|-----------:|-------:|---------:|-------------:|
+| absolute   | ssp245 | P_N_ge2  |      -0.172549  |         15 |      1 |       14 |  0.00213994  |
+| absolute   | ssp245 | VR       |      -0.603886  |         13 |      1 |       12 |  0.00341797  |
+| absolute   | ssp585 | P_N_ge2  |      -0.231373  |         15 |      1 |       14 |  0.000977797 |
+| absolute   | ssp585 | VR       |      -0.321339  |         12 |      2 |       10 |  0.0209961   |
+| percentile | ssp245 | P_N_ge2  |       0.101961  |         15 |     11 |        4 |  0.00753747  |
+| percentile | ssp245 | VR       |      -0.0372398 |         15 |      7 |        8 |  0.524475    |
+| percentile | ssp585 | P_N_ge2  |       0.0529412 |         15 |      9 |        6 |  0.334179    |
+| percentile | ssp585 | VR       |      -0.230549  |         15 |      6 |        9 |  0.187622    |
+
+## Completion / limitations — PRELIMINARY
+
+- A2.2–A2.5 computations and eight required CSV schemas implemented, with supporting figure and supplemental audits.
+- No requested A2.2–A2.5 computation left unimplemented. A2.1 excluded by brief; external agreement and original ts/tos check cannot be established from supplied inputs.
+- ENSO weighting and pool tests are descriptive. No recalibration-practice claim, basis-risk estimate, or real ARC payout-model inference made.
+
+apply patch
+patch: completed
+/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py
+diff --git a/replicate_r3.py b/replicate_r3.py
+index ce587cdc7899e141f777198454afa294d57b9435..8da144bea163d90306cb8315753d97017385f26c
+--- a/replicate_r3.py
++++ b/replicate_r3.py
+@@ -7,7 +7,9 @@
+ from pathlib import Path
+ import importlib.util
+ import json
+-import warnings
++import os
++# Keep all explicitly created caches within the authorised directory.
++os.environ['MPLCONFIGDIR'] = str(Path(__file__).resolve().parent / '.mplconfig')
+ import numpy as np
+ import pandas as pd
+ import xarray as xr
+@@ -256,7 +258,7 @@
+                     df=d.f-d.p0;sd=df.std(ddof=1);mean=df.mean()
+                     variances.append(sd**2)
+                     row.update({L+'_n':len(d),L+'_mean_dF':mean,L+'_sigma_int':sd,
+-                                L+'_SNR':abs(mean)/sd if sd else np.nan,
++                                L+'_SNR':abs(mean)/sd if sd else (np.inf if mean else np.nan),
+                                 L+'_frac_EPR_gt1':(d.EPR>1).mean(),L+'_frac_EPR_lt1':(d.EPR<1).mean()})
+                     p=d.p0.mean()
+                     binomial.append(dict(country=c,R=R,trigger=tr,ssp=ssp,model=L,mean_p0=p,
+@@ -376,6 +378,22 @@
+ 
+ 
+ def make_plot(spread):
++    fig,axes=plt.subplots(5,2,figsize=(18,16),sharex=True)
++    colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
++    x=np.arange(len(MODELS))
++    for i,(c,R) in enumerate(CELLS):
++        for j,(period,_,_) in enumerate(PERIODS):
++            ax=axes[i,j]
++            for k,(tr,ssp) in enumerate([(t,s) for t in TRIGGERS for s in SSPS]):
++                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==@period').set_index('model').loc[MODELS]
++                ax.scatter(x+(k-1.5)*.16,d.EPR,color=colors[ssp],marker='o' if tr=='absolute' else '^',
++                           label=f'{tr}, {ssp}',s=22,alpha=.85)
++            ax.axhline(1,color='gray',lw=.8)
++            ax.set_title(f'{c} R={R} | {period}');ax.set_ylabel('Expected-payout ratio')
++            ax.set_xticks(x,MODELS,rotation=70,ha='right',fontsize=8)
++            if i==0 and j==0:ax.legend(fontsize=8,ncol=2)
++    fig.suptitle('PRELIMINARY — all model / cell / trigger / scenario / period estimates\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
++    fig.tight_layout(rect=(0,0,1,.95));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+     fig,axes=plt.subplots(3,2,figsize=(14,11),sharex=True)
+     colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
+     for i,(c,R) in enumerate(PRIMARY):
+@@ -389,7 +407,7 @@
+             if i==2:ax.set_xlabel('Future rainfall mean change (%)')
+             if i==0 and j==0:ax.legend()
+     fig.suptitle('PRELIMINARY — model spread, 2041–2070\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
+-    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
++    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_mean_change_diagnostic.png',dpi=180);plt.close(fig)
+ 
+ 
+ def validate(spread,le,dec,pm,ps,plan):
+
+apply patch
+patch: completed
+/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py
+diff --git a/replicate_r3.py b/replicate_r3.py
+index ce587cdc7899e141f777198454afa294d57b9435..6fe183679eaebca702da914f203e04a361dcc167
+--- a/replicate_r3.py
++++ b/replicate_r3.py
+@@ -7,7 +7,9 @@
+ from pathlib import Path
+ import importlib.util
+ import json
+-import warnings
++import os
++# Keep all explicitly created caches within the authorised directory.
++os.environ['MPLCONFIGDIR'] = str(Path(__file__).resolve().parent / '.mplconfig')
+ import numpy as np
+ import pandas as pd
+ import xarray as xr
+@@ -256,7 +258,7 @@
+                     df=d.f-d.p0;sd=df.std(ddof=1);mean=df.mean()
+                     variances.append(sd**2)
+                     row.update({L+'_n':len(d),L+'_mean_dF':mean,L+'_sigma_int':sd,
+-                                L+'_SNR':abs(mean)/sd if sd else np.nan,
++                                L+'_SNR':abs(mean)/sd if sd else (np.inf if mean else np.nan),
+                                 L+'_frac_EPR_gt1':(d.EPR>1).mean(),L+'_frac_EPR_lt1':(d.EPR<1).mean()})
+                     p=d.p0.mean()
+                     binomial.append(dict(country=c,R=R,trigger=tr,ssp=ssp,model=L,mean_p0=p,
+@@ -371,11 +373,28 @@
+     save(WEIGHT_INFO,'rep3_aoi_weight_audit.csv')
+     make_plot(spread)
+     validate(spread,le,decomposition,pool_model,pool_summary,plan)
++    independent_count_check(geoms,spread)
+     write_report(spread,le,decomposition,pool_summary,tests,pd.DataFrame(wrows),pd.DataFrame(gate_rows))
+     print('PRELIMINARY: completed; all validation checks passed.',flush=True)
+ 
+ 
+ def make_plot(spread):
++    fig,axes=plt.subplots(5,2,figsize=(18,16),sharex=True)
++    colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
++    x=np.arange(len(MODELS))
++    for i,(c,R) in enumerate(CELLS):
++        for j,(period,_,_) in enumerate(PERIODS):
++            ax=axes[i,j]
++            for k,(tr,ssp) in enumerate([(t,s) for t in TRIGGERS for s in SSPS]):
++                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==@period').set_index('model').loc[MODELS]
++                ax.scatter(x+(k-1.5)*.16,d.EPR,color=colors[ssp],marker='o' if tr=='absolute' else '^',
++                           label=f'{tr}, {ssp}',s=22,alpha=.85)
++            ax.axhline(1,color='gray',lw=.8)
++            ax.set_title(f'{c} R={R} | {period}');ax.set_ylabel('Expected-payout ratio')
++            ax.set_xticks(x,MODELS,rotation=70,ha='right',fontsize=8)
++            if i==0 and j==0:ax.legend(fontsize=8,ncol=2)
++    fig.suptitle('PRELIMINARY — all model / cell / trigger / scenario / period estimates\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
++    fig.tight_layout(rect=(0,0,1,.95));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+     fig,axes=plt.subplots(3,2,figsize=(14,11),sharex=True)
+     colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
+     for i,(c,R) in enumerate(PRIMARY):
+@@ -389,7 +408,7 @@
+             if i==2:ax.set_xlabel('Future rainfall mean change (%)')
+             if i==0 and j==0:ax.legend()
+     fig.suptitle('PRELIMINARY — model spread, 2041–2070\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
+-    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
++    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_mean_change_diagnostic.png',dpi=180);plt.close(fig)
+ 
+ 
+ def validate(spread,le,dec,pm,ps,plan):
+@@ -407,6 +426,8 @@
+         for R,k in [(3,11),(4,8),(5,6),(10,3)]:
+             assert (d.query('trigger=="absolute" and R==@R').k0==k).all()
+     assert set(le.model)=={'CanESM5','MIROC-ES2L'}
++    assert (spread.query('trigger=="percentile" and p0==0').country=='BFA').all()
++    assert (spread.query('trigger=="percentile" and p0==0').R==10).all()
+     for (model,ssp),n in {('CanESM5','ssp245'):16,('CanESM5','ssp585'):16,
+                          ('MIROC-ES2L','ssp245'):20,('MIROC-ES2L','ssp585'):9}.items():
+         assert le.query('model==@model and ssp==@ssp').member.nunique()==n
+@@ -424,6 +445,39 @@
+         'pool_model_rows':len(pm),'pool_summary_rows':len(ps),'seed':SEED,'bootstrap_draws':B},indent=2)+'\n')
+ 
+ 
++def independent_count_check(geoms, spread):
++    # Independent NumPy quantile implementation and vectorised rolling windows,
++    # without the helper or event-building code, check every required model count.
++    checked=0
++    for model in MODELS:
++        h,_=read_cmip(INPUT/'cmip6'/f'{model}_historical.nc',geoms)
++        for ssp in SSPS:
++            f,_=read_cmip(INPUT/'cmip6'/f'{model}_{ssp}.nc',geoms)
++            full=pd.concat([h,f])
++            y=full.index.to_numpy()
++            for c,R in CELLS:
++                x=full[c].to_numpy()
++                fixed=np.quantile(x[(y>=1981)&(y<=2014)],1/R,method='weibull')
++                rolling=np.quantile(np.lib.stride_tricks.sliding_window_view(x,30)[:-1],1/R,axis=1,method='weibull')
++                eabs=x<fixed
++                epct=np.concatenate([np.full(30,np.nan),(x[30:]<rolling).astype(float)])
++                for tr,e in [('absolute',eabs),('percentile',epct)]:
++                    for period,a,z in PERIODS:
++                        r=spread.query('model==@model and ssp==@ssp and country==@c and R==@R and trigger==@tr and period==@period').iloc[0]
++                        assert np.sum(e[(y>=1981)&(y<=2014)])==r.k0
++                        assert np.sum(e[(y>=a)&(y<=z)])==r.kf
++                        checked+=1
++    w=pd.read_csv(OUT/'rep3_enso_weights.csv')
++    for c,d in w.groupby('country'):
++        assert np.isclose(d.weight.sum(),1)
++        assert np.isclose(d.n_eff.iloc[0],1/np.sum(d.weight**2))
++    path=OUT/'VALIDATION.json'
++    data=json.loads(path.read_text())
++    data['independent_numpy_count_rows_checked']=checked
++    data['enso_weight_normalisation_checked']=True
++    path.write_text(json.dumps(data,indent=2)+'\n')
++
++
+ def md_table(df):
+     return df.to_markdown(index=False,floatfmt='.6g')
+ 
+
+exec
+/bin/bash -lc "python - <<'PY'
+from pathlib import Path
+p=Path('replicate_r3.py')
+s=p.read_text()
+s=s.replace('Raw internal share is reported; cap at 1 only for interpretation. |', 'Raw internal share is reported; cap at 1 only for interpretation. Nonzero signal with zero internal SD gives infinite SNR; zero/zero gives NaN. |')
+s=s.replace('Paired future minus historical pool metrics over the same 15 institutions. scipy', 'Paired future minus historical pool metrics across the 15 institutions; undefined VR pairs are dropped and n_models is the finite pair count. scipy')
+s=s.replace(\"text+='- "'`rep3_per_model_spread.png`: primary-cell EPR versus model rainfall mean change for both trigger types and SSPs.'"\\\\n- "'`VALIDATION.json`: numerical consistency and coverage checks.'"\\\\n'\", \"text+='- "'`rep3_per_model_spread.png`: all five cells, both periods, all 15 named models, both triggers and SSPs.'"\\\\n- "'`rep3_mean_change_diagnostic.png`: primary-cell EPR versus model rainfall mean change for both triggers and SSPs.'"\\\\n- "'`VALIDATION.json`: numerical consistency, coverage, independent NumPy event-count and ENSO weight checks.'"\\\\n'\")
+s=s.replace(\"text+='\\\\n## Completion / limitations — PRELIMINARY\\\\n\", \"text+='\\\\n- Absolute future VR is undefined for 2 SSP2-4.5 models and 3 SSP5-8.5 models where all pool payouts are constant; change-test n_models accordingly falls to 13 and 12. Undefined metrics are excluded from quantiles and paired tests.\\\\n'\\n    text+='\\\\n## Completion / limitations — PRELIMINARY\\\\n\")
+p.write_text(s)
+PY
+/workspace/.venv-rm/bin/python replicate_r3.py" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+exec
+/bin/bash -lc "/workspace/.venv-rm/bin/python - <<'PY'
+from pathlib import Path
+p=Path('replicate_r3.py')
+s=p.read_text()
+s=s.replace('Raw internal share is reported; cap at 1 only for interpretation. |', 'Raw internal share is reported; cap at 1 only for interpretation. Nonzero signal with zero internal SD gives infinite SNR; zero/zero gives NaN. |')
+s=s.replace('Paired future minus historical pool metrics over the same 15 institutions. scipy', 'Paired future minus historical pool metrics across the 15 institutions; undefined VR pairs are dropped and n_models is the finite pair count. scipy')
+s=s.replace(\"text+='- "'`rep3_per_model_spread.png`: primary-cell EPR versus model rainfall mean change for both trigger types and SSPs.'"\\\\n- "'`VALIDATION.json`: numerical consistency and coverage checks.'"\\\\n'\", \"text+='- "'`rep3_per_model_spread.png`: all five cells, both periods, all 15 named models, both triggers and SSPs.'"\\\\n- "'`rep3_mean_change_diagnostic.png`: primary-cell EPR versus model rainfall mean change for both triggers and SSPs.'"\\\\n- "'`VALIDATION.json`: numerical consistency, coverage, independent NumPy event-count and ENSO weight checks.'"\\\\n'\")
+s=s.replace(\"text+='\\\\n## Completion / limitations — PRELIMINARY\\\\n\", \"text+='\\\\n- Absolute future VR is undefined for 2 SSP2-4.5 models and 3 SSP5-8.5 models where all pool payouts are constant; change-test n_models accordingly falls to 13 and 12. Undefined metrics are excluded from quantiles and paired tests.\\\\n'\\n    text+='\\\\n## Completion / limitations — PRELIMINARY\\\\n\")
+p.write_text(s)
+PY" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+ exited 1 in 12585ms:
+/bin/bash: line 1: python: command not found
+PRELIMINARY: processing 15 CMIP6 models
+PRELIMINARY: processing large ensembles
+PRELIMINARY: pool summaries and bootstrap
+Traceback (most recent call last):
+  File "/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py", line 547, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py", line 376, in main
+    independent_count_check(geoms,spread)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py", line 467, in independent_count_check
+    assert np.sum(e[(y>=1981)&(y<=2014)])==r.k0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+apply patch
+patch: completed
+/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py
+diff --git a/replicate_r3.py b/replicate_r3.py
+index ce587cdc7899e141f777198454afa294d57b9435..e04c9fd563b7d789fcd5b37142ac24b7075ac670
+--- a/replicate_r3.py
++++ b/replicate_r3.py
+@@ -7,7 +7,9 @@
+ from pathlib import Path
+ import importlib.util
+ import json
+-import warnings
++import os
++# Keep all explicitly created caches within the authorised directory.
++os.environ['MPLCONFIGDIR'] = str(Path(__file__).resolve().parent / '.mplconfig')
+ import numpy as np
+ import pandas as pd
+ import xarray as xr
+@@ -256,7 +258,7 @@
+                     df=d.f-d.p0;sd=df.std(ddof=1);mean=df.mean()
+                     variances.append(sd**2)
+                     row.update({L+'_n':len(d),L+'_mean_dF':mean,L+'_sigma_int':sd,
+-                                L+'_SNR':abs(mean)/sd if sd else np.nan,
++                                L+'_SNR':abs(mean)/sd if sd else (np.inf if mean else np.nan),
+                                 L+'_frac_EPR_gt1':(d.EPR>1).mean(),L+'_frac_EPR_lt1':(d.EPR<1).mean()})
+                     p=d.p0.mean()
+                     binomial.append(dict(country=c,R=R,trigger=tr,ssp=ssp,model=L,mean_p0=p,
+@@ -371,11 +373,28 @@
+     save(WEIGHT_INFO,'rep3_aoi_weight_audit.csv')
+     make_plot(spread)
+     validate(spread,le,decomposition,pool_model,pool_summary,plan)
++    independent_count_check(geoms,spread)
+     write_report(spread,le,decomposition,pool_summary,tests,pd.DataFrame(wrows),pd.DataFrame(gate_rows))
+     print('PRELIMINARY: completed; all validation checks passed.',flush=True)
+ 
+ 
+ def make_plot(spread):
++    fig,axes=plt.subplots(5,2,figsize=(18,16),sharex=True)
++    colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
++    x=np.arange(len(MODELS))
++    for i,(c,R) in enumerate(CELLS):
++        for j,(period,_,_) in enumerate(PERIODS):
++            ax=axes[i,j]
++            for k,(tr,ssp) in enumerate([(t,s) for t in TRIGGERS for s in SSPS]):
++                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==@period').set_index('model').loc[MODELS]
++                ax.scatter(x+(k-1.5)*.16,d.EPR,color=colors[ssp],marker='o' if tr=='absolute' else '^',
++                           label=f'{tr}, {ssp}',s=22,alpha=.85)
++            ax.axhline(1,color='gray',lw=.8)
++            ax.set_title(f'{c} R={R} | {period}');ax.set_ylabel('Expected-payout ratio')
++            ax.set_xticks(x,MODELS,rotation=70,ha='right',fontsize=8)
++            if i==0 and j==0:ax.legend(fontsize=8,ncol=2)
++    fig.suptitle('PRELIMINARY — all model / cell / trigger / scenario / period estimates\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
++    fig.tight_layout(rect=(0,0,1,.95));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+     fig,axes=plt.subplots(3,2,figsize=(14,11),sharex=True)
+     colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
+     for i,(c,R) in enumerate(PRIMARY):
+@@ -389,7 +408,7 @@
+             if i==2:ax.set_xlabel('Future rainfall mean change (%)')
+             if i==0 and j==0:ax.legend()
+     fig.suptitle('PRELIMINARY — model spread, 2041–2070\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
+-    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
++    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_mean_change_diagnostic.png',dpi=180);plt.close(fig)
+ 
+ 
+ def validate(spread,le,dec,pm,ps,plan):
+@@ -407,6 +426,8 @@
+         for R,k in [(3,11),(4,8),(5,6),(10,3)]:
+             assert (d.query('trigger=="absolute" and R==@R').k0==k).all()
+     assert set(le.model)=={'CanESM5','MIROC-ES2L'}
++    assert (spread.query('trigger=="percentile" and p0==0').country=='BFA').all()
++    assert (spread.query('trigger=="percentile" and p0==0').R==10).all()
+     for (model,ssp),n in {('CanESM5','ssp245'):16,('CanESM5','ssp585'):16,
+                          ('MIROC-ES2L','ssp245'):20,('MIROC-ES2L','ssp585'):9}.items():
+         assert le.query('model==@model and ssp==@ssp').member.nunique()==n
+@@ -424,6 +445,39 @@
+         'pool_model_rows':len(pm),'pool_summary_rows':len(ps),'seed':SEED,'bootstrap_draws':B},indent=2)+'\n')
+ 
+ 
++def independent_count_check(geoms, spread):
++    # Independent NumPy quantile implementation and vectorised rolling windows,
++    # without the helper or event-building code, check every required model count.
++    checked=0
++    for model in MODELS:
++        h,_=read_cmip(INPUT/'cmip6'/f'{model}_historical.nc',geoms)
++        for ssp in SSPS:
++            f,_=read_cmip(INPUT/'cmip6'/f'{model}_{ssp}.nc',geoms)
++            full=pd.concat([h,f])
++            y=full.index.to_numpy()
++            for c,R in CELLS:
++                x=full[c].to_numpy()
++                fixed=np.quantile(x[(y>=1981)&(y<=2014)],1/R,method='weibull')
++                rolling=np.quantile(np.lib.stride_tricks.sliding_window_view(x,30)[:-1],1/R,axis=1,method='weibull')
++                eabs=x<fixed
++                epct=np.concatenate([np.full(30,np.nan),(x[30:]<rolling).astype(float)])
++                for tr,e in [('absolute',eabs),('percentile',epct)]:
++                    for period,a,z in PERIODS:
++                        r=spread.query('model==@model and ssp==@ssp and country==@c and R==@R and trigger==@tr and period==@period').iloc[0]
++                        assert np.sum(e[(y>=1981)&(y<=2014)])==r.k0, (model,ssp,c,R,tr,period,'baseline',np.sum(e[(y>=1981)&(y<=2014)]),r.k0)
++                        assert np.sum(e[(y>=a)&(y<=z)])==r.kf, (model,ssp,c,R,tr,period,'future',np.sum(e[(y>=a)&(y<=z)]),r.kf)
++                        checked+=1
++    w=pd.read_csv(OUT/'rep3_enso_weights.csv')
++    for c,d in w.groupby('country'):
++        assert np.isclose(d.weight.sum(),1)
++        assert np.isclose(d.n_eff.iloc[0],1/np.sum(d.weight**2))
++    path=OUT/'VALIDATION.json'
++    data=json.loads(path.read_text())
++    data['independent_numpy_count_rows_checked']=checked
++    data['enso_weight_normalisation_checked']=True
++    path.write_text(json.dumps(data,indent=2)+'\n')
++
++
+ def md_table(df):
+     return df.to_markdown(index=False,floatfmt='.6g')
+ 
+@@ -454,7 +508,7 @@
+ | ENSO model processing | For each evaluation period separately, remove OLS linear trend from all monthly Niño-3.4 ts values, subtract each calendar month's period climatology, then average JAS. Historical skill correlates those JAS anomalies with undetrended JAS rainfall over 1981–2014. |
+ | Observed ENSO | CPC column 10 (zero-based 9), NINO3.4 ANOM. JAS arithmetic mean, no detrending. Observed skill weighting uses 1981–2014; gate diagnostic uses 1981–2025 and §6.1's stated two-sided p<0.10 criterion. El Niño is ≥0.5°C. |
+ | ENSO weighting | Fisher z kernel with variance 2/(34−3), normalised within country. Weighted median is the first sorted EPR at cumulative weight ≥0.5; NaNs excluded with weights renormalised. BFA weights are computed as requested and flagged gate failed; this is sensitivity, not gate-authorised conditional pricing. |
+-| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. |
++| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. Nonzero signal with zero internal SD gives infinite SNR; zero/zero gives NaN. |
+ | MIROC member rank | Rank Δf of round-2 single member r2i1p1f2 in the corresponding MIROC ensemble using scipy `percentileofscore(kind="rank")`: average 1-based rank, divided by member count, times 100. Ties use average rank. Reused-member baseline and future counts checked identical. CanESM5 and CanESM5-CanOE are separate configurations. |
+ | Binomial comparison | Supplemental `rep3_le_binomial_comparison.csv`, sqrt(p(1−p)/34 + p(1−p)/30), p=LE member mean baseline frequency, without covariance adjustment. |
+ | Pool variance / independence | Population variance (ddof=0); VR denominator is sum of marginal Bernoulli variances; zero denominator gives NaN. Independent P(N≥2) = p1p2+p1p3+p2p3−2p1p2p3. Lift undefined when either marginal is zero. |
+@@ -462,7 +516,7 @@
+ | n_years in intervals | Retain observed subset sample length on bootstrap-bound rows. PHYDA and model quantile rows retain their common evaluation length. Conditional CMIP6 n_years is number of pooled model-years. |
+ | CMIP6 ENSO pooling | Concatenate within-model country event triples for selected El Niño/non-El Niño model-years, then compute metrics on the pooled triples; no pooling of countries as independent observations. Historical pooled record appears once, not once per SSP. |
+ | Pool output schemas | Required model-level pool CSV contains unconditional model rows with scenario historical/ssp245/ssp585. Summary contains all requested I/P/C records and subsets; P has no ENSO subsets. LE descriptive pool rows and PHYDA member metrics are supplemental CSVs. LE not inserted into 15-model summaries. |
+-| Change tests | Paired future minus historical pool metrics over the same 15 institutions. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
++| Change tests | Paired future minus historical pool metrics across the 15 institutions; undefined VR pairs are dropped and n_models is the finite pair count. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
+ | Round-2 scope | Recomputed baseline/future event frequencies, EPR and historical ENSO skill required by A2.2–A2.5. Standalone original round-2 inference, incidence, overlap uncertainty and 12-test Holm family are not new round-3 deliverables and are not repeated. |
+ | Missing tos validation | Supplied records contain pr and Niño-3.4 ts, no tos. Original §2 ts/tos ≥0.95 validation cannot be repeated from these inputs; not inferred. |
+ | Blind replication agreement | No other implementation's outputs available/read; agreement under §7/A2.6 cannot be assessed here. Internal formula, counts, coverage and reused-member checks passed. |
+@@ -473,7 +527,7 @@
+     for p in sorted(OUT.glob('*.csv')):
+         d=pd.read_csv(p)
+         text+=f'- `{p.name}`: {len(d)} rows.\n'
+-    text+='- `rep3_per_model_spread.png`: primary-cell EPR versus model rainfall mean change for both trigger types and SSPs.\n- `VALIDATION.json`: numerical consistency and coverage checks.\n'
++    text+='- `rep3_per_model_spread.png`: all five cells, both periods, all 15 named models, both triggers and SSPs.\n- `rep3_mean_change_diagnostic.png`: primary-cell EPR versus model rainfall mean change for both triggers and SSPs.\n- `VALIDATION.json`: numerical consistency, coverage, independent NumPy event-count and ENSO weight checks.\n'
+     text+='\n## Numerical checks — ALL PRELIMINARY\n\n'
+     text+='- Absolute baseline counts per 34 years, identical across all models/members: R3 = 11; R4 = 8; R5 = 6; R10 = 3. This follows the model-specific Weibull threshold, not CHIRPS units.\n'
+     text+=f'- Undefined EPR rows: 15-model table {spread.EPR.isna().sum()}; LE table {le.EPR.isna().sum()}. Excluded from EPR summaries; Δf retained.\n'
+@@ -483,6 +537,7 @@
+     text+='\nLE decomposition, primary cells (PRELIMINARY; internal share is raw and may exceed one):\n\n'+md_table(dec[['country','R','trigger','ssp','sigma_MM','sigma_int_pooled','internal_share_raw','MIROC_r2_rank_pct']])+'\n'
+     text+='\nPool point/median results (PRELIMINARY):\n\n'+md_table(ps[ps.stat.isin(['point','median','mm_median'])][['record','trigger','subset','n_years','P_N_ge2','VR']])+'\n'
+     text+='\nDescriptive pool change tests (PRELIMINARY; outside Holm family):\n\n'+md_table(tests)+'\n'
++    text+='\n- Absolute future VR is undefined for 2 SSP2-4.5 models and 3 SSP5-8.5 models where all pool payouts are constant; change-test n_models accordingly falls to 13 and 12. Undefined metrics are excluded from quantiles and paired tests.\n'
+     text+='\n## Completion / limitations — PRELIMINARY\n\n- A2.2–A2.5 computations and eight required CSV schemas implemented, with supporting figure and supplemental audits.\n- No requested A2.2–A2.5 computation left unimplemented. A2.1 excluded by brief; external agreement and original ts/tos check cannot be established from supplied inputs.\n- ENSO weighting and pool tests are descriptive. No recalibration-practice claim, basis-risk estimate, or real ARC payout-model inference made.\n'
+     (OUT/'REPORT.md').write_text(text)
+     (ROOT/'REPORT.md').write_text(text)
+
+exec
+/bin/bash -lc "/workspace/.venv-rm/bin/python - <<'PY'
+import replicate_r3 as r
+r.independent_count_check(r.geometries(),r.pd.read_csv('out/rep3_per_model_spread.csv'))
+PY" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ exited 1 in 2447ms:
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py", line 467, in independent_count_check
+    assert np.sum(e[(y>=1981)&(y<=2014)])==r.k0, (model,ssp,c,R,tr,period,'baseline',np.sum(e[(y>=1981)&(y<=2014)]),r.k0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('IPSL-CM6A-LR', 'ssp245', 'TCD', 5, 'absolute', '2041-2070', 'baseline', np.int64(7), np.int64(6))
+
+apply patch
+patch: completed
+/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py
+diff --git a/replicate_r3.py b/replicate_r3.py
+index ce587cdc7899e141f777198454afa294d57b9435..85b65c310a779d0c8fc5ed812e7eb4d6db626ce0
+--- a/replicate_r3.py
++++ b/replicate_r3.py
+@@ -7,7 +7,9 @@
+ from pathlib import Path
+ import importlib.util
+ import json
+-import warnings
++import os
++# Keep all explicitly created caches within the authorised directory.
++os.environ['MPLCONFIGDIR'] = str(Path(__file__).resolve().parent / '.mplconfig')
+ import numpy as np
+ import pandas as pd
+ import xarray as xr
+@@ -256,7 +258,7 @@
+                     df=d.f-d.p0;sd=df.std(ddof=1);mean=df.mean()
+                     variances.append(sd**2)
+                     row.update({L+'_n':len(d),L+'_mean_dF':mean,L+'_sigma_int':sd,
+-                                L+'_SNR':abs(mean)/sd if sd else np.nan,
++                                L+'_SNR':abs(mean)/sd if sd else (np.inf if mean else np.nan),
+                                 L+'_frac_EPR_gt1':(d.EPR>1).mean(),L+'_frac_EPR_lt1':(d.EPR<1).mean()})
+                     p=d.p0.mean()
+                     binomial.append(dict(country=c,R=R,trigger=tr,ssp=ssp,model=L,mean_p0=p,
+@@ -371,11 +373,28 @@
+     save(WEIGHT_INFO,'rep3_aoi_weight_audit.csv')
+     make_plot(spread)
+     validate(spread,le,decomposition,pool_model,pool_summary,plan)
++    independent_count_check(geoms,spread)
+     write_report(spread,le,decomposition,pool_summary,tests,pd.DataFrame(wrows),pd.DataFrame(gate_rows))
+     print('PRELIMINARY: completed; all validation checks passed.',flush=True)
+ 
+ 
+ def make_plot(spread):
++    fig,axes=plt.subplots(5,2,figsize=(18,16),sharex=True)
++    colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
++    x=np.arange(len(MODELS))
++    for i,(c,R) in enumerate(CELLS):
++        for j,(period,_,_) in enumerate(PERIODS):
++            ax=axes[i,j]
++            for k,(tr,ssp) in enumerate([(t,s) for t in TRIGGERS for s in SSPS]):
++                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==@period').set_index('model').loc[MODELS]
++                ax.scatter(x+(k-1.5)*.16,d.EPR,color=colors[ssp],marker='o' if tr=='absolute' else '^',
++                           label=f'{tr}, {ssp}',s=22,alpha=.85)
++            ax.axhline(1,color='gray',lw=.8)
++            ax.set_title(f'{c} R={R} | {period}');ax.set_ylabel('Expected-payout ratio')
++            ax.set_xticks(x,MODELS,rotation=70,ha='right',fontsize=8)
++            if i==0 and j==0:ax.legend(fontsize=8,ncol=2)
++    fig.suptitle('PRELIMINARY — all model / cell / trigger / scenario / period estimates\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
++    fig.tight_layout(rect=(0,0,1,.95));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+     fig,axes=plt.subplots(3,2,figsize=(14,11),sharex=True)
+     colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
+     for i,(c,R) in enumerate(PRIMARY):
+@@ -389,7 +408,7 @@
+             if i==2:ax.set_xlabel('Future rainfall mean change (%)')
+             if i==0 and j==0:ax.legend()
+     fig.suptitle('PRELIMINARY — model spread, 2041–2070\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
+-    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
++    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_mean_change_diagnostic.png',dpi=180);plt.close(fig)
+ 
+ 
+ def validate(spread,le,dec,pm,ps,plan):
+@@ -407,6 +426,8 @@
+         for R,k in [(3,11),(4,8),(5,6),(10,3)]:
+             assert (d.query('trigger=="absolute" and R==@R').k0==k).all()
+     assert set(le.model)=={'CanESM5','MIROC-ES2L'}
++    assert (spread.query('trigger=="percentile" and p0==0').country=='BFA').all()
++    assert (spread.query('trigger=="percentile" and p0==0').R==10).all()
+     for (model,ssp),n in {('CanESM5','ssp245'):16,('CanESM5','ssp585'):16,
+                          ('MIROC-ES2L','ssp245'):20,('MIROC-ES2L','ssp585'):9}.items():
+         assert le.query('model==@model and ssp==@ssp').member.nunique()==n
+@@ -424,6 +445,46 @@
+         'pool_model_rows':len(pm),'pool_summary_rows':len(ps),'seed':SEED,'bootstrap_draws':B},indent=2)+'\n')
+ 
+ 
++def independent_count_check(geoms, spread):
++    # Independent NumPy quantile implementation and vectorised rolling windows,
++    # without the helper or event-building code, check every required model count.
++    checked=0
++    for model in MODELS:
++        h,_=read_cmip(INPUT/'cmip6'/f'{model}_historical.nc',geoms)
++        for ssp in SSPS:
++            f,_=read_cmip(INPUT/'cmip6'/f'{model}_{ssp}.nc',geoms)
++            full=pd.concat([h,f])
++            y=full.index.to_numpy()
++            for c,R in CELLS:
++                x=full[c].to_numpy()
++                baseline=x[(y>=1981)&(y<=2014)]
++                fixed=np.quantile(baseline,1/R,method='weibull')
++                # NumPy's virtual-index arithmetic can round an exact integer
++                # anchor upward by one ulp. Strict '<' requires the exact order
++                # statistic at those anchors, as in the supplied helper.
++                anchor=(len(baseline)+1)/R
++                if anchor.is_integer():
++                    fixed=np.sort(baseline)[int(anchor)-1]
++                rolling=np.quantile(np.lib.stride_tricks.sliding_window_view(x,30)[:-1],1/R,axis=1,method='weibull')
++                eabs=x<fixed
++                epct=np.concatenate([np.full(30,np.nan),(x[30:]<rolling).astype(float)])
++                for tr,e in [('absolute',eabs),('percentile',epct)]:
++                    for period,a,z in PERIODS:
++                        r=spread.query('model==@model and ssp==@ssp and country==@c and R==@R and trigger==@tr and period==@period').iloc[0]
++                        assert np.sum(e[(y>=1981)&(y<=2014)])==r.k0, (model,ssp,c,R,tr,period,'baseline',np.sum(e[(y>=1981)&(y<=2014)]),r.k0)
++                        assert np.sum(e[(y>=a)&(y<=z)])==r.kf, (model,ssp,c,R,tr,period,'future',np.sum(e[(y>=a)&(y<=z)]),r.kf)
++                        checked+=1
++    w=pd.read_csv(OUT/'rep3_enso_weights.csv')
++    for c,d in w.groupby('country'):
++        assert np.isclose(d.weight.sum(),1)
++        assert np.isclose(d.n_eff.iloc[0],1/np.sum(d.weight**2))
++    path=OUT/'VALIDATION.json'
++    data=json.loads(path.read_text())
++    data['independent_numpy_count_rows_checked']=checked
++    data['enso_weight_normalisation_checked']=True
++    path.write_text(json.dumps(data,indent=2)+'\n')
++
++
+ def md_table(df):
+     return df.to_markdown(index=False,floatfmt='.6g')
+ 
+@@ -454,7 +515,7 @@
+ | ENSO model processing | For each evaluation period separately, remove OLS linear trend from all monthly Niño-3.4 ts values, subtract each calendar month's period climatology, then average JAS. Historical skill correlates those JAS anomalies with undetrended JAS rainfall over 1981–2014. |
+ | Observed ENSO | CPC column 10 (zero-based 9), NINO3.4 ANOM. JAS arithmetic mean, no detrending. Observed skill weighting uses 1981–2014; gate diagnostic uses 1981–2025 and §6.1's stated two-sided p<0.10 criterion. El Niño is ≥0.5°C. |
+ | ENSO weighting | Fisher z kernel with variance 2/(34−3), normalised within country. Weighted median is the first sorted EPR at cumulative weight ≥0.5; NaNs excluded with weights renormalised. BFA weights are computed as requested and flagged gate failed; this is sensitivity, not gate-authorised conditional pricing. |
+-| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. |
++| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. Nonzero signal with zero internal SD gives infinite SNR; zero/zero gives NaN. |
+ | MIROC member rank | Rank Δf of round-2 single member r2i1p1f2 in the corresponding MIROC ensemble using scipy `percentileofscore(kind="rank")`: average 1-based rank, divided by member count, times 100. Ties use average rank. Reused-member baseline and future counts checked identical. CanESM5 and CanESM5-CanOE are separate configurations. |
+ | Binomial comparison | Supplemental `rep3_le_binomial_comparison.csv`, sqrt(p(1−p)/34 + p(1−p)/30), p=LE member mean baseline frequency, without covariance adjustment. |
+ | Pool variance / independence | Population variance (ddof=0); VR denominator is sum of marginal Bernoulli variances; zero denominator gives NaN. Independent P(N≥2) = p1p2+p1p3+p2p3−2p1p2p3. Lift undefined when either marginal is zero. |
+@@ -462,7 +523,7 @@
+ | n_years in intervals | Retain observed subset sample length on bootstrap-bound rows. PHYDA and model quantile rows retain their common evaluation length. Conditional CMIP6 n_years is number of pooled model-years. |
+ | CMIP6 ENSO pooling | Concatenate within-model country event triples for selected El Niño/non-El Niño model-years, then compute metrics on the pooled triples; no pooling of countries as independent observations. Historical pooled record appears once, not once per SSP. |
+ | Pool output schemas | Required model-level pool CSV contains unconditional model rows with scenario historical/ssp245/ssp585. Summary contains all requested I/P/C records and subsets; P has no ENSO subsets. LE descriptive pool rows and PHYDA member metrics are supplemental CSVs. LE not inserted into 15-model summaries. |
+-| Change tests | Paired future minus historical pool metrics over the same 15 institutions. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
++| Change tests | Paired future minus historical pool metrics across the 15 institutions; undefined VR pairs are dropped and n_models is the finite pair count. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
+ | Round-2 scope | Recomputed baseline/future event frequencies, EPR and historical ENSO skill required by A2.2–A2.5. Standalone original round-2 inference, incidence, overlap uncertainty and 12-test Holm family are not new round-3 deliverables and are not repeated. |
+ | Missing tos validation | Supplied records contain pr and Niño-3.4 ts, no tos. Original §2 ts/tos ≥0.95 validation cannot be repeated from these inputs; not inferred. |
+ | Blind replication agreement | No other implementation's outputs available/read; agreement under §7/A2.6 cannot be assessed here. Internal formula, counts, coverage and reused-member checks passed. |
+@@ -473,7 +534,7 @@
+     for p in sorted(OUT.glob('*.csv')):
+         d=pd.read_csv(p)
+         text+=f'- `{p.name}`: {len(d)} rows.\n'
+-    text+='- `rep3_per_model_spread.png`: primary-cell EPR versus model rainfall mean change for both trigger types and SSPs.\n- `VALIDATION.json`: numerical consistency and coverage checks.\n'
++    text+='- `rep3_per_model_spread.png`: all five cells, both periods, all 15 named models, both triggers and SSPs.\n- `rep3_mean_change_diagnostic.png`: primary-cell EPR versus model rainfall mean change for both triggers and SSPs.\n- `VALIDATION.json`: numerical consistency, coverage, independent NumPy event-count and ENSO weight checks.\n'
+     text+='\n## Numerical checks — ALL PRELIMINARY\n\n'
+     text+='- Absolute baseline counts per 34 years, identical across all models/members: R3 = 11; R4 = 8; R5 = 6; R10 = 3. This follows the model-specific Weibull threshold, not CHIRPS units.\n'
+     text+=f'- Undefined EPR rows: 15-model table {spread.EPR.isna().sum()}; LE table {le.EPR.isna().sum()}. Excluded from EPR summaries; Δf retained.\n'
+@@ -483,6 +544,7 @@
+     text+='\nLE decomposition, primary cells (PRELIMINARY; internal share is raw and may exceed one):\n\n'+md_table(dec[['country','R','trigger','ssp','sigma_MM','sigma_int_pooled','internal_share_raw','MIROC_r2_rank_pct']])+'\n'
+     text+='\nPool point/median results (PRELIMINARY):\n\n'+md_table(ps[ps.stat.isin(['point','median','mm_median'])][['record','trigger','subset','n_years','P_N_ge2','VR']])+'\n'
+     text+='\nDescriptive pool change tests (PRELIMINARY; outside Holm family):\n\n'+md_table(tests)+'\n'
++    text+='\n- Absolute future VR is undefined for 2 SSP2-4.5 models and 3 SSP5-8.5 models where all pool payouts are constant; change-test n_models accordingly falls to 13 and 12. Undefined metrics are excluded from quantiles and paired tests.\n'
+     text+='\n## Completion / limitations — PRELIMINARY\n\n- A2.2–A2.5 computations and eight required CSV schemas implemented, with supporting figure and supplemental audits.\n- No requested A2.2–A2.5 computation left unimplemented. A2.1 excluded by brief; external agreement and original ts/tos check cannot be established from supplied inputs.\n- ENSO weighting and pool tests are descriptive. No recalibration-practice claim, basis-risk estimate, or real ARC payout-model inference made.\n'
+     (OUT/'REPORT.md').write_text(text)
+     (ROOT/'REPORT.md').write_text(text)
+
+exec
+/bin/bash -lc "/workspace/.venv-rm/bin/python - <<'PY'
+import replicate_r3 as r
+r.independent_count_check(r.geometries(),r.pd.read_csv('out/rep3_per_model_spread.csv'))
+print('PRELIMINARY: independent count check passed')
+PY" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 3475ms:
+PRELIMINARY: independent count check passed
+
+codex
+The review found two reporting cases to clarify: some future pool variances are zero, making VR undefined, and one ensemble has a nonzero mean change with zero member spread, giving infinite SNR. I’ve handled those explicitly. A separate count check also caught a floating-point boundary difference in NumPy’s quantile routine; the production calculation follows the supplied Weibull helper exactly.
+exec
+/bin/bash -lc "rg -n 'Raw internal|Paired future|per_model_spread.png|Absolute future VR|Weibull / ties' replicate_r3.py && ls -lh out" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+397:    fig.tight_layout(rect=(0,0,1,.95));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+505:| Weibull / ties | Reused supplied helper: interpolation at p(n+1), clamped to end order statistics. All event comparisons use strict `<`, as PAP §3; helper's separate example `<=` convention is not used. |
+518:| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. Nonzero signal with zero internal SD gives infinite SNR; zero/zero gives NaN. |
+526:| Change tests | Paired future minus historical pool metrics across the 15 institutions; undefined VR pairs are dropped and n_models is the finite pair count. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
+537:    text+='- `rep3_per_model_spread.png`: all five cells, both periods, all 15 named models, both triggers and SSPs.\n- `rep3_mean_change_diagnostic.png`: primary-cell EPR versus model rainfall mean change for both triggers and SSPs.\n- `VALIDATION.json`: numerical consistency, coverage, independent NumPy event-count and ENSO weight checks.\n'
+547:    text+='\n- Absolute future VR is undefined for 2 SSP2-4.5 models and 3 SSP5-8.5 models where all pool payouts are constant; change-test n_models accordingly falls to 13 and 12. Undefined metrics are excluded from quantiles and paired tests.\n'
+total 1.1M
+-rw-r--r-- 1 box box  296 Dec 11 11:56 README.md
+-rw-r--r-- 1 box box  14K Dec 11 11:56 REPORT.md
+-rw-r--r-- 1 box box  319 Dec 11 11:58 VALIDATION.json
+-rw-r--r-- 1 box box  959 Dec 11 11:57 rep3_aoi_weight_audit.csv
+-rw-r--r-- 1 box box  188 Dec 11 11:57 rep3_enso_gate_diagnostic.csv
+-rw-r--r-- 1 box box 1.2K Dec 11 11:57 rep3_enso_weighted.csv
+-rw-r--r-- 1 box box 3.5K Dec 11 11:57 rep3_enso_weights.csv
+-rw-r--r-- 1 box box 1.6K Dec 11 11:57 rep3_le_binomial_comparison.csv
+-rw-r--r-- 1 box box 2.7K Dec 11 11:57 rep3_le_decomposition.csv
+-rw-r--r-- 1 box box 117K Dec 11 11:57 rep3_le_member_level.csv
+-rw-r--r-- 1 box box 223K Dec 11 11:57 rep3_mean_change_diagnostic.png
+-rw-r--r-- 1 box box  71K Dec 11 11:57 rep3_per_model_spread.csv
+-rw-r--r-- 1 box box 472K Dec 11 11:57 rep3_per_model_spread.png
+-rw-r--r-- 1 box box  557 Dec 11 11:57 rep3_pool_cmip6_change_tests.csv
+-rw-r--r-- 1 box box  17K Dec 11 11:57 rep3_pool_cmip6_model_level.csv
+-rw-r--r-- 1 box box  36K Dec 11 11:57 rep3_pool_le_member_level.csv
+-rw-r--r-- 1 box box  27K Dec 11 11:57 rep3_pool_phyda_member_level.csv
+-rw-r--r-- 1 box box 9.4K Dec 11 11:57 rep3_pool_summary.csv
+-rw-r--r-- 1 box box  17K Dec 11 11:57 rep3_threshold_audit.csv
+
+apply patch
+patch: completed
+/workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work/replicate_r3.py
+diff --git a/replicate_r3.py b/replicate_r3.py
+index ce587cdc7899e141f777198454afa294d57b9435..6a3b8eda23fac8d57e22f40a7f5f20dd43a3ad35
+--- a/replicate_r3.py
++++ b/replicate_r3.py
+@@ -7,7 +7,9 @@
+ from pathlib import Path
+ import importlib.util
+ import json
+-import warnings
++import os
++# Keep all explicitly created caches within the authorised directory.
++os.environ['MPLCONFIGDIR'] = str(Path(__file__).resolve().parent / '.mplconfig')
+ import numpy as np
+ import pandas as pd
+ import xarray as xr
+@@ -256,7 +258,7 @@
+                     df=d.f-d.p0;sd=df.std(ddof=1);mean=df.mean()
+                     variances.append(sd**2)
+                     row.update({L+'_n':len(d),L+'_mean_dF':mean,L+'_sigma_int':sd,
+-                                L+'_SNR':abs(mean)/sd if sd else np.nan,
++                                L+'_SNR':abs(mean)/sd if sd else (np.inf if mean else np.nan),
+                                 L+'_frac_EPR_gt1':(d.EPR>1).mean(),L+'_frac_EPR_lt1':(d.EPR<1).mean()})
+                     p=d.p0.mean()
+                     binomial.append(dict(country=c,R=R,trigger=tr,ssp=ssp,model=L,mean_p0=p,
+@@ -371,11 +373,28 @@
+     save(WEIGHT_INFO,'rep3_aoi_weight_audit.csv')
+     make_plot(spread)
+     validate(spread,le,decomposition,pool_model,pool_summary,plan)
++    independent_count_check(geoms,spread)
+     write_report(spread,le,decomposition,pool_summary,tests,pd.DataFrame(wrows),pd.DataFrame(gate_rows))
+     print('PRELIMINARY: completed; all validation checks passed.',flush=True)
+ 
+ 
+ def make_plot(spread):
++    fig,axes=plt.subplots(5,2,figsize=(18,16),sharex=True)
++    colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
++    x=np.arange(len(MODELS))
++    for i,(c,R) in enumerate(CELLS):
++        for j,(period,_,_) in enumerate(PERIODS):
++            ax=axes[i,j]
++            for k,(tr,ssp) in enumerate([(t,s) for t in TRIGGERS for s in SSPS]):
++                d=spread.query('country==@c and R==@R and trigger==@tr and ssp==@ssp and period==@period').set_index('model').loc[MODELS]
++                ax.scatter(x+(k-1.5)*.16,d.EPR,color=colors[ssp],marker='o' if tr=='absolute' else '^',
++                           label=f'{tr}, {ssp}',s=22,alpha=.85)
++            ax.axhline(1,color='gray',lw=.8)
++            ax.set_title(f'{c} R={R} | {period}');ax.set_ylabel('Expected-payout ratio')
++            ax.set_xticks(x,MODELS,rotation=70,ha='right',fontsize=8)
++            if i==0 and j==0:ax.legend(fontsize=8,ncol=2)
++    fig.suptitle('PRELIMINARY — all model / cell / trigger / scenario / period estimates\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
++    fig.tight_layout(rect=(0,0,1,.95));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
+     fig,axes=plt.subplots(3,2,figsize=(14,11),sharex=True)
+     colors={'ssp245':'#286eaa','ssp585':'#bd482e'}
+     for i,(c,R) in enumerate(PRIMARY):
+@@ -389,7 +408,7 @@
+             if i==2:ax.set_xlabel('Future rainfall mean change (%)')
+             if i==0 and j==0:ax.legend()
+     fig.suptitle('PRELIMINARY — model spread, 2041–2070\nSTYLISED unit payout; not ARC WRSI/NDVI',fontsize=14)
+-    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_per_model_spread.png',dpi=180);plt.close(fig)
++    fig.tight_layout(rect=(0,0,1,.94));fig.savefig(OUT/'rep3_mean_change_diagnostic.png',dpi=180);plt.close(fig)
+ 
+ 
+ def validate(spread,le,dec,pm,ps,plan):
+@@ -407,6 +426,8 @@
+         for R,k in [(3,11),(4,8),(5,6),(10,3)]:
+             assert (d.query('trigger=="absolute" and R==@R').k0==k).all()
+     assert set(le.model)=={'CanESM5','MIROC-ES2L'}
++    assert (spread.query('trigger=="percentile" and p0==0').country=='BFA').all()
++    assert (spread.query('trigger=="percentile" and p0==0').R==10).all()
+     for (model,ssp),n in {('CanESM5','ssp245'):16,('CanESM5','ssp585'):16,
+                          ('MIROC-ES2L','ssp245'):20,('MIROC-ES2L','ssp585'):9}.items():
+         assert le.query('model==@model and ssp==@ssp').member.nunique()==n
+@@ -424,6 +445,46 @@
+         'pool_model_rows':len(pm),'pool_summary_rows':len(ps),'seed':SEED,'bootstrap_draws':B},indent=2)+'\n')
+ 
+ 
++def independent_count_check(geoms, spread):
++    # Independent NumPy quantile implementation and vectorised rolling windows,
++    # without the helper or event-building code, check every required model count.
++    checked=0
++    for model in MODELS:
++        h,_=read_cmip(INPUT/'cmip6'/f'{model}_historical.nc',geoms)
++        for ssp in SSPS:
++            f,_=read_cmip(INPUT/'cmip6'/f'{model}_{ssp}.nc',geoms)
++            full=pd.concat([h,f])
++            y=full.index.to_numpy()
++            for c,R in CELLS:
++                x=full[c].to_numpy()
++                baseline=x[(y>=1981)&(y<=2014)]
++                fixed=np.quantile(baseline,1/R,method='weibull')
++                # NumPy's virtual-index arithmetic can round an exact integer
++                # anchor upward by one ulp. Strict '<' requires the exact order
++                # statistic at those anchors, as in the supplied helper.
++                anchor=(len(baseline)+1)/R
++                if anchor.is_integer():
++                    fixed=np.sort(baseline)[int(anchor)-1]
++                rolling=np.quantile(np.lib.stride_tricks.sliding_window_view(x,30)[:-1],1/R,axis=1,method='weibull')
++                eabs=x<fixed
++                epct=np.concatenate([np.full(30,np.nan),(x[30:]<rolling).astype(float)])
++                for tr,e in [('absolute',eabs),('percentile',epct)]:
++                    for period,a,z in PERIODS:
++                        r=spread.query('model==@model and ssp==@ssp and country==@c and R==@R and trigger==@tr and period==@period').iloc[0]
++                        assert np.sum(e[(y>=1981)&(y<=2014)])==r.k0, (model,ssp,c,R,tr,period,'baseline',np.sum(e[(y>=1981)&(y<=2014)]),r.k0)
++                        assert np.sum(e[(y>=a)&(y<=z)])==r.kf, (model,ssp,c,R,tr,period,'future',np.sum(e[(y>=a)&(y<=z)]),r.kf)
++                        checked+=1
++    w=pd.read_csv(OUT/'rep3_enso_weights.csv')
++    for c,d in w.groupby('country'):
++        assert np.isclose(d.weight.sum(),1)
++        assert np.isclose(d.n_eff.iloc[0],1/np.sum(d.weight**2))
++    path=OUT/'VALIDATION.json'
++    data=json.loads(path.read_text())
++    data['independent_numpy_count_rows_checked']=checked
++    data['enso_weight_normalisation_checked']=True
++    path.write_text(json.dumps(data,indent=2)+'\n')
++
++
+ def md_table(df):
+     return df.to_markdown(index=False,floatfmt='.6g')
+ 
+@@ -441,7 +502,7 @@
+ | Item | Resolution |
+ |---|---|
+ | Absolute CMIP6 threshold | Strictly below the Weibull 1/R quantile of each model/member's own 1981–2014 JAS AOI rainfall. CHIRPS never sets CMIP6 thresholds. See `rep3_threshold_audit.csv`. |
+-| Weibull / ties | Reused supplied helper: interpolation at p(n+1), clamped to end order statistics. All event comparisons use strict `<`, as PAP §3; helper's separate example `<=` convention is not used. |
++| Weibull / ties | Reused supplied helper: interpolation at p(n+1), clamped to end order statistics. All event comparisons use strict `<`, as PAP §3; helper's separate example `<=` convention is not used. Independent NumPy verification snaps exact integer plotting-position anchors to the observed order statistic: NumPy's generic Weibull quantile otherwise rounded one baseline R5 threshold upward by one floating-point unit and spuriously included the boundary observation. Production uses the supplied helper unchanged. |
+ | AOIs | Supplied pcodes; Niger clipped south of 17°N. Equal weight for strictly interior cell centres when at least two qualify; otherwise cell-area overlap fractions in geographic degrees, exactly as helper. Longitude already signed in all supplied files. |
+ | Ocean NaNs / precision | Aggregate only positive-weight cells, all verified finite, with float64 arithmetic; no 0×NaN contamination. Grid rules and cell counts are in `rep3_aoi_weight_audit.csv`. |
+ | Monthly precipitation | Unweighted mean of July, August, September monthly mm/day values, not a seasonal sum. All 12 months and contiguous complete years checked. |
+@@ -454,7 +515,7 @@
+ | ENSO model processing | For each evaluation period separately, remove OLS linear trend from all monthly Niño-3.4 ts values, subtract each calendar month's period climatology, then average JAS. Historical skill correlates those JAS anomalies with undetrended JAS rainfall over 1981–2014. |
+ | Observed ENSO | CPC column 10 (zero-based 9), NINO3.4 ANOM. JAS arithmetic mean, no detrending. Observed skill weighting uses 1981–2014; gate diagnostic uses 1981–2025 and §6.1's stated two-sided p<0.10 criterion. El Niño is ≥0.5°C. |
+ | ENSO weighting | Fisher z kernel with variance 2/(34−3), normalised within country. Weighted median is the first sorted EPR at cumulative weight ≥0.5; NaNs excluded with weights renormalised. BFA weights are computed as requested and flagged gate failed; this is sensitivity, not gate-authorised conditional pricing. |
+-| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. |
++| LE decomposition | Sample SD (ddof=1) of member Δf; pooled variance is the unweighted average of the two LE variances, regardless of ensemble size. Fraction >1 and <1 use strict comparisons; ties contribute to neither. Raw internal share is reported; cap at 1 only for interpretation. Nonzero signal with zero internal SD gives infinite SNR; zero/zero gives NaN. |
+ | MIROC member rank | Rank Δf of round-2 single member r2i1p1f2 in the corresponding MIROC ensemble using scipy `percentileofscore(kind="rank")`: average 1-based rank, divided by member count, times 100. Ties use average rank. Reused-member baseline and future counts checked identical. CanESM5 and CanESM5-CanOE are separate configurations. |
+ | Binomial comparison | Supplemental `rep3_le_binomial_comparison.csv`, sqrt(p(1−p)/34 + p(1−p)/30), p=LE member mean baseline frequency, without covariance adjustment. |
+ | Pool variance / independence | Population variance (ddof=0); VR denominator is sum of marginal Bernoulli variances; zero denominator gives NaN. Independent P(N≥2) = p1p2+p1p3+p2p3−2p1p2p3. Lift undefined when either marginal is zero. |
+@@ -462,7 +523,7 @@
+ | n_years in intervals | Retain observed subset sample length on bootstrap-bound rows. PHYDA and model quantile rows retain their common evaluation length. Conditional CMIP6 n_years is number of pooled model-years. |
+ | CMIP6 ENSO pooling | Concatenate within-model country event triples for selected El Niño/non-El Niño model-years, then compute metrics on the pooled triples; no pooling of countries as independent observations. Historical pooled record appears once, not once per SSP. |
+ | Pool output schemas | Required model-level pool CSV contains unconditional model rows with scenario historical/ssp245/ssp585. Summary contains all requested I/P/C records and subsets; P has no ENSO subsets. LE descriptive pool rows and PHYDA member metrics are supplemental CSVs. LE not inserted into 15-model summaries. |
+-| Change tests | Paired future minus historical pool metrics over the same 15 institutions. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
++| Change tests | Paired future minus historical pool metrics across the 15 institutions; undefined VR pairs are dropped and n_models is the finite pair count. scipy two-sided Wilcoxon, default zero_method=wilcox and method=auto; zero differences omitted from ranks, counted in n_models but neither up nor down. No continuity correction or Holm adjustment for these descriptive A2.5 tests. |
+ | Round-2 scope | Recomputed baseline/future event frequencies, EPR and historical ENSO skill required by A2.2–A2.5. Standalone original round-2 inference, incidence, overlap uncertainty and 12-test Holm family are not new round-3 deliverables and are not repeated. |
+ | Missing tos validation | Supplied records contain pr and Niño-3.4 ts, no tos. Original §2 ts/tos ≥0.95 validation cannot be repeated from these inputs; not inferred. |
+ | Blind replication agreement | No other implementation's outputs available/read; agreement under §7/A2.6 cannot be assessed here. Internal formula, counts, coverage and reused-member checks passed. |
+@@ -473,7 +534,7 @@
+     for p in sorted(OUT.glob('*.csv')):
+         d=pd.read_csv(p)
+         text+=f'- `{p.name}`: {len(d)} rows.\n'
+-    text+='- `rep3_per_model_spread.png`: primary-cell EPR versus model rainfall mean change for both trigger types and SSPs.\n- `VALIDATION.json`: numerical consistency and coverage checks.\n'
++    text+='- `rep3_per_model_spread.png`: all five cells, both periods, all 15 named models, both triggers and SSPs.\n- `rep3_mean_change_diagnostic.png`: primary-cell EPR versus model rainfall mean change for both triggers and SSPs.\n- `VALIDATION.json`: numerical consistency, coverage, independent NumPy event-count and ENSO weight checks.\n'
+     text+='\n## Numerical checks — ALL PRELIMINARY\n\n'
+     text+='- Absolute baseline counts per 34 years, identical across all models/members: R3 = 11; R4 = 8; R5 = 6; R10 = 3. This follows the model-specific Weibull threshold, not CHIRPS units.\n'
+     text+=f'- Undefined EPR rows: 15-model table {spread.EPR.isna().sum()}; LE table {le.EPR.isna().sum()}. Excluded from EPR summaries; Δf retained.\n'
+@@ -483,6 +544,7 @@
+     text+='\nLE decomposition, primary cells (PRELIMINARY; internal share is raw and may exceed one):\n\n'+md_table(dec[['country','R','trigger','ssp','sigma_MM','sigma_int_pooled','internal_share_raw','MIROC_r2_rank_pct']])+'\n'
+     text+='\nPool point/median results (PRELIMINARY):\n\n'+md_table(ps[ps.stat.isin(['point','median','mm_median'])][['record','trigger','subset','n_years','P_N_ge2','VR']])+'\n'
+     text+='\nDescriptive pool change tests (PRELIMINARY; outside Holm family):\n\n'+md_table(tests)+'\n'
++    text+='\n- Absolute future VR is undefined for 2 SSP2-4.5 models and 3 SSP5-8.5 models where all pool payouts are constant; change-test n_models accordingly falls to 13 and 12. Undefined metrics are excluded from quantiles and paired tests.\n'
+     text+='\n## Completion / limitations — PRELIMINARY\n\n- A2.2–A2.5 computations and eight required CSV schemas implemented, with supporting figure and supplemental audits.\n- No requested A2.2–A2.5 computation left unimplemented. A2.1 excluded by brief; external agreement and original ts/tos check cannot be established from supplied inputs.\n- ENSO weighting and pool tests are descriptive. No recalibration-practice claim, basis-risk estimate, or real ARC payout-model inference made.\n'
+     (OUT/'REPORT.md').write_text(text)
+     (ROOT/'REPORT.md').write_text(text)
+
+exec
+/bin/bash -lc '/workspace/.venv-rm/bin/python replicate_r3.py' in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 9897ms:
+PRELIMINARY: processing 15 CMIP6 models
+PRELIMINARY: processing large ensembles
+PRELIMINARY: pool summaries and bootstrap
+PRELIMINARY: completed; all validation checks passed.
+
+exec
+/bin/bash -lc "/workspace/.venv-rm/bin/python - <<'PY'
+import csv,json
+from pathlib import Path
+expected={
+'rep3_per_model_spread.csv':'model,ssp,period,trigger,country,R,k0,n0,kf,nf,p0,f,EPR,mean_bias_pct,mean_change_pct',
+'rep3_le_member_level.csv':'model,member,ssp,period,trigger,country,R,k0,n0,kf,nf,p0,f,EPR',
+'rep3_le_decomposition.csv':'country,R,trigger,ssp,sigma_MM,mm_mean_dF,CanESM5_n,CanESM5_mean_dF,CanESM5_sigma_int,CanESM5_SNR,CanESM5_frac_EPR_gt1,CanESM5_frac_EPR_lt1,MIROC-ES2L_n,MIROC-ES2L_mean_dF,MIROC-ES2L_sigma_int,MIROC-ES2L_SNR,MIROC-ES2L_frac_EPR_gt1,MIROC-ES2L_frac_EPR_lt1,sigma_int_pooled,internal_share_raw,MIROC_r2_rank_pct',
+'rep3_enso_weights.csv':'country,model,r_model,r_obs_1981_2014,weight,n_eff',
+'rep3_enso_weighted.csv':'country,R,trigger,ssp,unweighted_median_EPR,weighted_median_EPR,unweighted_mean_dF,weighted_mean_dF,weighted_frac_EPR_gt1',
+'rep3_pool_cmip6_change_tests.csv':'trigger,ssp,metric,median_change,n_models,n_up,n_down,wilcoxon_p'}
+metrics='n_years,P_N_ge1,P_N_ge2,P_N_eq3,EN,VarN,VR,P_N_ge2_indep,co_TCD-BFA,co_TCD-NER,co_BFA-NER,lift_TCD-BFA,lift_TCD-NER,lift_BFA-NER'
+expected['rep3_pool_summary.csv']='record,trigger,subset,stat,'+metrics
+expected['rep3_pool_cmip6_model_level.csv']='model,trigger,scenario,period,'+metrics
+for name,cols in expected.items():
+ with (Path('out')/name).open() as f:
+  assert next(csv.reader(f))==cols.split(','),name
+print('PRELIMINARY: all eight required CSV schemas match exactly.')
+print(Path('out/VALIDATION.json').read_text())
+report=Path('out/REPORT.md').read_text()
+assert 'infinite SNR' in report and 'floating-point unit' in report and 'falls to 13 and 12' in report
+print('PRELIMINARY: final report includes all review resolutions.')
+PY" in /workspace/research-map/topics/09_parametric-nonstationarity/analysis/codex_r3/work
+ succeeded in 0ms:
+PRELIMINARY: all eight required CSV schemas match exactly.
+{
+  "status": "PRELIMINARY",
+  "all_checks_passed": true,
+  "spread_rows": 600,
+  "le_rows": 1220,
+  "decomposition_rows": 12,
+  "pool_model_rows": 90,
+  "pool_summary_rows": 45,
+  "seed": 20261211,
+  "bootstrap_draws": 2000,
+  "independent_numpy_count_rows_checked": 600,
+  "enso_weight_normalisation_checked": true
+}
+
+PRELIMINARY: final report includes all review resolutions.
+
+codex
+Completed A2.2–A2.5. All eight required CSVs, figures, and audits are in `out/`, labelled **PRELIMINARY**.
+
+- [Report](out/REPORT.md): results, ambiguities, and limitations.
+- [Implementation](replicate_r3.py).
+- [Validation](out/VALIDATION.json): all checks passed, including independent event-count verification and exact CSV schemas.
+
+A2.1 was excluded as instructed.
+tokens used
+112,058
+Completed A2.2–A2.5. All eight required CSVs, figures, and audits are in `out/`, labelled **PRELIMINARY**.
+
+- [Report](out/REPORT.md): results, ambiguities, and limitations.
+- [Implementation](replicate_r3.py).
+- [Validation](out/VALIDATION.json): all checks passed, including independent event-count verification and exact CSV schemas.
+
+A2.1 was excluded as instructed.

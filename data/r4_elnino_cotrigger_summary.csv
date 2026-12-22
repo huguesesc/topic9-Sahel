@@ -1,0 +1,7 @@
+group,trigger,n,median_D,n_D_pos,n_D_ge_obs,pooled_P2_EN,pooled_P2_not,pooled_D,D_obs,reproduces_obs
+CMIP6_15,absolute,15,-0.0083,7,2,0.2239,0.2473,-0.0235,0.2778,False
+LE_CanESM5,absolute,16,-0.0131,7,1,0.2288,0.2512,-0.0224,0.2778,
+LE_MIROC-ES2L,absolute,20,0.0220,11,1,0.2594,0.2449,0.0145,0.2778,
+CMIP6_15,percentile,15,-0.0250,7,1,0.1418,0.1702,-0.0284,0.2778,False
+LE_CanESM5,percentile,16,-0.0104,6,0,0.1017,0.1221,-0.0204,0.2778,
+LE_MIROC-ES2L,percentile,20,-0.0259,8,2,0.2092,0.1791,0.0301,0.2778,

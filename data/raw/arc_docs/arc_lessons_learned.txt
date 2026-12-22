@@ -1,0 +1,922 @@
+                             Sovereign Disaster Risk Solutions
+                             A Specialized Agency of the African Union
+
+
+
+
+LESSONS
+LEARNED
+
+
+
+
+ IMPLEMENTATION OF A SOVEREIGN RISK
+MANAGEMENT AND INSURANCE MECHANISM
+September 2017             www.africanriskcapacity.org
+    TABLE OF CONTENTS
+
+
+
+    BACKGROUND								4
+
+    STRATEGIC OBJECTIVES							6
+
+    THE ARC LEARNING CYCLE AND PROCESSES				            7
+
+    KEY LESSONS LEARNED							9
+
+         INSTITUTIONAL, GOVERNANCE, ADMINISTRATION		    9
+         AND POLICY ENGAGEMENT
+
+      OPERATIONS								16
+    		
+    		     WORK STREAM 1: AFRICA RISKVIEW CUSTOMISATION 16
+
+    		        WORK STREAM 2: CONTINGENCY PLANNING		     23
+
+    		WORKSTREAM 3: RISK TRANSFER				31
+
+
+
+
+2                                                            3
+                                                                                                    These lessons and
+                                   BACKGROUND
+                                                                                                     experiences have
+                                                                                                      been critical in
+In 2012, the African Risk Capacity was estab-    countries having secured drought coverage          defining how ARC,
+lished by Treaty as a Specialised Agency of      through ARC Ltd over this period (Burkina
+the African Union (AU) with the mandate to       Faso, Gambia, Kenya, Malawi, Mali, Mauri-           as a continental
+help Member States improve their capaci-         tania, Niger and Senegal). Over the course
+ties to better plan, prepare and respond to      of the four risk pools, ARC Ltd has made           and sovereign level
+extreme weather events and natural disas-        payouts of over USD $34 million to Member
+ters, thereby building the resilience of vul-    States affected by drought. These resources         mechanism, has
+nerable populations. By linking early warn-      have been used to support response to over
+ing systems with contingency planning and        2 million people and almost 1 million cattle,
+                                                                                                    sought to improve
+supported by risk information and innova-        and demonstrated the ARC proof of concept.         its operations and
+tive financial mechanisms (currently para-       ARC’s operations have yielded very import-
+metric insurance), the goal was to enable        ant lessons that have been critical in in-         administration over
+governments to provide targeted responses        forming the development of the institution
+to disaster in a more timely, cost-efficient,    and its engagement with Member States.              time and in line
+objective and transparent manner, thereby
+reducing the costs to governments and loss       The purpose of this report is to share some of      with the broader
+of livelihoods. This was based on the fun-       the main lessons learned by the ARC Group
+damental rationale that responding earlier       (ARC Agency and ARC Ltd) over the course of
+                                                                                                      transformative
+to a disaster before it develops into a crisis   its establishment and operations over the           vision of the AU.
+is financially more efficient and saves lives.   years. This is both at an institutional level in
+                                                 terms of its governance and operations and
+To date, the ARC Establishment Agreement         including in its engagement with its Mem-
+has been signed by 32 African Union Mem-         ber States through its risk management ca-
+ber States. In 2014 ARC Agency launched its      pacity building programme, structuring of
+financial affiliate, the African Risk Capaci-    insurance contracts and implementation of
+ty Insurance Company Limited (ARC Ltd) to        payouts and monitoring and evaluation ini-
+manage the risks taken on through under-         tiatives.
+writing a pool of weather and other disas-
+ter insurance coverages for participating        These lessons and experiences have been
+sovereigns. Owned by its Members, ARC Ltd        critical in defining how ARC, as a continental
+is constituted of those countries that pay a     and sovereign level mechanism, has sought
+premium to secure coverage through ARC           to improve its operations and administra-
+Ltd and thus far, the governments of Ger-        tion over time and in line with the broad-
+many and the United Kingdom (through             er transformative vision of the AU. Though
+KfW German Development Bank on behalf            not exhaustive, the lessons outlined in this
+of BMZ and the United Kingdom’s Depart-          document provide critical insights into the
+ment for International Development (DFID)        operations of the ARC mechanism, its con-
+respectively) who have jointly committed US      textual strengths, weaknesses, successes
+$200 million in risk capital to ARC Ltd.         and challenges, and the structures and ini-
+                                                 tiatives being established to inform its con-
+Since its inception in 2014, ARC Ltd has         tinuous improvement.
+launched four drought risk pools with 8
+
+4                                                                                                                        5
+                             STRATEGIC OBJECTIVES                                                                       THE ARC LEARNING CYCLE AND PROCESSES
+
+
+           The ARC Strategic Framework 2016 – 2020 outlines ARC’s vi-                    To achieve these objectives, ARC, over the years, has established a strong and well embedded
+         sion, mission, strategic objectives, areas of thematic focus and                learning process in its operations and a component of which naturally includes a results
+           principles of engagement for the stated period. Within the                    tracking and reporting framework. This has included embedding learning opportunities in its:
+         framework, the ARC Vision, Mission and Goals are identified as
+                                      follows:                                                  Country engagement (Country programme development and implementation, risk pool
+                                                                                                participation, payout implementation and monitoring and evaluation);
+
+                                                                                                Partnerships development and management; and
+
+                                              ARC’s mission is                                  Donor relations and resource mobilisation efforts.
+                     ARC strives to           to create pan-
+                        protect the           African natural                            The experiences garnered through the learning cycle have informed all aspects of the work of
+                     livelihoods of           disaster response                          the institution and given birth to some of the associated successes and innovation that have
+                  the poor against            systems that                               placed ARC as a leader in the disaster risk financing space.
+                  natural disasters           enable African
+               through innovative,            governments to
+                     cost-effective           meet the needs of                                                                      GLOBAL LEARNING
+                   and sustainable            people at risk to
+                          solutions.          natural disasters.
+                                                                                                                                                   Country Strategy
+                                                                                                                                               Scoping             MOU
+
+
+
+
+                                                                                                                                                     COUNTRY
+                                                                                                                                                   ENGAGEMENT
+                                           To support the attainment of these goals,                    Process Audit                                                                          Technical Working Group
+                                           the Strategic Framework identifies three                   Financial Audit                                                                             Capacity Building
+    By 2020, ARC Agency aims to            strategic objectives as follows:                        Special Studies                                                                                  ARV Customisation
+     indirectly insure 150 million                                                                   Evaluations                                                                                      Contingency Planning
+                                                                                                                                               ARC STRATEGIC FRAMEWORK
+    people in Africa with US $1.5                                                                                    EVALUATION                                                                         Risk Transfer
+                                                                                                                                                                                          COUNTRY
+    billion in coverage across 30                     Dynamic and Applied Research                                   & LEARNING                                                                           Institutional Support
+                                                                                                                                                                                          PROGRAM
+
+
+
+
+                                                                                                                                                                         PARTNERSHIPS
+      countries and to channel a                      and Development
+
+
+
+
+                                                                                                                                   RESOURCES
+                                                                                                                                                                                        DEVELOPMENT
+       further US $500 million in                                                                                                                    RESULTS
+    climate adaptation financing.
+
+                                                      Strengthening Disaster Risk
+                                                      Management on the Continent                                                                  MEMBER STATES
+
+
+
+                                                                                                                             PAYOUT &                           RISK POOL
+                                                      Increased     Scalability    and      Final Implementation Plan        RESPONSE                                                             Regulatory Approval
+                                                      Sustainability of ARC Operations                                                                        PARTICIPATION
+                                                                                                    Monthly Reporting                                                                           Coverage Options
+                                                      and Insurance Coverage                              Field Monitoring                                                                     Insurance Policy
+                                                                                                                                                                                              Premium Payment
+
+
+
+6                                                                                                                                                                                                                        7
+The ARC learning cycle consists of various components centred on providing platforms for
+Member States and partners to engage on issues of disaster risk financing through:
+          Structured programmes of country to country and region to region exchanges and
+          technical training (i.e. through very focused lessons learned workshops where East
+          and Southern African countries can exchange with their West and Central African
+          counterparts and likewise exchanges between risk pools i.e. ARC and the Caribbean
+          Catastrophe Risk Insurance Facility).
+
+          ARC annual Conference of Parties (CoP) where countries report to each other on their
+          activities and set the direction for the institution;
+          Independent technical evaluations and Member Sate feedback surveys;
+          Donor evaluations;
+          Post season technical reviews of Africa RiskView performance and country engagement
+          processes;
+
+          Mid-Implementation Review Mechanism when there have been payouts made by ARC
+          Ltd;
+
+          Process and Financial Audits where payouts have been made by ARC Ltd;
+          Hosting and facilitating knowledge building sessions with development and
+          humanitarian partners; amongst many other efforts.
+
+
+
+
+            Lessons Learned Workshops                                       Lessons Learned Workshops
+                   Process Evaluation                                         Conference of Parties
+     Member States Feedback Survey                                                  Evaluations
+                     Evaluations
+               Special Studies
+                   Training                Payout &                     Country
+                                           Responses                    Engagement
+
+
+
+
+                                                           LEARNING
+                                                            PROCESS
+
+
+Lessons Learned Workshops                                                                         Lessons Learned Workshops
+       Conference of Parties               Risk Pool                  Country                 Conference of Parties
+                                           Participation              Program
+Member States Feedback Survey                                                              Member States Feedback Survey
+                                                                      Development
+      Pool & Countries Exchanges                                                         ARV Post Season Reviews
+                       Evaluations                                                    Pool & Countries Exchanges
+                                Training                                            Evaluations
+                                                                              Training
+
+
+
+
+8                                                                                                                             9
+                                                                  INSTITUTIONAL,
+                                                                  GOVERNANCE,
+KEY LESSONS LEARNED                                               ADMINISTRATION AND
+  Over the years, many lessons have been learned through the
+                                                                  POLICY ENGAGEMENT
+   ARC learning cycle. Although not exhaustive, the following
+  section of this report focuses on some of the major lessons
+                             learned.
+
+
+
+
+                                                                Member State ownership is essential in                    Define the institutional governance,
+                                                                driving awareness, demand and political           structure and administration framework
+                                                                support for engagement around risk                to execute on this goal (Per the ARC
+                                                                management and insurance.                         Establishment Agreement and its reference
+                                                                                                                  to the Administration and institutional
+                                                                The political grounding of ARC within the         Framework of the ARC which shall consist of
+                                                                African Union (AU) as a Specialised Agency        three organs: the Conference of Parties, the
+                                                                has been invaluable in sensitising AU Member      Governing Board and the Secretariat);
+                                                                States on the need for better disaster risk
+                                                                management and financing frameworks and                 Reinforce    their   commitment     to
+                                                                the need to develop in-country capacities to      purpose;
+                                                                deliver on this mandate.
+
+                                                                It has also provided a legitimate central point
+                                                                for countries to independently:
+
+
+                                                                                                                                                            11
+        Build consensus on priorities for the    goals regarding the role of insurance in        Risk Transfer. The TWGs in countries               dialogue around risk is driven by a
+institution;                                     supporting resilience building. The science     always include a number of experts drawn           multiplicity of factors ranging from:
+                                                 and politics of implementation of the           from a variety of communities of practice.
+        Establish   a     platform   for         mechanism is complex. As an example, a          These include expertise ranging from                        Political sensitivities, vested
+accountability, through providing for            lack of insurance knowledge and culture         agro-meteorologists, economists to social          interests and institutional competition
+reporting and exchange opportunities             and sometimes trust, in many countries          protection specialists etc. All of these parties   and administrative bureaucracies which
+between Member States on the development         across the continent is a hindrance to the      are essential for effective risk management        can dampen coordination and cooperation
+of the ARC mechanism and its associated          development of the market, be it at micro,      and ensuring a coordinated dialogue on the         efforts; to
+priorities; and                                  meso or macro scale.                            specific risk being addressed in the context
+                                                                                                 of broader government and development                       Novelty   of   risk    management
+       Coordinate ARC’s work with other          It is therefore necessary for risk financing    concerns and agendas.                              approaches in the disaster management
+on-going and inter-related initiatives at the    initiatives which are emerging in developing                                                       community and a deficiency of requisite
+continental and regional level.                  country contexts such as those on the African   Coordination of these experts on a                 skills to support such discussions.
+                                                 continent, to be backed with significant        consistent basis can be challenging given
+                                                 capacity building support in order to ensure:   competing demands, and limited expertise
+                                                                                                 in most countries. Ensuring accessibility
+There is a need for greater education and               The appropriate expertise is being       of information given the varying levels of         Insurance is not a silver bullet and there
+awareness building around disaster risk          developed in Member States to support           expertise is also an important factor for          is a need for expectation management
+financing and associated concepts.               the short, medium and long term goals of        consideration in building consensus on risk.       regarding the ARC mechanism.
+                                                 countries;
+In a context of strained resources and where                                                                                                        Despite the successes of ARC, there is a
+discussions around allocation of resources              To ensure that appropriate and                                                              need for continued active discussion and
+can be a contentious issue, in some contexts     informed decisions are being made               There is a need for shared analysis and            awareness building around the limitations
+disaster risk financing can be viewed as a       regarding the development of appropriate        inclusive dialogue around risk.                    of the mechanism. This is directly linked
+distraction from what is perceived as more       country risk financing systems, tools and                                                          to building understanding around risk
+fundamental risk reduction efforts.              instruments.                                    Although ARC has supported progress                financing and the tools and options that
+                                                                                                 towards developing such shared analysis            governments should be seeking to harness.
+This points to the continued need for                                                            and dialogue around risk, this remains a
+sensitisation around the critical role of risk                                                   significant concern in terms of the work of        ARC’s country led approach and package
+financing in also managing risk and response     The implementation of ARC requires a            the institution.                                   of early warning and contingency planning
+efforts within the risk management cycle         multidisciplinary network of actors. This                                                          linked to insurance can be a powerful
+and in building preparedness.                    can make implementation operationally           This lack of coordination and inclusive
+                                                 and technically demanding.
+
+                                                 Given the nature of ARC’s work and its
+The implementation of a risk financing           capacity building efforts, which extend
+facility such as ARC is a long term              beyond the provision of an insurance tool,
+commitment and requires considerable             a multidisciplinary network of actors is
+investment    in    capacity      building,      required to support informed decision
+development of analytical tools, education       making by Governments and in ensuring
+and awareness raising, commitment of risk        that these efforts are mainstreamed into
+capital etc.                                     government processes.
+                                                 Each ARC in-country Technical Working
+The experiences of ARC have demonstrated         Group (TWG), which is the central point for
+that insurance in the African context at the     ARC’s capacity building efforts, focus on
+sovereign level cannot be a standalone           three core ARC work streams - Africa RiskView
+given the broader vision and development         Customisation, Operations Planning and
+
+
+12                                                                                                                                                                                          13
+vehicle for early, national action. However     at all levels.                                    policy and the challenges this can pose       disaster risk financing vis a vis support for
+ARC’s insurance products are not designed                                                         in terms of continuity of participation in    traditional humanitarian interventions or
+to cover the whole cost of any disaster         This is essential in order to build               the ARC risk pool and also continuity as      other initiatives being supported by the
+response, rather a percentage of the            understanding of the mechanism and                a consistent public policy instrument to      same Donors;
+expected costs and triggering enough to         its purpose and how it fits into a broader        support better management of risk.
+enable prompt first-responder action by         disaster risk management and financing                                                                  Working with countries and partners
+the government (which, if implemented           framework and also in maintaining the             To manage this reality, there is need to      to bridge discussions on broader issues such
+well, will ultimately reduce the overall        visibility of the insititution. Communication     further deepen the linkages between           as addressing the humanitarian response/
+response cost by stabilising a situation and    engagement should include:                        ARC and existing national systems and         development cusp which can prove to be
+mitigating – through timely first assistance                                                      programmes to ensure sustainability and       a challenging space for the cultivation of
+– the impact of an event on those affected).            At National Parliamentary Level: Given    continuity in view of political changes.      mechanisms such as ARC which seek to limit
+Therefore, governments will always need         the important role played by Parliaments          To support this effort ARC has initiated      the reliance on the traditional humanitarian
+additional funding sources or the support of    in driving political support in building          discussions around the development of         system;
+partners to complete the needed response        a culture of risk management, targeted            public policy frameworks to support broader
+interventions, above and beyond what an         communication tailored to this constituency       awareness raising and action in terms of            Reinforcing     the principles of
+ARC payout can do. The critical difference      is essential in driving leadership around the     embedding risk management into public         accountability in the operations of the
+is that with ARC the remaining costs and        linkages between proactive risk financing         policy processes and linkages with other      mechanism; and
+needs to be addressed are clearer and are       and disaster management and broader               active programmes in country.
+known quickly.                                  national development goals;                                                                            Supporting   awareness        raising,
+                                                                                                  This has included deepening of partnerships   education and advocacy.
+It is therefore important that communication             At Heads of State Level: Heads of        with Regional Economic Communities (RECs)
+around the role of insurance is                 States have an important role to play in          and other development finance organisations
+contextualised in a broader framework in        setting policy direction and tone. Targeted       such as the African Development Bank
+which insurance is simply a tool amongst        communication at this level serve as an           (AfDB) who often play an important role in    There is an increasing appetite in the
+many others that governments should seek        important reminder in cultivating such a          driving public policy developments and also   public and private sector for contextually
+to utilise. This understanding needs to be      shift in policy.                                  investment priorities in Member countries.    appropriate products and tools for
+cultivated not only within Member States                                                                                                        managing risk.
+but also amongst partners in the disaster               Among Financial, Technical and
+risk management and humanitarian space.         Academic Partners and Civil Society: These                                                      Over the years, ARC’s engagements with
+Dialogues that promote singular approaches      partners can range from international             Donors play a critical role in driving the    its Member States have demonstrated
+stand the risk of undermining the very risk     organisations to civil society to technical       development of risk financing systems and     that there is an increasing recognition in
+management efforts and strategies needed        and academic institutions that are all            tools.                                        countries that the traditional status quo of
+to manage very complex risks faced by           actively working on various aspects of                                                          depending on humanitarian intervention to
+African sovereigns.                             building effective risk management systems        Donors play an important role in the          fund disaster response is not adequate or
+                                                in Member countries. Sensitisation around         establishment of risk financing mechanisms    sustainable.
+                                                the work of ARC is essential in avoiding          such as ARC. This role includes:
+                                                duplication and also in helping country                                                         ARC Member       States   are   increasingly
+Implementation of insurance mechanisms          coordination efforts and identification of               Catalytic investment in development    requesting:
+such as ARC require a robust and on-going       synergies where relevant.                         of public goods which can help spur
+communication strategy.                                                                           innovative solutions;                                Capacity building that is geared
+                                                                                                                                                towards not simply being end-users/
+Given the institutional structure of ARC                                                                  Encouraging   and     directing  a    consumers of products and tools but also
+but yet its public private dimension and        Integrating ARC into national frameworks          collective approach and alignment on          producers and developers of these tools
+the multiplicity of actors involved in its      and strategies for sustainability is essential.   issues of risk management. This can,          and innovation solutions;
+execution and also it novelty in the disaster                                                     however, be a challenge as sometimes there
+risk management space, there is a need for      The ARC experience to date has highlighted        might be differences even within specific           Need   for informed   analytics
+proactive communication with stakeholders       the importance of regime changes in driving       Donor institutions regarding the role of      for ACTION and DECISION MAKING and
+
+
+14                                                                                                                                                                                         15
+support around building understanding of         markets. This allowed ARC to fully control          reality with a level of independence,
+associated trade-offs;                           its programme on behalf of its membership           maintenance cost management           and
+                                                 and create an innovative much-needed                the unwavering requirements of the ARV
+       More comprehensive information            insurance product by leveraging in-house            platform for transparency and accessibility
+on the quantitative financial impacts of         data and country working relationships.             and to perform accurately and robustly
+disasters;                                       This independence kept costs at a minimum           for risk assessment, early warning (where
+                                                 and, through ARC Ltd, allowed ARC members           appropriate) and parametric insurance
+       Development of systems to make            to work as a group and take advantage of            triggering. By outsourcing the complex
+evidence based informed decisions and            market conditions in a cost effective and           pieces of risk modelling or model building
+opportunities for leveraging private financial   flexible manner.                                    that are not cost efficient to develop
+markets using quantitative outputs; and                                                              or produce in-house, ARC continues to
+                                                 ARC continues to work in this way, believing        retain control of the area of product and
+       Support in developing system for          the best products and insights are                  programme design it knows best – country
+monitoring and evaluating disaster risk          developed in-house by working closely with          customization and feedback based on in-
+financing strategies.                            its membership, rather than fully developed         depth country technical engagement – to
+                                                 by third parties. As a result of this in-house      develop products fit-for-purpose for its
+                                                 philosophy, the Africa RiskView modelling           membership.
+                                                 platform is revolutionary in the way it has
+To develop fit-for-purpose insurance             brought transparency and accessibility to
+products and programmes for clients,             risk modelling, as well as its ability to perform
+technical and market expertise needs to be       multiple functions via a single modelling
+brought in-house.                                methodology, including risk profiling,
+                                                 early warning and indexing/triggering for
+ARC, through both Agency and Ltd, has set a      parametric insurance products. It is unique,
+new standard for how an emerging country         and it has laid a marker for what catastrophe
+insurance programme is conceived, designed       risk analytics platforms for public-sector
+and then interacts with the market and           risk management can and should look like.
+private sector entities. The ARC programme       The drought module defines the level of
+and its inaugural insurance product were fully   accessibility as well as the multi-function
+developed in-house at the United Nations         nature of the Africa RiskView platform.
+World Food Programme (WFP) to ensure             Most noteworthy is the extent to which
+both were fit-for-purpose and as unique as       country technical engagement is possible in
+the needs of ARC member states themselves        designing and testing a specific and unique
+– needs which traditionally had been             model which both works appropriately for a
+responded to by WFP through humanitarian         given country, and has the inherent buy-in
+assistance.     By bringing the required         of in-country technicians and officials.
+product design and market experience to
+the design team at WFP, and fully utilizing      While Africa RiskView’s drought module was
+the unique insights, operational experience      designed and implemented from the ground
+and in-house information WFP has on the          up by ARC, and is based purely on public-
+countries within which it operates, ARC was      domain science, modelling techniques
+designed to respond to the disaster risk         developed and tested in the UN system,
+management needs of its members with a           and data freely available in the public
+bespoke offering designed specifically for       domain for other perils full replication of
+them, while ensuring from the outset that        the precedent set by the drought module
+whatever was designed could be placed            has proven to be impossible. Instead
+at scale in the international reinsurance        ARC has found a way to balance practical
+
+
+16                                                                                                                                                 17
+                                                                                        There is a need for constant updating of           Africa RiskView platform has performed well
+
+
+  OPERATIONS
+                                                                                        the Africa RiskView model input parame-            in capturing the performance of agricultural
+                                                                                        ters and associated customisation and a            seasons which countries have secured in-
+                                                                                        continuous improvement of the software             surance coverage for with ARC Ltd and has
+                                                                                        platform.                                          been tried, tested and used to underwrite 4
+                                                                                                                                           drought risk pools.
+                                                                                        As with all models, there is a need for con-
+                                                                                        stant review and update of input parameter         Through an extensive learning process, this
+                                                                                        and technical improvement of the method-           has resulted in significant improvements in
+                                                                                        ology and the software as better and more          the tool and also strengthening of the coun-
+                                                                                        information is gathered.                           try model customisation ability. Some of the
+WORK STREAM 1: AFRICA RISKVIEW CUSTOMISATION                                                                                               many measures undertaken by ARC over the
+                                                                                        Over the years the drought module of the           years to improve the performance of Africa
+
+
+
+Quality of input data into the Africa
+RiskView model is important
+
+Africa RiskView is the technical engine of
+                                              CASE STUDY: MALAWI’S                      missions and meetings with the Malawi          was an assessment that aligned with the
+                                                                                        technical working group and other part-        drought’s actual food security impact on
+the ARC risk pool and underpins ARC Ltd’s     2015/16 INSURANCE PAYOUT                  ners in-country. ARC also commissioned         the ground. Once Malawi’s insurance cov-
+insurance policies and is the core engine                                               the Centre for Agricultural Research and       erage information was adjusted to be con-
+for the risk management products of ARC       Malawi purchased an insurance policy      Development (CARD) at the Lilongwe Uni-        sistent with the corrected customisation,
+Agency including risk assessment and early    with ARC for its 2015/16 crop season,     versity of Agriculture and Natural Resourc-    a payout of USD 8.1 million was triggered
+warning. ARC’s entire country engagement      during which time the country faced       es in Malawi to carry out an independent       to the Government of Malawi, based on
+process and the structuring of in-country     a severe drought. Although funding        household survey and conduct farmer fo-        the magnitude and severity of the drought
+technical working groups is centered on       through ARC is designed to be deliv-      cus groups to determine potential sources      event and the amount of insurance cov-
+ensuring that countries have a full grasp     ered swiftly in such cases, a payout      of the discrepancy.                            erage purchased by the government, as is
+of the Africa RiskView model and are able     was not immediately triggered. ARC’s                                                     the case under all of ARC’s parametric in-
+to customise it to fit a consensus of the     payouts are based on the output of Af-    It was determined that farmers had been        surance policies.
+historical drought impacts on a country.      rica RiskView, the open risk modelling    growing a different variety of maize in sig-
+                                              platform developed by ARC and cus-        nificant and increasing amounts in the         ARC’s Africa RiskView model performed as
+The experiences of ARC over the years         tomised specifically for each country     recent past than initially selected as the     it was designed to and, when informed by
+has demonstrated the importance of the        and crop season in close cooperation      reference crop in Malawi’s customisation       accurate data, was able to correctly cap-
+customisation process and the associated      with an in-country government team.       of Africa RiskView. It also was determined     ture the situation on the ground. ARC has
+assumptions and inputs into the model         In the case of Malawi, the custom-        that the out-of-date information on farm-      since worked with the Government of Ma-
+which inform the risk profile for the         ised Africa RiskView model indicated      ing practices prevented the model from         lawi and all its other Member States to en-
+country. The experiences of ARC through the   far lower numbers of drought-affect-      accurately replicating conditions on the       sure that the best possible crop and other
+performance of the model in capturing the     ed people compared with the actual        ground at the end of the season. Using         critical data is available in order to prop-
+poor 2015/16 agricultural season in Malawi    impact of the drought on the ground.      incorrect critical information in the model    erly reflect the reality on the ground in or-
+aptly demonstrated this critical point.       Immediately recognising there was an      resulted in inaccurate output from Africa      der to assess risk in the most precise way.
+                                              issue, ARC initiated a technical review   RiskView.
+                                              process to identify the causes.
+                                                                                        Based on these findings, the Africa RiskView
+                                              As part of its thorough review, the ARC   customisation was revised to reflect the
+                                              team conducted a number of field          most recent farming practices. The result
+
+
+
+
+18                                                                                                                                                                                     19
+RiskView and enhance quality assurance                  Development and implementation          ca RiskView’s drought model, the remaining
+processes around the customisation of the       of an approach for ensuring the quality of      part should be managed, and explained.
+model included the following:                   the country-level customisations. This ap-
+                                                proach includes:                                The analysis identified specific areas of
+        Completion of a full due diligence                Enhancement of the Terms of Ref-      the model where uncertainty can be better
+evaluation of the Africa RiskView software to   erence (ToR) of the country Technical Work-     understood, controlled and reduced and
+ensure its accuracy and that the all model      ing Groups to include additional expertise,     country engagement around these issues.
+outputs can be replicated in preparation for    civil society amongst others, in order to       ARC is currently extending the robustness
+taking ARC Ltd’s drought insurance portfolio    bring greater rigour to the evaluation of the   and sensitivity analysis to all customised
+to the reinsurance market.                      customisation work, before finalisation at      projects and their components (agricultural
+                                                the country level;                              and rangelands) and will use such approach
+       Implementation of an annual re-                                                          systematically with the Technical Working
+view of the Africa RiskView customisation                 The introduction of a quality as-     Groups during the customisation process.
+for each country participating in a launched    surance checklist to guide country Africa
+drought risk pool. This is undertaken in        RiskView customisations;                        Future follow-up studies using also different
+close collaboration with the expert techni-                                                     methodologies of testing the robustness
+cal teams within the various governments                  Joint review process with ARC Ltd     and sensitivity of Africa RiskView will be un-
+and with external partners, and the lessons     of country customisations; and                  dertaken in the coming year to build on this
+learned are incorporated into ARC’s model                                                       body of work and improve the model.
+and processes.                                            Increase in coding staff and server
+                                                resources to facilitate more rapid progress
+       Adjustments were also introduced to      on software coding and development needs,
+provide more accurate estimates of how the      including fully incorporating the tropical      GOING FORWARD
+drought conditions translate into impact on     cyclone and river flood models into Africa
+the ground. Some of these included:             RiskView and further development of exist-
+                                                                                                USE OF MULTIPLE                IMPROVING THE                   MODEL THE IMPACT               IMPROVING FURTHER
+                                                ing functionality and features of the current
+                                                                                                REFERENCE CROPS                ABILITY OF THE                  OF CONSECUTIVE                 UNDERSTANDING
+         Introduction of the possibility of     drought model to support in-country custo-                                                                                                    AROUND WATER HOLD-
+                                                                                                FOR DIFFERENT AREAS            MODEL TO CAPTURE                DROUGHTS
+using a set of reference crops in order to      misation.                                                                                                                                     ING CAPACITY (WHC)
+                                                                                                IN A COUNTRY                   DRY SPELLS
+improve the model’s ability to take into ac-
+count more specific sub-national contexts;                Establishment of the Customisa-       The possibility of using       Although this is already        While up to date               The soil reserve is taken
+                                                tion Review Committee (CRC) to make sure        various reference crops        possible in Africa RiskView     vulnerability data can         into account in the WRSI
+           Introduction of multiple sowing      all customisation follow a consistent ap-       for different areas of the     there is a need for further     signal the increased           component of the Africa
+criteria to better take into account dry-       proach and the same quality standards en-       country, to incorporate the    research and review of this     vulnerability and therefore    RiskView drought model,
+spells and replanting;                          suring that the model reflects up to date       different drought resistance   functionality with the model.   the higher number of           by using the WHC. In most
+                                                agricultural practises and can reproduce        levels in countries and        Additionally, examining the     people potentially affected    customisations, generic
+                                                                                                expanding to perennial         WRSI model with respect         by drought, so far the         WHC values derived from
+           The possibility for the Techni-      drought events of the past correctly.
+                                                                                                crops such a cocoa.            to detecting dry spells has     compounding effect of          FAO are used. A better
+cal Working Groups to also test different
+                                                                                                                               been prioritised and is         multiple years drought is      understanding of WHC will
+sub-national boundaries and test Africa                 Completion of a first phase ro-
+                                                                                                                               part of ARC’s R&D plan for      not captured by the drought    be a research priority for
+RiskView estimates at different levels of ag-   bustness and sensitivity analysis of Africa                                    Africa RiskView’s drought       index. Further researches      insured countries.
+gregation, different graphic display options;   RiskView in collaboration with the Disaster                                    model improvement.              are needed to investigate
+                                                Risk Financing & Insurance Program team                                                                        how the drought index
+           Significant improvements to the      from the Finance & Markets Global Practice                                                                     and its benchmark can
+batch processing capabilities to speed up       of the World Bank. Some preliminary results                                                                    incorporate previous year(s)
+the simulations required for the customisa-     showed that, while some variability in the                                                                     drought.
+tion and show the sensitivity of the outputs    model estimates is expected and depends
+to inputs;                                      on the year-to-year variations of rainfall
+                                                distribution and the implicit nature of Afri-
+
+
+20                                                                                                                                                                                                                         21
+                                                                                                                                  There is a need for continued and active         TROPICAL CYCLONE MODEL
+DEVELOPMENT OF                  IDENTIFYING                      IMPROVING THE                    POSSIBILITY TO SELECT           Research & Development on new products
+                                                                                                  DIFFERENT DROUGHT
+HIGHER RESOLUTION               ALTERNATIVE                      VULNERABILITY                                                    and tools to address the expressed needs         Tropical cyclones are a major hazard in the
+                                                                                                  INDEXES OTHER THAN
+PRODUCTS                        SOURCES OF                       PROFILING
+                                                                                                  WRSI
+                                                                                                                                  of Member States.                                Southwest Indian Ocean (SWIO) region. The
+                                VULNERABILITY DATA                                                                                                                                 (small) island developing states of Mada-
+                                                                                                                                  As understanding of ARC develops, there          gascar, Mauritius and the Comoros are the
+The focus of this effort will   One of the main ARC R&D          For the moment Africa            For instance NDVI or VCI
+                                                                                                                                  has been a corresponding increase in inter-      most exposed, with the coastal areas of Mo-
+be on rainfall as this would    initiatives in the coming        RiskView estimates the           or new remote sensing
+                                                                                                                                  est expressed by countries for new products      zambique and southern Tanzania (including
+support improvements            year in this regard will be      direct impact of drought         products such as soil
+in agro-meteorological          to investigate the potential     including in the calculation     moisture or actual
+                                                                                                                                  and tools. As examples, Member States have       Zanzibar) also at some risk and Seychelles
+information in-country          use of anonymised mobile         of people affected by            evapotranspiration for          directly requested ARC to begin working on       lying at the edge of the active cyclone zone.
+and allow Africa RiskView       phone records to proxy           drought those that are           those countries where it is     developing new tools and products to ad-
+to ingest new products          the impact of drought            directly involved in income      more significant or already     dress other hazards which they currently         The first phase of modelling work for ARC’s
+as they are developed.          on households (with UN           generating activities that       widely used in their internal   face and see as a priority. These have in-       Tropical Cyclone model was completed in
+ARC is part of a research       Global Pulse, Orange and         are sensitive to drought.        early warning systems.          cluded:                                          the first half of 2015. The second and main
+consortium that will be         CSE in Senegal). This will be    Those suffering the indirect                                                                                      phase of modelling commenced in late-Ju-
+investigating these issues      an experimental study to         effect, i.e. those people that
+                                                                                                                                  RIVER FLOOD MODEL                                ly 2015 and was complete in early-2016. Key
+and will also continue to       investigates whether mobile      would be affected by, for
+                                                                                                                                                                                   outputs of this work were:
+strengthen its engagement       phone data can be used for       instance, the price increase
+                                                                                                                                  The Atmospheric and Environmental Re-
+with the African Centre of      this objective, and if near-     due to drought and the
+Meteorological Applications     real time data is available in   consequent production
+                                                                                                                                  search Inc. (AER) has developed a pan-Afri-             Event footprint maps (wind and
+for Development (ACMAD)         a reliable manner for such a     shortage, or those that                                          can Flood Extent Depiction (AFED) measure        storm surge), historical and simulated;
+for incorporation of            methodology to be deployed.      do not have access to a                                          for ARC with historical daily data starting in
+seasonal forecasts into the                                      developed market system                                          1992 using a consistent methodology in re-              Probabilistic hazard maps (based on
+Africa RiskView modelling                                        that would ensure food                                           al-time. The model will be used by ARC to:       simulated track set);
+platform.                                                        to be available in drought
+                                                                 affected areas, are not                                               Develop a river flood index for ARC                Exposure database;
+                                                                 included in the calculation.
+                                                                                                                                  Member States; and
+                                                                                                                                                                                         Historical event modelled losses and
+                                                                                                                                         Underpin index-based river flood in-      comparison with historical data; and
+                                                                                                                                  surance contracts issued by ARC Ltd.
+                                                                                                                                                                                            Probabilistic modelled loss event set
+REAL-TIME POTENTIAL             REPORTING FUNCTIONALITY                                                                           The development process for this model           for all SWIO AU Member States
+EVAPOTRANSPIRATION                                                                                                                has been challenging and technically com-
+                                                                                                                                  plex but ARC has been able to develop a his-     The methodology replicates that used for
+                                ARC produces monthly and seasonal publications,                                                   torical AFED dataset, together with automat-     the most recent hurricane model updates
+Evapotranspiration data are     including the monthly Africa RiskView Bulletin,                                                   ed near real-time AFED processing streams,       for the Caribbean and Central America by
+currently a static parameter    that provides updates on the progression of
+                                                                                                                                  producing Africa-wide daily updates of           the Caribbean Catastrophe Risk Insurance
+in Africa RiskView. Having      agricultural and pastoral seasons in countries that
+                                                                                                                                  AFED. This is a significant achievement for      Facility (CCRIF) for hurricane and earthquake
+it available in real-time       participate in the ARC programme, as well as mid-
+                                                                                                                                  the continent, with AFED generally showing       parametric insurance in that region.
+would be an important           season and end-of-season reports which compare
+improvement as, among           the modelled estimates against external sources
+                                                                                                                                  a good performance when compared with
+other benefits, would allow     and information from the ground, to guide the                                                     documented large river flood events, though      Further research and development work
+the model to also take into     ground-truthing process during and after the end                                                  an in-depth validation of flood events visi-     is being undertaken to possibly incorpo-
+account the influence of        of each insured season. An improvement in the                                                     ble in AFED is required for each country to      rate rainfall impacts associated with these
+temperatures, wind speed        coming year will be the inclusion of more automatic                                               establish AFED’s spatial and temporal accu-      events into the model. Again this represents
+and humidity variations on      reporting documents within Africa RiskView.                                                       racy and to determine the minimum detect-        progress being made by ARC in address-
+the water requirements of                                                                                                         able flood size for each river basin.            ing the needs and concerns of its Member
+the crops.
+                                                                                                                                                                                   States and development of tools and prod-
+                                                                                                                                                                                   ucts to meet this demand.
+
+
+22                                                                                                                                                                                                                             23
+OUTBREAK AND EPIDEMICS                           (ECI) and provide additional climate adap-
+                                                 tation funds for countries already managing
+In response to demand from ARC’s Member          their current weather risks through ARC Ltd
+States, following the Ebola crisis in 2015,      in the event that extreme heat, droughts,
+ARC’s Outbreak and Epidemic (O&E) para-          floods or cyclones increase in occurrence
+metric insurance product is being designed       and intensity across the continent. Techni-
+to provide coverage for disease outbreaks        cal work has already commenced on this
+with a focus on enabling and incentivising       initiative.
+early country-led response.
+
+The ARC O&E programme was launched in
+September 2016. Since then the necessary         There is a need to ensure greater level of
+technical work has commenced and part of         understanding and ownership of Africa
+which includes the development of a meth-        RiskView by the in-country Technical Work-
+odology for indexing and modelling national      ing Groups.
+outbreak and epidemic risk and which will
+eventually be used to underpin parametric        There is a need to ensure a greater level
+insurance contracts to ARC Member States.        of understanding and ownership of Africa
+                                                 RiskView by the in-country Technical Work-
+ARC has also established strong relation-        ing Groups. High turn-over of government
+ships with technical partners such as the        officials, competition for limited experts
+African Union’s Social Affairs team and the      on various projects and programmes, lim-
+AU Centre for Disease Control and Preven-        ited expertise, challenges with identifying
+tion (AU-CDC) and is also working with the       the right experts and, in some instances,
+World Health Organisation (WHO) Regional         low morale among some experts can create
+Office for Africa, specifically the Health Se-   challenges in ensuring consistency in en-
+curity and Emergency Team, and World Bank        gagement around Africa RiskView.
+Pandemic Emergency Facility (PEF) team to
+forge technical and strategic collaborations     Given this reality ARC has been actively ex-
+to ensure complementarity of work.               ploring alternative training methods to sup-     Strengthening of partnerships with African      nical and academic institutions to support
+                                                 port such engagement. This has included          technical and academic institutions is a        this effort as well as the institutionalisation
+EXTREME CLIMATE FACILITY                         steps towards developing e-learning train-       priority.                                       of an ARC internship programme to build
+                                                 ing options, country exchanges, courses                                                          exposure to risk management and financing
+The ARC Agency was specifically requested        within academic institutions which officials     Given the challenges with capacities in many    concepts.
+by African Union Conference of Ministers of      can be certified for thereby directly contrib-   Member States there is a need to develop
+Finance in March 2014 to develop a proposal      uting to certified skill enhancement.            partnerships with technical and academ-
+for a mechanism by which African states can                                                       ic institutions on the continent to support
+gain access to financing to respond to the       Such options are being explored not only in      such technical expertise. This approach will
+impacts of increased climate volatility.         terms of boosting current government ex-         be crucial not only in addressing an imme-
+                                                 pert capacities but cultivating a stream of      diate need in many countries but also again
+Research and Development activities were         such expertise for the future.                   act as a source of true capacity building for
+formally launched on an Extreme Climate                                                           Members going forward.
+Facility (XCF) by ARC in September 2014. XCF
+is envisioned as a data-driven, multi-year fi-                                                    To this end ARC has started the process of
+nancial vehicle that will track the frequency                                                     actively engaging and developing Memo-
+and magnitude of extreme climate shocks                                                           randums of Understanding and associated
+in Africa through an Extreme Climate Index                                                        work plans with some of the regional tech-
+
+
+24                                                                                                                                                                                             25
+                                                                                               although financing was triggered based on         response and the critical role of early re-
+WORK STREAM 2: CONTINGENCY PLANNING                                                            predefined parameters being met, it did not       sponse in reducing impact of disasters have
+                                                                                               occur in a context where drought had been         become increasingly sensitised to their role
+                                                                                               declared. As a result, in some instances this     in facilitating more timely response and in
+There are political implications associated     governments are based on pre-defined pa-       limited the ability to use fast-track procure-    identifying solutions.
+with the declaration of a disaster and this     rameters, which although might match the       ment processes to initiate response actions.
+can have implications for fast-tracking re-     occurrence of a significant event, may not
+sponse implementation.                          coincide with thresholds or political narra-   Despite this challenge, the ARC payouts of
+                                                tives around declaration of “drought”/disas-   2014 demonstrated that there is generally         Transfer of funds off budget cycle is proce-
+For many African countries there are sen-       ter events.                                    a willingness in governments to find pro-         durally extremely difficult.
+sitive political considerations around the      For example, in 2014 payouts were triggered    cedural ways around this complex issue.
+declaration of a disaster and specifically      after the bad 2014 agricultural season in      In one ARC payout case, the Secretariat           The ARC Contingency planning and payout
+drought events given recent history with the    Senegal, Niger and Mauritania. These pay-      officially wrote a letter expressing the im-      experience in 2014/15 demonstrated that
+term “famine” on the continent and an as-       outs were triggered on “drought insurance”     portance of meeting the ARC deadlines to          financial budgeting and accounting rules
+sociation with the failure of a government      policies based on thresholds set by the        the Government and this was sufficient for        can sometimes impede funding flows from
+to act.                                         countries themselves but this did not al-      technicians to make an argument for expe-         Central Treasury to implementing agencies
+                                                ways match the political narrative in these    dited processes.                                  or partners.
+This presents a real challenge to ARC’s com-    countries regarding the need to declare a
+munication and operations around drought        disaster. Given the nature of the ARC mecha-                                                     To facilitate earlier release of funds and
+events in country. The policies structured by   nism as an early warning and financing tool,                                                     faster implementation, officials general-
+                                                                                               Different actors perceive the urgency of a        ly preferred direct transfer of funds to the
+                                                                                               disaster differently and this can impact          implementing agency. The ARC payout expe-
+                                                                                               speed of response.                                riences to date demonstrate the effective-
+                                                                                                                                                 ness of such an approach where the fastest
+                                                                                               In the absence of outward signs of a              implementation occurred where funds were
+                                                                                               drought such as livestock deaths, starva-         directly transferred to the implementing
+                                                                                               tion or acute malnutrition, it can be difficult   agency.
+                                                                                               to define an emergency and communicate
+                                                                                               urgency around it. In the first few months        Although special accounts in the Central
+                                                                                               after harvest, there is often food available      Bank has been suggested as an alterna-
+                                                                                               in a country and there are often no major         tive, there has been a general consensus
+                                                                                               price increases detected or disruptions in        amongst implementing agencies and line
+                                                                                               cross-border trade of commodities.                ministries that such an approach has his-
+                                                                                                                                                 torically not proven to be efficient.
+                                                                                               Through the ARC payout experience, it be-
+                                                                                               came clear that in some instances officials
+                                                                                               who are motivated to deliver relief before a
+                                                                                               crisis is allowed to develop, were met with       Coordination with partners can have both
+                                                                                               a lack of understanding, particularly among       positive and negative consequences.
+                                                                                               finance officials, as to why effecting funds
+                                                                                               transfers to the implementing agencies was        On the one hand, it is possible that govern-
+                                                                                               so crucial and time sensitive.                    ments could lose the value of early inter-
+                                                                                                                                                 vention if constrained by partners’ financ-
+                                                                                               However, the ARC mechanism has emerged            ing, targeting and delivery timelines. On
+                                                                                               as a means through which this gap is be-          the other hand, sometimes government re-
+                                                                                               ing filled as officials who traditionally might   sources alone are not enough and could re-
+                                                                                               not be engaged around issues of disaster          sult in smaller rations, operations of shorter
+
+
+26                                                                                                                                                                                           27
+duration, or fewer households assisted if        Despite this challenge, ARC is moving to-         for activities identified in their FIPs. The FIP   payouts. Despite this, and to date, all ARC
+not fully coordinated with other humanitar-      wards development of easier and stan-             is one of the most important reference doc-        payout funded response activities have
+ian actors.                                      dardised reporting templates to facilitate        uments for the audit.                              still been implemented earlier or in line
+                                                 more effective communication and sharing                                                             with traditional humanitarian response
+Striking a balance is one requires constant      of information on payout implementation.          Throughout the audit process it became             timelines.
+communication between countries and              Additionally, the inclusion of the need for       clear that the quality of the FIP and robust-
+partners.                                        interim narrative and financial report on         ness of the document have implications on          A review of compliance against the FIPs Stan-
+                                                 progress made during payout implementa-           the implementation and its monitoring.             dard Operating Procedures revealed that
+                                                 tion should help to address some of these                                                            most interventions experienced variations
+                                                 challenges. The interim report, although          Despite challenges in reporting, where there       concerning timelines. Significant delays in
+ARC payouts empower governments to take          an additional requirement, will not obviate       have been payouts, Government interven-            the implementation of the programme, in
+a lead role in coordinating response efforts     from the submission of a final response im-       tions all largely matched intervention as          particular the food distribution, were ob-
+with humanitarian actors.                        plementation completion report and finan-         outlined in their FIPs (geographic coverage,       served. This was caused by the retention
+                                                 cial statement which countries are already        targeting process, nature of intervention and      of ARC funds within the National Treasury
+In countries where ARC payouts were trig-        required to provide.                              implementation modalities). This successful        (both in Senegal and Niger following the
+gered there was generally an observation of                                                        outcome required constant communication            2014/2015 payout) and the inability to trans-
+governments taking a leading role in coordi-                                                       between ARC and Member States.                     fer these funds to government departments
+nating response efforts with partners.                                                                                                                responsible for implementation in a timely
+                                                 There is a need for flexibility and efficien-     Areas for improvement which were identi-           manner. Even though the ARC transfer ar-
+Although the direct benefits of such obser-      cy in advising on and approving changes to        fied through this process included:                rived early, the blockage of funds within the
+vations are not directly tangible, they rep-     the FIPs.                                                                                            National Treasury caused delays in some
+resent progress in the context of the AU’s                                                                Need for constant updating of a FIP         activities implementation.
+objective in the establishment of ARC for        In any operation, there will always be adjust-    on receipt of payout to reflect as close as
+African governments to take greater owner-       ments that may be required based on the           possibly the situation on the ground, time         Based on this experience, the process au-
+ship in managing response to disasters.          realities on the ground. Through this pro-        permitting;                                        dit stated that the transfer of funds to the
+                                                 cess it is critical that there is constant con-                                                      National Treasury is strongly discouraged
+                                                 tact and dialogue with country counterparts               Need for timely formal communica-          for future ARC payouts. Alternative options
+                                                 in order to pre-empt possible challenges to       tion regarding possible deviations from the        were presented for the management of ARC
+Accurate and timely reporting on payouts         successful FIP implementation, advise and         implementation plan;                               payouts. These included:
+can be difficult to obtain.                      agree on solutions, and obtain the requisite
+                                                 approvals from ARC leadership in a timely                 Need for countries to provide better              Transfer of payout directly to indi-
+Much of the initial information exchanged        manner – understanding the guidance and           description of the early warning information       vidual accounts of the three main imple-
+between ministries regarding procurement         intent of the Governing Board in approving        that triggered the payout and any further          menting Government structures: CSA, SE/
+and funds transfer is not available public-      the FIPs – allowing operations on the ground      assessments that informed the choice of in-        CNSA, and DEPA (in Senegal’s case).
+ly. Thus, the flow of funds, once in coun-       to move forward smoothly and quickly.             terventions outlined in the FIP;
+try, proved difficult to track. Often, as ARC                                                                                                                 Use of a special account at a private
+government coordinators are based in the                                                                   Inclusion of timelines for the com-        financial institution under the supervision
+capitals and operations are in the field, they                                                     pletion of audits in the SOPs given key mea-       of the Ministry of Economy and Finance (in
+must rely on simple reports from sentinels/      Despite challenges in reporting, Govern-          sure of compliance; and                            Senegal’s case).
+field stations of figures with no accompany-     ment interventions following ARC payouts
+ing analysis, performance/impact indicators      have all largely matched interventions as                 Ensuring greater consistency in the               Transfer the funds in a specific ac-
+or reasons for discrepancies in planned ver-     outlined in their FIPs.                           FIPs across the board.                             count managed directly by CCA (in Niger’s
+sus actual service delivery. Much informa-                                                                                                            case).
+tion is derived from informal relationships      The ARC process audits assess a country ad-
+and contacts between individuals in the          herence to pre-defined SOPs for the imple-                                                           Despite this challenge, most of the ARC
+Secretariat and countries.                       mentation of response activities in line with     There was a variation in implementation            2014/2015 payout funded response activ-
+                                                 ARC’s eligibility and implementation criteria     timelines for interventions following ARC          ities were still implemented earlier or in
+
+
+28                                                                                                                                                                                               29
+     IN THE FIELD
+
+
+
+
+30                  31
+line with traditional humanitarian response       Hunger Safety Net Programme (HSNP).              being considered. These include:                 drought in the Sahel, that ARC also need-
+timelines.                                                                                                                                          ed rules that would guide ARC Agency’s re-
+                                                                                                           Developing a structured reporting        sponse to FIP deviations during implemen-
+Going forward and in line with the pro-                                                            template once the FIP has been prepared,         tation.
+cess audit recommendations, any transfer          Opportunities exist for further improve-         tailored to the intervention(s) in question to
+of funds to non-Treasury accounts will still      ment to the FIP Standard Operating Proce-        ensure more rigorous and detailed report-                It is important to provide feedback
+need to undergo all necessary due diligence       dures (SOPs).                                    ing;                                             and support to countries that are deviat-
+and authorisation processes accorded with-                                                                                                          ing during implementation so that they can
+in the FIP development process before for         Ultimately the process audits are assess-                Requesting Government to submit          remedy the situation, rather than waiting
+ARC Ltd can transfer funds to any account.        ing the countries adherence to pre-defined       a more detailed interim narrative progress       until the implementation has finished and
+                                                  SOPs for the implementation which are in         and financial report as well as the final com-   simply reprimanding countries.
+                                                  line with ARC’s basic eligibility criteria for   pletion report and financial statement on
+Consideration needs to be given to diversi-       activities. This requires that specific atten-   completion of programme implementation.                  A system was needed to ensure that
+fication of food commodities for distribu-        tion be paid to these SOPs:                      This may help reduce the reporting burden        ARC Agency’s actions were consistent for all
+tion.                                                                                              on ARC Member States and enable higher           countries and situations, and so that ARC
+                                                         SOPs should be updated and com-           quality reporting;                               Agency staff could have a clear understand-
+For future implementations, ARC will en-          pleted to reflect new timelines after the in-                                                     ing of the types of situations that should be
+courage the inclusion of additional com-          surance payout has been effected.                       Clearly defining communication,           escalated to the Board.
+modities, such as beans, sugar or fish, in                                                         coordination and reporting arrangements
+addition to rice and oil, in the free food dis-          Only SOPs that are relevant to the        amongst the key actors involved;                         The Mid-implementation Review
+tribution to allow dietary diversity.             FIP and country context should be selected                                                        Mechanism (MRM) was adopted by the
+                                                  from the list of generic ARC SOPs. Addition-             Need for training on monitoring and      Board to provide this framework. Using the
+Food coupons could be explored as an op-          al SOPs related to the country context may       evaluation for key government officials and      MRM in the context of future payout imple-
+tion to facilitate households’ acquisition of     need to be included.                             in particular the ARC Government Coordina-       mentations will help ARC Agency to further
+different foods when needed and to miti-                                                           tors; and                                        refine it to be better responsive to country
+gate difficulties related to transporting large          Appointing someone to follow up on                                                         needs.
+quantities of rice at a time.                     SOP deadlines would increase compliance.                  Creation of standard reporting tem-
+                                                  The ARC in country focal point could be in       plates for the supervision missions and af-
+The intervention can be further diversified       charge of following up on the SOPs, issuing      ter each supervision visit the government
+by including food for work rather than free       reminders and ensuring that those respon-        officials should quality assure all the re-      Defining clear channels of communication
+food distribution. Communities are ready          sible and aware of their responsibilities be     ports and compile a single summary report.       is important for efficiency in implementa-
+and able to work on small scale water re-         held accountable.                                                                                 tion of payouts.
+source development and conservation proj-
+ects. Livestock related interventions such as                                                                                                       In designing the FIP, communication chan-
+the provision of subsidised livestock feed                                                         There is a need for mechanisms to provide        nels should be reviewed and clarified. Some
+and health could also be considered where         There is a need for a more robust Moni-          support for countries if Monitoring and          countries have multi-layered, heavy struc-
+these interventions are not already being         toring and Evaluation Process and corre-         Evaluation Processes show that there has         tures in place and informal communication
+provided by government or are being pro-          sponding strengthening of Government             been a deviation from an approved FIP.           becomes the preferred option preventing
+vided but the coverage is insufficient. This      Monitoring and Evaluation systems.                                                                careful documentation and follow up.
+could include further linkages between ARC                                                         In 2013, the ARC CoP adopted the Compli-
+insurance and the scalability elements of         Monitoring by ARC of the three ongoing op-       ance Rules outlining the process to be un-       When the FIP is prepared it would be useful
+existing social safety net programmes.            erations in 2015 was very challenging given      dertaken if a country did not comply with its    to map internal and external communica-
+                                                  the time constraints of those involved in        approved FIP. These rules were designed to       tion needs, including timelines and dead-
+Such an approach is already in employed in        implementation and the need for the coun-        be implemented after payout implementa-          lines for follow up or submission of reports.
+a number of ARC Member States i.e. in Kenya       try to communicate often with ARC Agency.        tion had been completed. However, it be-         A strategy should map out and specify:
+where the ARC policy is structured to feed        Changes to how ARC approaches monitoring         came clear during the implementation of
+in to the scalability aspects of the existing     with countries during implementation are         ARC’s first payouts, in response to the 2014            Which type of information should be
+
+
+32                                                                                                                                                                                             33
+communicated to whom and within which            local journalists was initiated to inform po-    reduce the number of selected activities in       of activities, or adding another activity that
+timeframe;                                       tential beneficiaries that relief would be       its FIP to accommodate the actual amount          was contemplated in the Operations Plan.
+                                                 coming and also to track the FIP implemen-       of funds received. This process is actively       Alternatively, if modifying the FIP is not pos-
+        Which entity/level/person reports to     tation in country.                               documented and reported to the Secretar-          sible, a country may choose to implement
+whom including deadlines for communica-                                                           iat.                                              an Additional Activity based on an activity
+tion information or submitting reports;                                                                                                             that was included in the country’s approved
+                                                                                                  Positive Currency Fluctuations                    Operations Plan. If neither of these options
+       Identify focal points at each level, in   Africa RiskView was actively used for early      When a country receives a higher amount in        is possible, the country may use some or all
+charge of following up on reporting; and         objective targeting of affected communi-         local currency than was anticipated as re-        of the surplus to fund increased investment
+                                                 ties.                                            sult of positive currency fluctuation, it shall   in other activities such as risk management
+        Identify a Focal Person (ARC GC) re-                                                      use the surplus to fund activities (the Ad-       or food security activities that are in keep-
+sponsible for ensuring that the right peo-       Although all three countries have their          ditional Activities) that are in keeping with     ing with the principles ARC. In such cases,
+ple receive the right information at the right   own early warning systems, mid-season as-        the principles of ARC. The country is able        countries provide the Secretariat with a de-
+time.                                            sessments, and targeting methods, Africa         to adjust the FIP to address the immediate        scription of the Additional Activities under-
+                                                 RiskView confirmed or guided the choice of       needs of the affected populations in time-        taken using the surplus funds.
+Mapping an organogram of key coordination        geographical areas for early intervention,       ly manner by increasing the size or length
+mechanisms implicated in the ARC struc-          which is often determined by less objective
+ture in each country along with updated          methods.
+contact lists for each Committee would be
+a first step in this direction. Brief terms of
+reference (ToRs) should be set out for each
+committee and the frequency of meetings          Currency fluctuations present a real risk
+specified. Minutes of meetings should be         and such fluctuations must be managed.
+carefully recoded.
+                                                 Countries develop their Operations Plans,
+Such an approach will also be essential in       FIPs, and accompanying budgets for the use
+safeguarding against inefficiencies in the       of ARC Ltd insurance payouts in their local
+system where chains of accountability can        currency. However, when ARC Ltd makes an
+be weakened through too many or unclar-          insurance payout, it is calculated and trans-
+ified tiers of communication and assigned        ferred to the country in US dollars, which
+responsibilities.                                must be converted to local currency when
+                                                 disbursed to the government’s line min-
+                                                 istries for implementation. Changes to the
+                                                 rate of exchange between a country’s lo-
+Early media engagements in country can           cal currency and US dollars may result in a
+support better monitoring of payouts.            country receiving a higher (positive currency
+                                                 fluctuation) or lower amount of local cur-
+Anecdotal evidence suggests that announce-       rency (negative currency fluctuation) than is
+ments of the imminent payouts during the         accounted for in the budget of the FIP.
+Secretariat’s FIP preparation missions to
+both Mauritania and Senegal through local        Negative Currency Fluctuations
+broadcast media and radio outlets – espe-        When a country is exposed to negative cur-
+cially in local languages – allowed suppliers    rency fluctuations that will impact the activ-
+to prepare to bid during the procurement         ities already planned in its FIP, the country
+processes.                                       can decide to lower its operations cost, in-
+                                                 cluding reducing the size or the length of
+In Mauritania, an informal campaign among        the activities. The country may also wish to
+
+
+34                                                                                                                                                                                               35
+                                                                                                               There is a need for premium financing sup-        payments; all of these countries have sub-
+WORK STREAM 3: RISK TRANSFER                                                                                   port for ARC Member States.                       sequently maintained coverage, paying pre-
+                                                                                                                                                                 mium from their own budgets, at or close to
+                                                                                                               Disaster risk financing instruments are a         that obtained with the financed premiums
+                                                                                                               critical piece of a holistic risk management      since the inception of the facility in 2007.
+                                                                                                               approach and through ARC, African govern-         CDB also provided concessional financ-
+                                                                                                               ments can already take out insurance in ex-       ing for 8 eligible countries for one policy
+Despite interest in ARC insurance products,
+                                                FISCAL CONSTRAINTS                                             change for a premium.                             year. CCRIF’s recent expansion into Central
+countries face a number of challenges in
+                                                                                                                                                                 America is supported by availability of con-
+mobilising premium and ensuring consis-         Premium payment is often not prioritised by governments
+                                                                                                               In ARC’s insurance pools to date, all par-        cessional financing for the two IDA-eligible
+tent participation in the insurance pool.       who are facing, in some instances, unprecedented
+                                                fiscal constraints. As a result of this, although there is a   ticipating national governments have paid         states in that region. Likewise, the Pacific
+                                                recognition of the value of ARC insurance, governments         premiums from their own budgets. How-             Risk Pool (PCRAFI) is in the third year of its
+Despite their significant interest in access-   have to make difficult trade-offs and often are unable to      ever, based on ARC’s extensive discussion         pilot phase. Premiums for all five of the ini-
+ing parametric insurance coverage from ARC      pay their premiums given other pressing needs.                 with government officials, integrating pre-       tial participants were fully grant-supported
+Ltd, one of the major barriers countries face                                                                  mium into national fiscal strategy, includ-       for the first year and have been almost fully
+in ensuring their participation in the ARC                                                                     ing integration into the portfolio with IFIs,     supported for all four subsequent years.
+Ltd pool is mobilisation of premium funds       PAYMENT FATIGUE                                                is essential to ensure sustainability of these
+in the early years of participation.                                                                           payments and the growth of ARC’s compre-
+                                                There is a sense of fatigue for countries to pay premium
+                                                from their own resources when they have not received
+                                                                                                               hensive risk management footprint.
+In the traditional natural disaster response                                                                                                                     There is a need for continued insurance-re-
+                                                payouts in prior years. This is an issue that also speaks
+universe, African sovereign budgets and                                                                        ARC’s comprehensive approach assists              lated risk education and strengthening of
+                                                to the need to continue to work on the development of a
+response systems are often by-passed as                                                                        countries in early warning and prepared-          Insurance regulator capacities.
+                                                culture and associated disciple required for efficient risk
+international humanitarian actors both fi-      management. It is an issue which is exacerbated by the         ness, and provides a highly cost-efficient
+nance and execute assistance. The cost of       moral hazard presented by the traditional humanitarian         and innovative mechanism to finance coun-         With the emergence of new insurance prod-
+natural disaster risk, in both direct losses    response system.                                               try-led rapid response. But sovereign African     ucts and tools such as parametric insurance,
+and impact on economic development, is                                                                         states, most of which are amongst the least       there is a need to invest heavily in education
+thus not recognised in most national fi-                                                                       developed in the world, require support in        and awareness around insurance and risk.
+nancial systems, and budgetary provisions       POLITICAL INSTABILITY
+                                                                                                               building risk management financing and
+to manage risk for resiliency against such                                                                     resiliency planning into annual budgetary         In parallel, offices of insurance regula-
+                                                Civil unrest often leads to inaction and changes in
+costs are not made.                                                                                            processes, as the true long-term benefits to      tors must also be strengthened and bet-
+                                                government. For ARC, this results in a loss of momentum and
+                                                a need to repeat key activities that would lead countries to   sustainable development are recognised.           ter equipped to understand these newly
+Beyond the aforementioned, mobilising pre-                                                                                                                       emerging tools and ensure they are being
+                                                an improved risk management system including financing
+mium and ensuring consistent participation      through ARC insurance. In addition, elections have often       Premium financing to support governments          appropriately deployed.
+in the insurance pool is further impeded by:    disrupted the normal decision-making processes in              as they seek to build out their risk manage-
+                                                government and can be a major challenge on the continent.      ment capacities, is increasingly a topic of
+                                                                                                               discussion. Precedent for such support ex-
+                                                                                                               ists and has been highly effective. The Ca-       There is no one size fits all disaster risk fi-
+                                                                                                               ribbean Catastrophe Risk Insurance Facility       nancing framework/approach.
+                                                SHIFTING PRIORITIES
+                                                                                                               (CCRIF), the first sovereign risk pool, has one
+                                                ARC’s programme creates consensus around the                   least developed country (LDC) client, Haiti,      Despite the need for all countries to devel-
+                                                importance of index-based weather insurance and the            whose premium has been fully funded by            op sustainable and well structured risk fi-
+                                                need for better disaster risk financing mechanisms.            donor grants (including IDA, Canada and the       nancing systems, there is no one-size-fits all
+                                                Consensus is built through working with policymakers and       Caribbean Development Bank (CDB)) for all         approach.
+                                                technicians. However, a change in decision makers results      10 years of its participation. The four oth-
+                                                in policy changes and a shift in government priorities.        er IDA-eligible participating states in the       The risks faced by each country differ and
+                                                A potential shift in a sovereign’s approach to building
+                                                                                                               Caribbean each received concessional fi-          particularly so in the unique social, polit-
+                                                disaster resilience can reduce appetite for ARC products.
+                                                                                                               nancing which covered 3.5 years of premium        ical and development context or reality in
+
+
+36                                                                                                                                                                                                            37
+a country. Taking these issues into consid-
+eration and as part of a broader approach
+of a government will be the driving force
+in defining what the country specific risk
+financing structure will look like and how
+countries will seek to harness instruments
+such as the parametric insurance coverage
+offered by ARC.
+
+
+
+
+                                                                                African Risk Capacity
+                                              Building 1, Sunhill Park | 1 Eglin Road, Sunninghill, 2157 | Johannesburg, South Africa
+                                                                    www.africanriskcapacity.org | @ARCapacity
+
+
+
+
+38
+

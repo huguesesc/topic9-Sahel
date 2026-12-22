@@ -1,0 +1,5 @@
+trigger,ssp,metric,median_change,n_models,n_up,n_down,wilcoxon_p
+expanding,ssp245,P_N_ge2,-0.0051,15,5,9,0.9749
+expanding,ssp245,VR,-0.1586,15,6,9,0.1876
+expanding,ssp585,P_N_ge2,0.0000,15,7,6,0.9165
+expanding,ssp585,VR,0.0012,13,7,6,0.7869

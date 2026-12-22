@@ -1,0 +1,13 @@
+country,R,trigger,ssp,gate_pass,n_eff,unweighted_median_EPR,weighted_median_EPR,unweighted_mean_dF,weighted_mean_dF,unweighted_frac_EPR_gt1,weighted_frac_EPR_gt1
+TCD,4,absolute,ssp245,True,9.2586,0.0000,0.0000,-0.1753,-0.2021,0.0667,0.0012
+TCD,4,absolute,ssp585,True,9.2586,0.0000,0.0000,-0.1975,-0.2079,0.0000,0.0000
+TCD,4,percentile,ssp245,True,9.2586,1.4167,1.4167,0.0718,0.0803,0.8000,0.9359
+TCD,4,percentile,ssp585,True,9.2586,0.9444,1.3600,0.0095,0.0252,0.4667,0.5581
+BFA,4,absolute,ssp245,False,10.2259,0.2833,0.2833,-0.1153,-0.1356,0.2000,0.1927
+BFA,4,absolute,ssp585,False,10.2259,0.1417,0.1417,-0.1042,-0.1349,0.2000,0.1310
+BFA,4,percentile,ssp245,False,10.2259,1.3222,1.5867,0.0677,0.0879,0.8000,0.8086
+BFA,4,percentile,ssp585,False,10.2259,1.8133,1.8133,0.0699,0.0710,0.6667,0.6620
+NER,3,absolute,ssp245,True,8.6922,0.1030,0.1030,-0.2391,-0.2466,0.0000,0.0000
+NER,3,absolute,ssp585,True,8.6922,0.1030,0.0000,-0.2613,-0.2702,0.0000,0.0000
+NER,3,percentile,ssp245,True,8.6922,1.7000,2.0778,0.1050,0.1149,0.8000,0.8012
+NER,3,percentile,ssp585,True,8.6922,1.2593,0.9444,0.0427,0.0209,0.5333,0.4365
