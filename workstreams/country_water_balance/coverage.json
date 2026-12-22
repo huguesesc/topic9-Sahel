@@ -1,0 +1,58 @@
+{
+  "BFA": {
+    "area_km2": 106058.14298632232,
+    "calibration_n": 26,
+    "complete_area_all_kept": 0.9999999999999863,
+    "evaluation_n": 15,
+    "included_years": 41,
+    "mean_kept_calibration_coverage": 0.9999999999999863,
+    "mean_kept_evaluation_coverage": 0.9999999999999861,
+    "min_kept_coverage": 0.9999999999999865,
+    "missing_years": [
+      1985,
+      1986,
+      1992,
+      2004
+    ],
+    "ncells": 59,
+    "status": "available"
+  },
+  "NER": {
+    "area_km2": 560543.6384416829,
+    "calibration_n": 26,
+    "complete_area_all_kept": 0.9879651056380397,
+    "evaluation_n": 15,
+    "included_years": 41,
+    "mean_kept_calibration_coverage": 1.0,
+    "mean_kept_evaluation_coverage": 0.9991976737092026,
+    "min_kept_coverage": 0.9879651056380399,
+    "missing_years": [
+      1985,
+      1986,
+      1992,
+      2004
+    ],
+    "ncells": 223,
+    "status": "available"
+  },
+  "TCD": {
+    "area_km2": 284243.943372787,
+    "calibration_n": 26,
+    "complete_area_all_kept": 0.9650541100005583,
+    "evaluation_n": 13,
+    "included_years": 39,
+    "mean_kept_calibration_coverage": 1.0000000000000016,
+    "mean_kept_evaluation_coverage": 0.9973118546154291,
+    "min_kept_coverage": 0.9650541100005584,
+    "missing_years": [
+      1985,
+      1986,
+      1992,
+      2004,
+      2014,
+      2015
+    ],
+    "ncells": 129,
+    "status": "available"
+  }
+}
