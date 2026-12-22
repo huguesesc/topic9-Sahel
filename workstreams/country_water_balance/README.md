@@ -1,6 +1,6 @@
 # Preliminary: does season timing change which PAP areas trigger?
 
-This is a comparison of two **stylised weather indices** for the same rainfall, areas and calendar. No observed policy, yield loss, payout, premium or ARC pricing enters the calculation. 
+This is a comparison of two **stylised weather indices** for the same rainfall, areas and calendar. No observed policy, yield loss, payout, premium or ARC pricing enters the calculation.
 
 **The fully complete 45-year panel fails in all three areas.** All 90 NOAA subsets arrived, but none of the 129 Chad, 59 Burkina Faso or 223 Niger cells had every day in all 45 season envelopes. Missing values are not zero rainfall. We preserved that negative primary result. Before estimating any event outcomes we [registered a secondary analysis](AMENDMENT_2.md): keep an area-year only where ≥95% of its surface has all 106 days, use exactly the same cells for both indices and all sensitivities, and recalibrate on observed years only.
 

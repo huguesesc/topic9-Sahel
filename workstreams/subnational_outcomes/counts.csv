@@ -1,0 +1,9 @@
+iso,system,crop,both,rain_only,yield_only,neither,missing_current,missing_baseline
+BF,All (PS),Millet,0,0,1,3,11,0
+BF,All (PS),Sorghum,0,0,0,1,11,3
+BF,Rainfed (PS),Millet,0,0,1,2,7,5
+BF,Rainfed (PS),Sorghum,0,0,1,2,7,5
+TD,none,Millet,0,0,2,5,8,0
+TD,none,Sorghum,0,0,0,5,8,2
+NE,Rainfed (PS),Millet,0,0,0,0,15,0
+NE,Rainfed (PS),Sorghum,0,0,0,0,15,0
