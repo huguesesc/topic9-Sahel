@@ -1,0 +1,67 @@
+{
+  "calibration_events": {
+    "aoi_mm": 10,
+    "point_mm": 10,
+    "water_30_pct": 10,
+    "water_60_pct": 10,
+    "water_90_pct": 10
+  },
+  "evaluation_event_years": {
+    "aoi_mm": [],
+    "point_mm": [],
+    "water_30_pct": [
+      2017,
+      2019,
+      2023
+    ],
+    "water_60_pct": [
+      2017,
+      2019,
+      2023
+    ],
+    "water_90_pct": [
+      2017,
+      2023
+    ]
+  },
+  "evaluation_pairs": {
+    "aoi_mm_vs_point_mm": {
+      "both": 0,
+      "first_only": 0,
+      "jaccard": null,
+      "neither": 15,
+      "second_only": 0
+    },
+    "point_mm_vs_water_30_pct": {
+      "both": 0,
+      "first_only": 0,
+      "jaccard": 0.0,
+      "neither": 12,
+      "second_only": 3
+    },
+    "point_mm_vs_water_60_pct": {
+      "both": 0,
+      "first_only": 0,
+      "jaccard": 0.0,
+      "neither": 12,
+      "second_only": 3
+    },
+    "point_mm_vs_water_90_pct": {
+      "both": 0,
+      "first_only": 0,
+      "jaccard": 0.0,
+      "neither": 13,
+      "second_only": 2
+    }
+  },
+  "excluded_years": [],
+  "n_calibration": 30,
+  "n_evaluation": 15,
+  "thresholds": {
+    "aoi_mm": 184.69437799999997,
+    "point_mm": 337.14666666666665,
+    "water_30_pct": 83.88568876981468,
+    "water_60_pct": 92.09287787452557,
+    "water_90_pct": 99.6267023889261
+  }
+}
