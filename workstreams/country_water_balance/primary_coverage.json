@@ -1,0 +1,41 @@
+{
+  "BFA": {
+    "area_km2": 106058.14298632232,
+    "complete_cells": 0,
+    "days_per_year": 106,
+    "excluded_cells": 59,
+    "geometry_file": "fieldmaps_bfa.shp.zip",
+    "included_years": 45,
+    "missing_years": [],
+    "ncells": 59,
+    "sha256": "10a2563cad279d4aa9a890a713d29bb7b11114f368612cc12dcc211d19ececb0",
+    "status": "below 90% area",
+    "valid_area_fraction": 0.0
+  },
+  "NER": {
+    "area_km2": 560543.6384416829,
+    "complete_cells": 0,
+    "days_per_year": 106,
+    "excluded_cells": 223,
+    "geometry_file": "hdx_ner_admin_boundaries.geojson.zip",
+    "included_years": 45,
+    "missing_years": [],
+    "ncells": 223,
+    "sha256": "f506d8bc0eb32b730efd78cc6be8c5a0666eba799bce8fd6a4ae218c1b0c3b77",
+    "status": "below 90% area",
+    "valid_area_fraction": 0.0
+  },
+  "TCD": {
+    "area_km2": 284243.943372787,
+    "complete_cells": 0,
+    "days_per_year": 106,
+    "excluded_cells": 129,
+    "geometry_file": "hdx_tcd_admin_boundaries.geojson.zip",
+    "included_years": 45,
+    "missing_years": [],
+    "ncells": 129,
+    "sha256": "7e31c4dacca1966467de3c6948f4cb11a3dd97049904fd710a66032cade240e9",
+    "status": "below 90% area",
+    "valid_area_fraction": 0.0
+  }
+}
