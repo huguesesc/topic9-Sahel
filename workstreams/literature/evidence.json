@@ -1,0 +1,122 @@
+[
+  {
+    "id": "L01",
+    "year": 2026,
+    "authors": "Estefania-Salazar, E.; Iglesias, E.",
+    "title": "Enhancing drought resilience: An index insurance scheme for West African pastoralists",
+    "source": "Climate Risk Management 52, 100808",
+    "evidence_type": "peer-reviewed; survey plus model",
+    "url": "https://doi.org/10.1016/j.crm.2026.100808",
+    "location_read": "Publisher abstract",
+    "supports": "Survey of 1,725 herders in Senegal, Mali, Niger and Burkina Faso informs a livestock product; insurance zones cover 12 countries. Regional pooling can cut the modelled loading by up to half. The subsidy analysis simulates participation.",
+    "does_not_establish": "Household/pastoralist cover, not sovereign premiums or observed uptake; a reduction in loading is not an equal reduction in the total premium."
+  },
+  {
+    "id": "L02",
+    "year": 2024,
+    "authors": "Osgood, D.; Blakeley, S. L.; Ouni, S.; Enenkel, M.; Braun, M.; Lebel, T.; Giannini, A.",
+    "title": "Climate variability through the lens of applied weather index insurance in Senegal-a novel perspective on the implications of decadal variation",
+    "source": "Frontiers in Climate 6, 1281623",
+    "evidence_type": "peer-reviewed; applied historical index reconstruction",
+    "url": "https://doi.org/10.3389/fclim.2024.1281623",
+    "location_read": "Abstract and payout-comparison tables; round-1 reference A2 revisited",
+    "supports": "For Senegal, seasonal rainfall recovery did not clearly reduce index payouts: rainfall during particular cropping stages matters. The authors compare gauges and satellite rainfall products.",
+    "does_not_establish": "Not audited sovereign insurance transactions; the finding does not predict changes in the three study areas."
+  },
+  {
+    "id": "L03",
+    "year": 2022,
+    "authors": "Agudo-Domínguez, A. et al.",
+    "title": "Climate-sensitive hydrological drought insurance for irrigated agriculture under deep uncertainty. Insightful results from the Cega River Basin in Spain",
+    "source": "Agricultural Water Management 274, 107938",
+    "evidence_type": "peer-reviewed; multi-model pricing scenarios",
+    "url": "https://doi.org/10.1016/j.agwat.2022.107938",
+    "location_read": "Publisher abstract/highlights and author institute page; upgrades round-1 A9 from metadata",
+    "supports": "A Spanish basin exercise varies climate, hydrological-risk specification and economic response. At a 30% deductible all stationary model cases are feasible, but not all climate-change cases; median results hide adverse specifications.",
+    "does_not_establish": "Irrigation in Spain, not agricultural drought relief in the Sahel or evidence for a particular Sahel deductible."
+  },
+  {
+    "id": "L04",
+    "year": 2024,
+    "authors": "Audu, E. O.; Dixon, R. D.; Diallo, I.",
+    "title": "Understanding the Zonal Variability in Projections of Sahel Precipitation",
+    "source": "Geophysical Research Letters",
+    "evidence_type": "peer-reviewed; CMIP6 intermodel comparison",
+    "url": "https://doi.org/10.1029/2024GL110177",
+    "location_read": "Abstract, §3, Fig. 3",
+    "supports": "Some models project a drier western and wetter central Sahel while others do not. Positions of the transition differ; opposite shifts in the Atlantic tropical rain belt distinguish groups.",
+    "does_not_establish": "Do not assign a universal longitude boundary, a common sign to every local index, or probabilities to model counts."
+  },
+  {
+    "id": "L05",
+    "year": 2023,
+    "authors": "Ciullo, A.; Strobl, E.; Meiler, S.; Martius, O.; Bresch, D. N.",
+    "title": "Increasing countries’ financial resilience through global catastrophe risk pooling",
+    "source": "Nature Communications",
+    "evidence_type": "peer-reviewed; simulated sovereign portfolios",
+    "url": "https://doi.org/10.1038/s41467-023-36539-4",
+    "location_read": "Introduction, Results (optimal pools), Fig. 1",
+    "supports": "In synthetic tropical-cyclone portfolios, tail-loss dependence changes optimal membership and diversification. Expected losses, capital costs and operational costs are distinct components of technical premiums.",
+    "does_not_establish": "Not a calibration of ARC drought costs or a fiscal-incidence estimate. Optimising a global pool is different from assessing existing members."
+  },
+  {
+    "id": "L06",
+    "year": 2026,
+    "authors": "Cuppari, R. I.; Pavelsky, T. M.; Characklis, G. W.",
+    "title": "Global risk pooling mitigates financial risk from drought in hydropower-dependent countries",
+    "source": "Nature Communications 17, 723",
+    "evidence_type": "peer-reviewed; hypothetical contracts tied to hydropower",
+    "url": "https://doi.org/10.1038/s41467-025-67082-z",
+    "location_read": "Methods (Index insurance; Global risk pool), Table 2 and Fig. 4",
+    "supports": "Satellite indices are assessed against generation; comparing reserves, individual insurance and 15-country pooling yields country-specific changes in loadings. Holding one loss target makes the alternatives comparable.",
+    "does_not_establish": "The protected outcome is electricity production, not food insecurity, and the simulated loadings are not quoted or observed Sahel premiums."
+  },
+  {
+    "id": "L07",
+    "year": 2025,
+    "authors": "Rees, E.; Jones, E.; Dubreuil, M. (World Food Programme)",
+    "title": "World Food Programme’s Sahel Climate Catastrophe Layer",
+    "source": "Insurance Development Forum, Survey of Parametric Risk Transfer Solutions",
+    "evidence_type": "primary operational case study; 2025 distribution, 2024 measurement season",
+    "url": "https://www.insdevforum.org/wp-content/uploads/2025/03/IDF_Case_Study_WFP_Sahel_2025.pdf",
+    "location_read": "Overview; Tables 1–3; Payout section",
+    "supports": "WFP as cedant, ARC Ltd as insurer/calculation agent: Burkina Faso, Mali and Niger. May–October 2024 measurement, six-month ERA5-Land SPEI primary, CHIRPS SPI backup; documented step-to-linear ladder begins at half of limit. Tables record $500,000 per country in premium.",
+    "does_not_establish": "Not three national-government policies; not Chad; backup and primary schedules are alternatives for one cover, not separate premiums or independent insurance years. Specification evidence is not payout performance."
+  },
+  {
+    "id": "L08",
+    "year": 2024,
+    "authors": "Global Shield against Climate Risks",
+    "title": "Pacific Island Countries to receive premium support from Global Shield",
+    "source": "Global Shield, 12 June 2024",
+    "evidence_type": "primary funder account of programme design",
+    "url": "https://www.globalshield.org/news/pacific-island-countries-to-receive-premium-support-from-global-shield/",
+    "location_read": "Translating SMART Principles into Action; Methodological approach",
+    "supports": "The funder reports a $10m contribution to PCRIC and a quantitative allocation methodology used in 2023/24 for Samoa and Tonga renewals plus Fiji and Niue new coverage.",
+    "does_not_establish": "Programme envelope, not the annual premium of any country; no measured counterfactual effect, country-year payer shares or ARC allocation rule."
+  },
+  {
+    "id": "L09",
+    "year": 2025,
+    "authors": "Global Shield Solutions Platform",
+    "title": "Operationalisation of Premium Support",
+    "source": "Global Shield Solutions Platform, August 2025 version",
+    "evidence_type": "primary institutional guidance, not outcome evidence",
+    "url": "https://global-shield-solutions.org/wp-content/uploads/2025/09/2025-08-Operationalisation-of-Premium-Support.pdf",
+    "location_read": "Motivations 1–3; guidelines on duration, size, coordination and evaluation",
+    "supports": "The proposed form and duration of premium support depend on whether it is intended to develop a market, replace ex-post assistance, or address losses and damages. Multiple donors can complicate attribution.",
+    "does_not_establish": "A policy design framework, not an enforceable finance rule for any specific contract or a measured change in sovereign expenditure."
+  },
+  {
+    "id": "L10",
+    "year": 2016,
+    "authors": "Siebert, A.",
+    "title": "Analysis of the future potential of index insurance in the West African Sahel using CMIP5 GCM results",
+    "source": "Climatic Change 134, 15–28 (online 2015)",
+    "evidence_type": "pre-2022 historical comparator; peer-reviewed scenario study",
+    "url": "https://doi.org/10.1007/s10584-015-1508-x",
+    "location_read": "Publisher abstract; full text restricted; upgrades earlier metadata-only reading",
+    "supports": "Five CMIP5 models inform simulated frequency and expected payout risk for stylised Sahel drought and flood contracts, including the probability of repeated payouts over 30 years.",
+    "does_not_establish": "Prior art for the main idea; not observed policies, CMIP6, or validation of this repository's measurement windows."
+  }
+]

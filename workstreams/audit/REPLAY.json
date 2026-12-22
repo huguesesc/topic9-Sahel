@@ -1,0 +1,525 @@
+{
+  "comparison": "CSV values compared in historical row order; positives need inspection, no automatic acceptance by tolerance.",
+  "primary_tables": [
+    {
+      "file": "r2_cmip6_model_level.csv",
+      "rows": 600,
+      "columns": 17,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r2_enso_conditional.csv",
+      "rows": 5,
+      "columns": 13,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r2_enso_conditional_counts.csv",
+      "rows": 180,
+      "columns": 9,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r2_enso_model_r.csv",
+      "rows": 135,
+      "columns": 5,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r2_enso_observed.csv",
+      "rows": 3,
+      "columns": 19,
+      "byte_identical": false,
+      "schema_and_row_count_match": true,
+      "differing_cells": 6,
+      "numeric_columns": {
+        "spearman": {
+          "changed": 3,
+          "max_abs": 0.003300000000000025,
+          "missing_or_nonfinite_disagreements": 0
+        },
+        "spearman_p": {
+          "changed": 3,
+          "max_abs": 0.007200000000000012,
+          "missing_or_nonfinite_disagreements": 0
+        }
+      },
+      "other_columns": {}
+    },
+    {
+      "file": "r2_phyda_aoi_members.csv",
+      "rows": 2000,
+      "columns": 301,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r2_results.csv",
+      "rows": 60,
+      "columns": 38,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r2_ts_tos_check.csv",
+      "rows": 2,
+      "columns": 3,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_delta_check.csv",
+      "rows": 1,
+      "columns": 5,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_delta_diag.csv",
+      "rows": 6,
+      "columns": 14,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_enso_weighted.csv",
+      "rows": 12,
+      "columns": 12,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_enso_weights.csv",
+      "rows": 45,
+      "columns": 6,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_le_decomposition.csv",
+      "rows": 12,
+      "columns": 27,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_le_member_level.csv",
+      "rows": 1220,
+      "columns": 16,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_per_model_spread.csv",
+      "rows": 600,
+      "columns": 22,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_pool_cmip6_change_tests.csv",
+      "rows": 8,
+      "columns": 8,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_pool_cmip6_enso_years.csv",
+      "rows": 2820,
+      "columns": 9,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_pool_cmip6_model_level.csv",
+      "rows": 90,
+      "columns": 21,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_pool_le_member_level.csv",
+      "rows": 244,
+      "columns": 22,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r3_pool_summary.csv",
+      "rows": 57,
+      "columns": 21,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_arc_weight_sets.csv",
+      "rows": 10,
+      "columns": 7,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_cmip6_model_level_expanding.csv",
+      "rows": 300,
+      "columns": 14,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_elnino_cotrigger.csv",
+      "rows": 104,
+      "columns": 12,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_elnino_cotrigger_summary.csv",
+      "rows": 6,
+      "columns": 11,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_enso_weighted_expanding.csv",
+      "rows": 6,
+      "columns": 11,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_le_decomposition_expanding.csv",
+      "rows": 6,
+      "columns": 18,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_le_member_level_expanding.csv",
+      "rows": 610,
+      "columns": 15,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_pool_change_tests_expanding.csv",
+      "rows": 4,
+      "columns": 8,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_pool_cmip6_model_level_expanding.csv",
+      "rows": 60,
+      "columns": 21,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_pool_summary_expanding.csv",
+      "rows": 16,
+      "columns": 20,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_pool_weighted.csv",
+      "rows": 120,
+      "columns": 8,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    },
+    {
+      "file": "r4_results_expanding.csv",
+      "rows": 30,
+      "columns": 31,
+      "byte_identical": true,
+      "schema_and_row_count_match": true,
+      "differing_cells": 0,
+      "numeric_columns": {},
+      "other_columns": {}
+    }
+  ],
+  "round2_replication": {
+    "summary_rows": 60,
+    "bad_frequency_rows": 0,
+    "bad_p0_rows": 3,
+    "epr_outside_relative_2pct": [
+      {
+        "record": "C_CMIP6_ssp245_2041-2070",
+        "trigger": "percentile",
+        "country": "BFA",
+        "R": 10,
+        "EPR_a": 1.51111,
+        "EPR_b": 2.26666666667
+      },
+      {
+        "record": "C_CMIP6_ssp585_2041-2070",
+        "trigger": "percentile",
+        "country": "BFA",
+        "R": 10,
+        "EPR_a": 1.88889,
+        "EPR_b": 2.26666666667
+      },
+      {
+        "record": "P_PHYDA_1001-2000",
+        "trigger": "percentile",
+        "country": "BFA",
+        "R": 4,
+        "EPR_a": 1.096,
+        "EPR_b": 1.12090909091
+      },
+      {
+        "record": "P_PHYDA_1001-2000",
+        "trigger": "percentile",
+        "country": "BFA",
+        "R": 10,
+        "EPR_a": 1.19,
+        "EPR_b": 1.33875
+      },
+      {
+        "record": "P_PHYDA_1001-2000",
+        "trigger": "percentile",
+        "country": "TCD",
+        "R": 4,
+        "EPR_a": 1.064,
+        "EPR_b": 1.08818181818
+      }
+    ],
+    "primary_holm_cells": 12,
+    "holm_rejection_disagreements": 0,
+    "primary_sign_disagreements": 0,
+    "max_primary_unadjusted_p_difference": 0.00138115680442,
+    "model_rows": 600,
+    "model_count_disagreements": {
+      "k0": 0,
+      "n0": 0,
+      "kf": 0,
+      "nf": 0
+    },
+    "replication_self_checks": {
+      "label": "PRELIMINARY",
+      "status": "passed",
+      "results_rows": 60,
+      "model_rows": 600,
+      "observed_rows": 3,
+      "model_correlation_rows": 135,
+      "conditional_rows": 6,
+      "ts_tos_rows": 2,
+      "primary_holm_tests": 12
+    }
+  },
+  "round3_replication": [
+    {
+      "table": "per_model_spread",
+      "rows_me": 600,
+      "rows_cx": 600,
+      "unmatched": 0
+    },
+    {
+      "table": "le_member_level",
+      "rows_me": 1220,
+      "rows_cx": 1220,
+      "unmatched": 0
+    },
+    {
+      "table": "le_decomposition",
+      "rows_me": 12,
+      "rows_cx": 12,
+      "unmatched": 0,
+      "MIROC_r2_rank_pct_nbad": 6.0
+    },
+    {
+      "table": "enso_weights",
+      "rows_me": 45,
+      "rows_cx": 45,
+      "unmatched": 0
+    },
+    {
+      "table": "enso_weighted",
+      "rows_me": 12,
+      "rows_cx": 12,
+      "unmatched": 0
+    },
+    {
+      "table": "pool_summary",
+      "rows_me": 39,
+      "rows_cx": 39,
+      "unmatched": 0
+    },
+    {
+      "table": "pool_model_level",
+      "rows_me": 90,
+      "rows_cx": 90,
+      "unmatched": 0
+    },
+    {
+      "table": "pool_change_tests",
+      "rows_me": 8,
+      "rows_cx": 8,
+      "unmatched": 0
+    }
+  ],
+  "round4_replication": [
+    {
+      "table": "results",
+      "rows_me": 30,
+      "rows_cx": 30,
+      "unmatched": 0,
+      "n_EPR_gt1_nbad": 5.0
+    },
+    {
+      "table": "model_level",
+      "rows_me": 300,
+      "rows_cx": 300,
+      "unmatched": 0
+    },
+    {
+      "table": "le_member",
+      "rows_me": 610,
+      "rows_cx": 610,
+      "unmatched": 0
+    },
+    {
+      "table": "le_decomp",
+      "rows_me": 6,
+      "rows_cx": 6,
+      "unmatched": 0
+    },
+    {
+      "table": "enso_weighted",
+      "rows_me": 6,
+      "rows_cx": 6,
+      "unmatched": 0
+    },
+    {
+      "table": "pool_summary",
+      "rows_me": 16,
+      "rows_cx": 16,
+      "unmatched": 0
+    },
+    {
+      "table": "pool_tests",
+      "rows_me": 4,
+      "rows_cx": 4,
+      "unmatched": 0
+    },
+    {
+      "table": "weight_sets",
+      "rows_me": 10,
+      "rows_cx": 10,
+      "unmatched": 0
+    },
+    {
+      "table": "pool_weighted",
+      "rows_me": 120,
+      "rows_cx": 120,
+      "unmatched": 0
+    },
+    {
+      "table": "elnino",
+      "rows_me": 104,
+      "rows_cx": 104,
+      "unmatched": 0
+    },
+    {
+      "table": "elnino_summary",
+      "rows_me": 6,
+      "rows_cx": 6,
+      "unmatched": 0
+    }
+  ]
+}
