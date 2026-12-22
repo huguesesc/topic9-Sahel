@@ -1,0 +1,17 @@
+country,product,period,period_type,measure,usd,source
+TCD,sovereign_drought,2022,report_year,premium_gross_written,500000,S1
+NER,sovereign_drought,2022,report_year,premium_gross_written,1400000,S1
+NER,sovereign_drought,2021,report_year,premium_gross_written,1396940,S1
+NER,sovereign_drought,2015,source_year,premium_paid_reported,2500000,S2
+NER,sovereign_drought,2015,source_year,premium_due_reported,2900000,S2
+BFA,sovereign_drought,2017,payment_year,premium_paid_reported,1200000,S3
+BFA,sovereign_drought,2019,payment_year,premium_paid_reported,650000,S3
+BFA,WFP_Replica_drought,2019/20,policy_year,premium_paid_reported,683034,S3
+BFA,WFP_Replica_drought,2020/21,policy_year,premium_paid_reported,700000,S3
+BFA,WFP_Replica_drought,2021/22,policy_year,premium_paid_reported,600000,S3
+BFA,WFP_Replica_drought,2019/20,policy_year,coverage_limit,7000000,S3
+BFA,WFP_Replica_drought,2020/21,policy_year,coverage_limit,4397760,S3
+BFA,WFP_Replica_drought,2021/22,policy_year,coverage_limit,3018474,S3
+NER,sovereign_drought,2019/20,policy_year,coverage_limit_rounded,5300000,S4
+NER,sovereign_drought,2020/21,policy_year,coverage_limit_rounded,7000000,S4
+TCD,sovereign_drought,2019/20,policy_year,coverage_limit_rounded,1200000,S4
