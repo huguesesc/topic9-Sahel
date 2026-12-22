@@ -1,0 +1,6 @@
+country,R,k,n,cp_lo,cp_hi,boot_lo,boot_hi,interpretation
+TCD,4,11,45,0.1435519217,0.3720164226,0.1333333333,0.3555555556,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+BFA,4,11,45,0.1435519217,0.3720164226,0.1111111111,0.3777777778,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+NER,3,15,45,0.2179646452,0.4659377427,0.2222222222,0.4666666667,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+TCD,5,9,45,0.1085031112,0.3230614969,0.08888888889,0.3333333333,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+BFA,10,4,45,0.03093427172,0.191976317,0,0.2,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"

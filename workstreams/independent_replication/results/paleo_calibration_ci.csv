@@ -1,0 +1,6 @@
+country,R,lo90,hi90,interpretation
+TCD,4,0.122,0.6341,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+BFA,4,0.021,0.388,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+NER,3,0.269,0.788,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+TCD,5,0.101,0.56805,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+BFA,10,0.01,0.104,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"

@@ -1,0 +1,11 @@
+weight,TCD,BFA,NER,interpretation
+equal,0.3333333333,0.3333333333,0.3333333333,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W2,0.05447515173,0.3634550615,0.5820697868,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W3,0.1739130435,0.4347826087,0.3913043478,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2016,0,0.25,0.75,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2019,0.05736047185,0.5448174097,0.3978221185,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2021,0,0.3012907954,0.6987092046,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2022,0.1982465748,0.4377291609,0.3640242643,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2023,0.09653558844,0.5733216361,0.3301427755,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2025,0,0.6177598313,0.3822401687,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+W1_2026,0.2449385662,0.4064484995,0.3486129343,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"

@@ -1,0 +1,4 @@
+country,n,max_abs_mm_month,mean_abs_mm_month,interpretation
+TCD,45,0.0003001378039,9.015197689e-05,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+BFA,45,0.0003763079859,0.0001125501692,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+NER,45,0.000587438157,0.0001468479475,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
