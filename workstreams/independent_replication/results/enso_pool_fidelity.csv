@@ -1,0 +1,5 @@
+record,trigger,n,D_obs,obs_fisher,median_D,above_zero,atleast_obs,pooled_D,fidelity_flag,interpretation
+C,absolute,15,0.2777777778,0.09345330643,0.02222222222,8,3,-0.01094912347,False,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+C,rolling,15,0.2777777778,0.09345330643,-0.008888888889,7,2,-0.01673281347,True,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+LE,absolute,36,0.2777777778,0.09345330643,0.0007183908045,18,2,0.002304147465,False,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+LE,rolling,36,0.2777777778,0.09345330643,-0.01352813853,14,2,0.01927458189,True,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
