@@ -1,0 +1,4 @@
+country,values,positive_cells,max_abs_PDSI,rmse_PDSI,exceed_csv_rounding,interpretation
+TCD,200000,6,4.999955495e-05,2.887922736e-05,0,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+BFA,200000,2,4.999969006e-05,2.890512669e-05,0,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
+NER,200000,10,4.999990463e-05,2.885952172e-05,0,"PRELIMINARY: stylised rainfall/PDSI trigger, not ARC pricing"
