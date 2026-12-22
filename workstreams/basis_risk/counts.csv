@@ -1,0 +1,4 @@
+iso3,eligible,matched,both,rain_only,yield_only,neither,unmatched
+TCD,15,14,0,0,1,13,1
+BFA,15,14,0,0,1,13,1
+NER,15,14,0,1,4,9,1
