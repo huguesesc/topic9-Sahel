@@ -1,0 +1,7 @@
+iso3,route,index,forcing,components,attachment,exhaustion,limit_usd
+BFA,primary,SPEI6,ERA5-Land_P_and_PET,sorghum|maize|millet,-1.8952,-2.5122,10223389
+MLI,primary,SPEI6,ERA5-Land_P_and_PET,sorghum|maize,-1.9700,-2.5355,10178010
+NER,primary,SPEI6,ERA5-Land_P_and_PET,millet,-1.8847,-2.5009,10229529
+BFA,backup,SPI6,CHIRPS_P,sorghum|maize|millet,-1.5896,-2.1453,10205085
+MLI,backup,SPI6,CHIRPS_P,maize|sorghum,-1.4288,-2.0459,10216891
+NER,backup,SPI6,CHIRPS_P,millet,-1.9152,-2.4990,10168881
